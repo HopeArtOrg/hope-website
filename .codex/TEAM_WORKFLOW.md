@@ -28,3 +28,4 @@ Multi-agent work runs through Orca worktrees, agent launches, and `orca orchestr
 | Frontend                       | `pnpm lint`; `pnpm build` only when a routing or structural change requires it, then delete `dist/`                             |
 | Release and build              | `pnpm lint`; run `nix flake check` when the flake or dev shell changes; verify GitHub Pages static output when workflows change |
 | Skills                         | `npx skills list`; confirm `.agents/skills/<name>/SKILL.md` and `skills-lock.json` entries exist                                |
+| Graphify integrations          | `sh scripts/check_graphify_integrations.sh`; refresh with `sh scripts/install_graphify_integrations.sh` when CLI updates land   |
