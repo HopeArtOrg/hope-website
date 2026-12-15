@@ -1,8 +1,9 @@
 ---
+import CookieConsent from "@/components/consent/cookie-consent.svelte";
 import Footer from "@/components/footer/index.astro";
 import Navbar from "@/components/navbar/index.astro";
 import Head from "@/components/templates/head.astro";
-import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
+import { getHtmlLang, getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -32,7 +33,7 @@ const links = [
 ---
 
 <!doctype html>
-<html lang={lang} class=":uno: scroll-smooth bg-background">
+<html lang={getHtmlLang(lang)} class=":uno: scroll-smooth bg-background">
   <head>
     <Head {title} {description} {canonical} {ogImage} locale={lang} />
   </head>
@@ -40,11 +41,12 @@ const links = [
   <body class={cn(":uno: text-foreground font-primary min-h-screen antialiased", bodyClass)}>
     <a
       href="#main-content"
-      class=":uno: text-sm text-primary-foreground font-medium px-4 py-2 bg-primary transition-transform duration-200 left-0 top-0 fixed z-[100] -translate-y-full focus:translate-y-0"
+      class=":uno: text-sm text-primary-foreground font-medium px-4 py-2 bg-primary rounded-sm transition-transform duration-200 left-0 top-0 fixed z-[100] -translate-y-full focus:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       {t("nav.skipToContent")}
     </a>
 
+    <CookieConsent lang={lang} client:load />
     <Navbar {links} />
     <main id="main-content" class=":uno: relative z-10">
       <slot />

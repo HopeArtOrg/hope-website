@@ -4,13 +4,11 @@ description: "Phân tích chi tiết về thuật toán chữ kí ẩn DWT, DCT 
 publishDate: 2026-07-11
 ---
 
-# Chữ Kí Ẩn: Nhúng Chữ Kí Miền Tần Số
-
 Trong khi các công cụ làm nhiễu đối kháng như Glaze và Nightshade bảo vệ phong cách nghệ thuật bằng cách thay đổi đặc trưng trên không gian tiềm ẩn (latent space), nghệ sĩ vẫn cần một cơ chế để chứng minh quyền sở hữu tác phẩm sau khi công bố. Các loại watermark truyền thống—như dấu logo đóng đè hoặc siêu dữ liệu (metadata)—rất dễ bị loại bỏ khi cắt xén (cropping), nén ảnh, hoặc chụp lại màn hình.
 
-Để giải quyết vấn đề này, **Hope** tích hợp quy trình nhúng chữ kí ẩn trong miền tần số. Phương pháp này giấu chữ kí sở hữu sâu vào cấu trúc toán học của ảnh, giúp chữ kí tồn tại bền vững trước các thao tác chỉnh sửa thông thường.
+Để giải quyết vấn đề này, **Hope** tích hợp quy trình nhúng chữ kí ẩn trong miền tần số. Phương pháp này giấu chữ kí sở hữu sâu vào cấu trúc toán học của ảnh, giúp chữ kí bền vững hơn trước nhiều thao tác chỉnh sửa thông thường.
 
-### Toán Học Đằng Sau Chữ Kí Ẩn (Blind Watermarking)
+## Toán Học Đằng Sau Chữ Kí Ẩn (Blind Watermarking)
 
 Thuật toán nhúng chữ kí ẩn thực hiện chuỗi biến đổi toán học tuần tự bao gồm: **Biến đổi Wavelet rời rạc (DWT)**, **Biến đổi Cosin rời rạc (DCT)**, và **Phân tích giá trị suy biến (SVD)**.
 
@@ -31,7 +29,7 @@ graph TD
     end
 ```
 
-#### 1. Biến đổi Wavelet rời rạc (DWT)
+### 1. Biến đổi Wavelet rời rạc (DWT)
 
 DWT phân tách ảnh 2 chiều thành bốn miền tần số, chia nhỏ các chi tiết tần số cao khỏi phần xấp xỉ tần số thấp:
 
@@ -45,7 +43,7 @@ $$
 
 Hope nhúng chữ kí vào các miền tần số trung bình ($LH$ hoặc $HL$). Lựa chọn này đảm bảo chữ kí vô hình trước mắt người (tránh miền $LL$ quá rõ ràng) nhưng vẫn bền bỉ trước các cuộc tấn công (tránh miền $HH$ dễ bị phá hủy khi nén ảnh).
 
-#### 2. Biến đổi Cosin rời rạc (DCT)
+### 2. Biến đổi Cosin rời rạc (DCT)
 
 Miền tần số được chọn sẽ chia thành các khối (ví dụ: $4 \times 4$ hoặc $8 \times 8$), sau đó áp dụng biến đổi DCT cho từng khối:
 
@@ -55,7 +53,7 @@ $$
 
 DCT tập trung năng lượng tín hiệu vào một số ít hệ số tần số thấp của khối, tương thích với cơ chế nén của chuẩn JPEG.
 
-#### 3. Phân tích giá trị suy biến (SVD)
+### 3. Phân tích giá trị suy biến (SVD)
 
 SVD được áp dụng trên các hệ số DCT của mỗi khối. Phép phân tích SVD phân rã ma trận thành các thành phần quay và co giãn:
 
@@ -71,7 +69,7 @@ $$
 
 Các giá trị suy biến $\sigma_i$ đại diện cho năng lượng cấu trúc cốt lõi của khối ảnh. Do các giá trị này cực kỳ ổn định trước các biến đổi hình học, việc tinh chỉnh chúng giúp chữ kí chống chịu tốt nhất trước các thao tác co giãn, cắt xén và xoay ảnh.
 
-#### 4. Nhúng Chữ Ký và Tái Tạo Ảnh
+### 4. Nhúng Chữ Ký và Tái Tạo Ảnh
 
 Các bit chữ kí $W$ được nhúng bằng cách thay đổi các giá trị suy biến với hệ số lực nhúng $\alpha$:
 
@@ -99,7 +97,7 @@ graph TD
 
 ---
 
-### Triển Khai Bằng Rust và Tích Hợp Hệ Thống
+## Triển Khai Bằng Rust và Tích Hợp Hệ Thống
 
 Để chữ kí ẩn được xử lý trực tiếp, nhanh chóng trên thiết bị của nghệ sĩ mà không cần cài đặt môi trường Python phức tạp, ứng dụng Hope tối ưu hóa việc biến đổi ma trận thông qua mã máy biên dịch gốc.
 
@@ -111,7 +109,7 @@ Các tối ưu hóa cấu trúc nổi bật trong bản Rust bao gồm:
 
 ---
 
-### Ghi nhận Đóng góp và Mã nguồn mở
+## Ghi nhận Đóng góp và Mã nguồn mở
 
 Tính năng này được hoàn thiện nhờ đóng góp từ các thư viện mã nguồn mở và các nhà phát triển:
 

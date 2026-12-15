@@ -4,6 +4,8 @@ import { getCollection } from "astro:content";
 import XMLBuilder from "fast-xml-builder";
 import { resolveURL } from "ufo";
 
+import { LEGAL_SLUGS } from "@/lib/legal";
+
 export async function GET(context: APIContext) {
   const builder = new XMLBuilder({
     format: true,
@@ -14,7 +16,8 @@ export async function GET(context: APIContext) {
   const vnPosts = await getCollection("vnBlog");
   const enPosts = await getCollection("enBlog");
 
-  const staticPages = ["", "/blog", "/privacy", "/terms", "/en", "/en/blog"];
+  const legalPages = LEGAL_SLUGS.flatMap((slug) => [`/${slug}`, `/en/${slug}`]);
+  const staticPages = ["", "/blog", "/en", "/en/blog", ...legalPages];
 
   const urls = [
     ...staticPages.map((page) => ({

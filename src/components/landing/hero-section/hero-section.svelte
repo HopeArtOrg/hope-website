@@ -131,6 +131,7 @@
     class=":uno: hidden invisible pointer-events-none items-center inset-y-0 left-0 right-0 justify-center absolute lg:flex"
   >
     <StarIcon
+      aria-hidden="true"
       class=":uno: text-[oklch(0.18_0.01_60/0.35)] h-[80dvh] w-[80dvh] dark:text-[oklch(0.55_0.04_255/0.25)] xl:h-[90dvh] xl:w-[90dvh]"
     />
   </div>
@@ -140,6 +141,7 @@
     class=":uno: flex invisible items-center justify-center relative lg:hidden"
   >
     <StarIcon
+      aria-hidden="true"
       class=":uno: text-[oklch(0.18_0.01_60/0.45)] size-48 dark:text-[oklch(0.55_0.04_255/0.35)] sm:size-64"
     />
   </div>
@@ -147,7 +149,7 @@
   <DefinitionPanel bind:ref={definitionRef} position="right" vertical class=":uno: bottom-32">
     <span class=":uno: text-sm text-right">
       Hope
-      <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
+      <Icon icon="lucide:star" class=":uno: size-3.5 inline" aria-hidden="true" />
       -
       <span class=":uno: font-mono">/h&#x0259;&#x028A;p/</span>
       <br />
@@ -168,7 +170,6 @@
     class=":uno: flex flex-col gap-6 w-full invisible items-center relative z-10 lg:items-start"
   >
     <h1
-      aria-label="Hope:Re"
       class=":uno: text-5xl text-foreground tracking-tight font-bold font-mono lg:text-7xl sm:text-6xl"
     >
       Hope:Re
@@ -186,6 +187,6 @@
   </div>
 
   <div class=":uno: flex inset-x-0 bottom-8 justify-center absolute z-10 sm:bottom-12">
-    <ScrollDownPill onclick={scrollToNextSection} />
+    <ScrollDownPill label={t("hero.scrollDown")} onclick={scrollToNextSection} />
   </div>
 </section>

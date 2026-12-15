@@ -4,8 +4,6 @@ description: Phiên bản đầu tiên của Hope App chính thức ra mắt
 publishDate: 2025-12-22
 ---
 
-# Hope-AD: Cơ chế Phòng vệ (Advanced Adversarial Defense)
-
 Dự án **Hope-AD** (Hope Adversarial Defense) cung cấp một bộ công cụ bảo vệ bản quyền hình ảnh, được thiết kế để chống lại việc khai thác ngoài ý muốn bởi các mô hình Generative AI (Stable Diffusion, LoRA, etc.). Hệ thống tích hợp hai phương pháp phòng vệ dựa trên nhiễu adversarial perturbations, tiêu biểu là **Nightshade** và **Glaze**.
 
 **Phiên bản hiện tại:** 1.1.1
@@ -89,14 +87,14 @@ Trong đó:
           <img
             src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00124-3311833205.png"
             width="256"
-            alt="Before 1"
+            alt="Ảnh gốc trước khi xử lý (mẫu 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00123-3777966855.png?raw=true"
             width="256"
-            alt="After 1"
+            alt="Ảnh sau khi xử lý (mẫu 1)"
           />
         </td>
       </tr>
@@ -108,14 +106,14 @@ Trong đó:
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00122-4241800357.png?raw=true"
             width="256"
-            alt="Before 2"
+            alt="Ảnh gốc trước khi xử lý (mẫu 2)"
           />
         </td>
         <td align="center">
           <img
             src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00121-3959498821.png"
             width="256"
-            alt="After 2"
+            alt="Ảnh sau khi xử lý (mẫu 2)"
           />
         </td>
       </tr>
@@ -194,14 +192,14 @@ Trong đó:
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/NightShade%20Clean.png?raw=true"
             width="200%"
-            alt="Before 1"
+            alt="Ảnh gốc trước khi xử lý (mẫu 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GL.png?raw=true"
             width="200%"
-            alt="Before 2"
+            alt="Ảnh gốc trước khi xử lý (mẫu 2)"
           />
         </td>
       </tr>
@@ -213,14 +211,14 @@ Trong đó:
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/Nightpoison.png?raw=true"
             width="200%"
-            alt="After 1"
+            alt="Ảnh sau khi xử lý (mẫu 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/yes.png?raw=true"
             width="200%"
-            alt="After 2"
+            alt="Ảnh sau khi xử lý (mẫu 2)"
           />
         </td>
       </tr>
@@ -321,14 +319,14 @@ Kết quả là mô hình AI sẽ "nhìn thấy" một phong cách hoàn toàn k
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE.png?raw=true"
             width="256"
-            alt="Before 1"
+            alt="Ảnh gốc trước khi xử lý (mẫu 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE2.png?raw=true"
             width="256"
-            alt="After 1"
+            alt="Ảnh sau khi xử lý (mẫu 1)"
           />
         </td>
       </tr>
@@ -340,14 +338,14 @@ Kết quả là mô hình AI sẽ "nhìn thấy" một phong cách hoàn toàn k
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4CL.png?raw=true"
             width="256"
-            alt="Before 2"
+            alt="Ảnh gốc trước khi xử lý (mẫu 2)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4.png?raw=true"
             width="256"
-            alt="After 2"
+            alt="Ảnh sau khi xử lý (mẫu 2)"
           />
         </td>
       </tr>
@@ -444,7 +442,7 @@ Delta (δ) = Ảnh_Bảo_Vệ_512px - Ảnh_Gốc_Resize_512px
 
 **Ưu điểm:**
 
-- ✅ Giữ nguyên 100% chi tiết ảnh gốc
+- ✅ Giữ phần lớn chi tiết ảnh gốc
 - ✅ Chỉ thêm lớp nhiễu bảo vệ mỏng
 - ✅ Hoạt động với mọi độ phân giải (4K, 8K...)
 
@@ -499,7 +497,7 @@ Nếu model local bị thiếu, hệ thống tự động tải từ `runwayml/s
 
 > **Tóm lại**:
 >
-> "Nightshade và Glaze là 2 lựa chọn được chúng mình khuyến khích sử dụng để đạt hiệu quả tốt nhất." - _Noah_
+> "Nightshade và Glaze là 2 lựa chọn được chúng mình khuyến khích sử dụng như các lựa chọn được khuyến nghị." - _Noah_
 >
 > "lmao" - _QD_
 
@@ -507,7 +505,7 @@ Nếu model local bị thiếu, hệ thống tự động tải từ `runwayml/s
 
 ### Q: Hiệu quả trên các tập dữ liệu nhỏ (Few-Shot Learning)?
 
-**A: Hiệu quả cao.** Việc tinh chỉnh mô hình khuếch tán (finetuning) như LoRA hay DreamBooth rất nhạy cảm với chất lượng của tập dữ liệu nhỏ ($N \approx 5-20$). Nếu **Tỷ lệ Nhiễm độc (Poison Ratio)** cao (ví dụ: 100% tập huấn luyện bị nhiễu), các gradient sẽ liên tục phân kỳ khỏi điểm cực tiểu toàn cục, dẫn đến **Overfitting on Poisoned Features**.
+**A: Hiệu quả phụ thuộc vào thiết lập.** Việc tinh chỉnh mô hình khuếch tán (finetuning) như LoRA hay DreamBooth rất nhạy cảm với chất lượng của tập dữ liệu nhỏ ($N \approx 5-20$). Nếu **Tỷ lệ Nhiễm độc (Poison Ratio)** cao (ví dụ: 100% tập huấn luyện bị nhiễu), các gradient sẽ liên tục phân kỳ khỏi điểm cực tiểu toàn cục, dẫn đến **Overfitting on Poisoned Features**.
 
 ### Q: Tại sao Img2Img/Interrogation vẫn hoạt động?
 
@@ -547,9 +545,9 @@ Nhưng thay vì là biện pháp phòng thủ chống lại việc style mimicry
 
 A: **Tin tưởng, nhưng không tuyệt đối.**
 
-1.  **Về mặt Thuật toán**: Hope-AD sử dụng chung thuật toán lõi (Projected Gradient Descent) với bản chính gốc của ĐH Chicago (Glaze/Nightshade Team). Nên hiệu quả tấn công là tương đương.
+1.  **Về mặt Thuật toán**: Hope-AD sử dụng chung thuật toán lõi (Projected Gradient Descent) với bản chính gốc của ĐH Chicago (Glaze/Nightshade Team). Nên cách tiếp cận tấn công tương tự, dù kết quả thay đổi theo mô hình và thiết lập.
 2.  **Về mặt Thực tế**:
-    - **Hiệu quả cao (80-90%)**: Với các model phổ biến như Stable Diffusion 1.5, SDXL, NAI (Anime).
+    - **Kết quả khác nhau được người duy trì ghi nhận**: Một số người dùng báo cáo kết quả tốt hơn với các model phổ biến như Stable Diffusion 1.5, SDXL hoặc NAI (Anime); các kết quả này chưa được đánh giá độc lập tại đây.
     - **Hiệu quả thấp hơn**: Với các model quá mới hoặc kiến trúc quá khác (Midjourney v6, DALL-E 3, Gemini Banana Pro, GPT-4o, etc.) - do chúng không công khai mã nguồn để tấn công.
 3.  **Lời khuyên chân thành**: Không có công cụ nào bảo vệ được 100%. Hope-AD giống như một cái "khóa cửa" xịn cho ngôi nhà nghệ thuật của bạn. Nó chặn được hầu hết những kẻ tò mò, táy máy tay chân lôi ảnh về train (chiếm đa số). Còn nếu gặp chuyên gia cố tình phá khóa thì rất khó. Nhưng bạn yên tâm, tranh của mình chưa đến mức bị các đại ty để ý đâu. Cứ dùng để an tâm sáng tạo nhé!
 

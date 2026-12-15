@@ -4,11 +4,11 @@
 
   type Props = {
     id: string;
-    title?: string;
+    title: string;
     class?: string;
   };
 
-  const { id, title = "YouTube video player", class: className }: Props = $props();
+  const { id, title, class: className }: Props = $props();
 </script>
 
 <div
@@ -27,9 +27,9 @@
     class=":uno: border border-border/50 rounded-xs bg-black/5 w-full aspect-video shadow-2xl shadow-primary/5 relative overflow-hidden"
   >
     <iframe
-      src="https://www.youtube.com/embed/{id}"
+      src="https://www.youtube-nocookie.com/embed/{id}"
       {title}
-      frameborder="0"
+      loading="lazy"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
       referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen

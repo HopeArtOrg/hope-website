@@ -7,40 +7,61 @@
     "about": "About Us",
     "demo": "Demo",
     "skipToContent": "Skip to content",
-    "author": "Authors"
+    "author": "Authors",
+    "menuOpen": "Open menu",
+    "menuClose": "Close",
+    "navigationLabel": "Navigation",
+    "primaryLabel": "Primary navigation"
   },
   "site": {
     "title": "Hope Art",
-    "description": "Hope:Re - An effective and compact tool for preventing the theft of artistic intellectual property"
+    "description": "Hope:Re - A compact, free, open-source tool for adding hidden watermarks and adversarial perturbations to artwork"
   },
   "hero": {
     "description": "A small friend of the artistic souls",
     "download": "Download",
     "downloadFor": "Download for",
     "github": "View on GitHub",
-    "comingSoon": "Coming soon to"
+    "comingSoon": "Coming soon to",
+    "moreDownloads": "More download options",
+    "scrollDown": "Scroll down to the next section"
   },
   "theme": {
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "toggle": "Toggle color theme",
+    "label": "Color theme"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "a11y": {
+    "opensInNewTab": "opens in a new tab",
+    "carouselRole": "carousel",
+    "slideRole": "slide"
   },
   "about": {
     "heading": "What is Hope?",
-    "description1": "Hope:Re is a <strong>free, open-source tool</strong> built to protect your artwork from being scraped, trained, or copied by generative AI without your permission.",
-    "description2": "In a nutshell, it adds <strong>invisible changes</strong> (adversarial perturbations) and a permanent <strong>hidden watermark</strong> (using <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-foreground transition-colors\">blind_watermark</a>) to your images. This shields your unique style and proves your ownership, even if the image is cropped or compressed.",
+    "description1": "Hope:Re is a <strong>free, open-source tool</strong> designed to help protect your artwork from being scraped, trained on, or copied by generative AI without your permission.",
+    "description2": "In short, it adds <strong>invisible changes</strong> (adversarial perturbations) and a <strong>hidden watermark</strong> (using <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm\">blind_watermark<span class=\"sr-only\"> (opens in a new tab)</span></a>) to your images. These techniques are intended to make unauthorized style mimicry and scraping harder and to help support ownership claims after some edits, although no protection method is guaranteed.",
     "cta": "Learn more",
-    "screenshot": "Hope:Re application screenshots"
+    "screenshot": "Hope:Re application screenshots",
+    "cycleScreenshots": "Cycle application screenshots",
+    "screenshotAlt1": "Hope:Re application interface showing image protection controls",
+    "screenshotAlt2": "Hope:Re application interface showing protection settings",
+    "screenshotAlt3": "Hope:Re application interface showing an image preview",
+    "starButton": "Play star animation"
   },
   "messageAnimation": {
     "label": "Messages from Hope Art"
   },
   "demo": {
     "heading": "How does it work?",
-    "description": "Hope:Re integrates algorithms from <strong>The Glaze Project</strong> (Glaze, Nightshade, and Noise) to overlay an invisible protection layer.<br /><br />This perturbation neutralizes img2img styles, preventing generative AI models from successfully replicating or learning your art style.",
+    "description": "Hope:Re integrates algorithms from <strong>The Glaze Project</strong> (Glaze, Nightshade, and Noise) to apply an invisible perturbation layer.<br /><br />This perturbation is intended to disrupt img2img style transfer and make it harder for generative AI models to replicate or learn your art style. No tool can guarantee complete protection.",
     "courtesy": "Courtesy of",
     "watermarkHeading": "How does it work?",
-    "watermarkDescription": "Hope:Re embeds an <strong>invisible signature</strong> deep within the image's frequency spectrum (powered by <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline\">blind_watermark</a>).<br /><br />Unlike standard watermarks, this hidden mark is <strong>indestructible</strong>—remaining fully extractable even after cropping, compression, or screenshotting.",
+    "watermarkDescription": "Hope:Re embeds an <strong>invisible signature</strong> in the image's frequency spectrum (powered by <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm\">blind_watermark<span class=\"sr-only\"> (opens in a new tab)</span></a>).<br /><br />Unlike visible watermarks, this hidden mark is intended to help recover ownership information after some edits such as cropping or compression. Recovery success depends on the image and the edits applied.",
     "watermarkLabel": "Protected",
     "originalLabel": "Original",
     "triggerEmbed": "Embed Signature",
@@ -53,7 +74,39 @@
     "watermarkMethodDct": "DCT (Cosine)",
     "watermarkMethodSvd": "SVD (Value Dec.)",
     "prevSlide": "Previous slide",
-    "nextSlide": "Next slide"
+    "nextSlide": "Next slide",
+    "carouselLabel": "Interactive protection demo",
+    "slideLabel": "Slide {current} of {total}: {title}",
+    "slideAdversarial": "Adversarial protection",
+    "slideWatermark": "Frequency watermarking",
+    "imageAlt1": "Sample artwork 1 shown in the adversarial protection demo",
+    "imageAlt2": "Sample artwork 2 shown in the adversarial protection demo",
+    "imageAlt3": "Sample artwork 3 shown in the adversarial protection demo",
+    "imageAlt4": "Sample artwork 4 shown in the adversarial protection demo",
+    "imageAlt5": "Sample artwork 5 shown in the adversarial protection demo",
+    "imageAlt6": "Sample artwork 6 shown in the adversarial protection demo",
+    "watermarkImageAlt": "Sample artwork used in the frequency watermark demo",
+    "cycleImages": "Cycle demo images",
+    "attackedLabel": "Edited image",
+    "spectrumTitle": "Transforming spectrum",
+    "spectrumSubtitle": "Embedding frequency watermark",
+    "embeddedLabel": "Watermark embedded (visually subtle)",
+    "croppedLabel": "Cropped and compressed (demo)",
+    "bandLl": "LL (low frequency)",
+    "bandLh": "LH (horizontal)",
+    "bandHl": "HL (vertical)",
+    "bandHh": "HH (diagonal noise)",
+    "scanLine1": "[SYSTEM] Scanning frequency spectrum...",
+    "scanLine2": "[DWT/DCT] Extracting coefficients...",
+    "scanFound": "Signature found: \"© Haruyu Sato - Authorized\"",
+    "scanDemoNote": "[Simulated demo output]",
+    "statusRegionLabel": "Watermark demo status",
+    "statusIdle": "Demo status: original image",
+    "statusEmbedding": "Demo status: embedding watermark",
+    "statusWatermarked": "Demo status: watermark embedded",
+    "statusDistorted": "Demo status: image cropped and compressed",
+    "statusExtracting": "Demo status: extracting watermark",
+    "statusExtracted": "Demo status: signature found in this simulated demo"
   },
   "author": {
     "heading": "The creator",
@@ -66,21 +119,43 @@
     "facebook": "Facebook",
     "portfolio": "Portfolio",
     "prevSlide": "Previous author",
-    "nextSlide": "Next author"
+    "nextSlide": "Next author",
+    "carouselLabel": "Creator profiles",
+    "slideLabel": "Slide {current} of {total}: {name}",
+    "photoAlt": "Portrait of {name}",
+    "photoAltBack": "Alternate portrait of {name}",
+    "shufflePhotos": "Shuffle photos of {name}",
+    "revealEffects": "Reveal effects for {name}"
   },
   "footer": {
     "license": "Released under",
     "email": "Email",
     "terms": "Terms of Service",
     "privacy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "refundPolicy": "Refund Policy",
+    "cookiePreferences": "Cookie preferences",
     "miscellaneous": "Miscellaneous",
     "blog": "Blog",
     "sitemap": "Sitemap",
     "rss": "RSS Feed",
     "feedback": "Feedback",
+    "githubLabel": "Hope website on GitHub",
     "bannerText": "Crafted with love for humanity.",
     "bannerCta": "Support",
     "bannerCtaLink": "https://www.instagram.com/designersforpalestine/"
+  },
+  "consent": {
+    "bannerHeading": "Analytics and privacy",
+    "bannerText": "We use optional GoatCounter analytics only if you accept. It sets no cookies and records aggregate page views. You can change your choice anytime from Cookie preferences in the footer.",
+    "accept": "Accept analytics",
+    "reject": "Reject non-essential",
+    "preferencesHeading": "Cookie preferences",
+    "preferencesText": "Optional GoatCounter analytics loads only after you accept. You can withdraw consent at any time.",
+    "currentAccepted": "Analytics is currently accepted on this browser.",
+    "currentRejected": "Analytics is currently rejected on this browser.",
+    "close": "Close",
+    "cookiePolicyLink": "Read the Cookie Policy"
   },
   "blog": {
     "heading": "Blogs",

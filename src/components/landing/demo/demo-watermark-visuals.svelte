@@ -4,6 +4,8 @@
   export type DemoWatermarkVisualsProps = {
     lang: Locale;
   };
+
+  type DemoStatus = "idle" | "embedding" | "watermarked" | "distorted" | "extracting" | "extracted";
 </script>
 
 <script lang="ts">
@@ -18,12 +20,24 @@
   const { lang = "vn" }: DemoWatermarkVisualsProps = $props();
   const t = useTranslations(lang);
 
-  let status = $state<
-    "idle" | "embedding" | "watermarked" | "distorted" | "extracting" | "extracted"
-  >("idle");
+  let status = $state<DemoStatus>("idle");
 
   let scannerEl = $state<HTMLDivElement | null>(null);
   let scannerTween = $state<gsap.core.Tween | null>(null);
+
+  const statusMessage = $derived(
+    status === "idle"
+      ? t("demo.statusIdle")
+      : status === "embedding"
+        ? t("demo.statusEmbedding")
+        : status === "watermarked"
+          ? t("demo.statusWatermarked")
+          : status === "distorted"
+            ? t("demo.statusDistorted")
+            : status === "extracting"
+              ? t("demo.statusExtracting")
+              : t("demo.statusExtracted"),
+  );
 
   $effect(() => {
     if (status === "extracting" && scannerEl) {
@@ -72,7 +86,12 @@
 </script>
 
 <div class=":uno: flex flex-col w-full items-center">
+  <p class=":uno: sr-only" role="status" aria-live="polite" aria-atomic="true">
+    {statusMessage}
+  </p>
   <div
+    role="group"
+    aria-label={t("demo.statusRegionLabel")}
     class=":uno: border border-border/50 rounded-lg bg-background max-w-xs w-full aspect-4/3 shadow-lg relative overflow-hidden md:max-w-md sm:max-w-[340px]"
   >
     <div class=":uno: pointer-events-none left-3 top-3 absolute z-30">
@@ -83,7 +102,7 @@
           ? t("demo.originalLabel")
           : status === "watermarked"
             ? t("demo.watermarkLabel")
-            : "Attacked Image"}
+            : t("demo.attackedLabel")}
       </span>
     </div>
 
@@ -103,7 +122,7 @@
     {#if status === "idle"}
       <enhanced:img
         src={demo}
-        alt=""
+        alt={t("demo.watermarkImageAlt")}
         loading="lazy"
         decoding="async"
         class=":uno: h-full w-full block object-cover"
@@ -123,9 +142,9 @@
             class=":uno: h-full w-full object-cover blur-[2px] contrast-[0.9]"
           />
           <span
-            class=":uno: text-[9px] text-muted-foreground/60 font-mono select-none bottom-1 right-2 absolute"
+            class=":uno: text-[10px] text-muted-foreground font-mono select-none bottom-1 right-2 absolute"
           >
-            LL (Low Freq)
+            {t("demo.bandLl")}
           </span>
         </div>
         <div class=":uno: bg-background relative overflow-hidden">
@@ -137,9 +156,9 @@
             class=":uno: h-full w-full object-cover brightness-[0.7] contrast-[6] grayscale invert-[0.1]"
           />
           <span
-            class=":uno: text-[9px] text-muted-foreground/60 font-mono select-none bottom-1 right-2 absolute"
+            class=":uno: text-[10px] text-muted-foreground font-mono select-none bottom-1 right-2 absolute"
           >
-            LH (Horiz)
+            {t("demo.bandLh")}
           </span>
         </div>
         <div class=":uno: bg-background relative overflow-hidden">
@@ -151,9 +170,9 @@
             class=":uno: h-full w-full rotate-90 object-cover brightness-[0.7] contrast-[6] grayscale invert-[0.1]"
           />
           <span
-            class=":uno: text-[9px] text-muted-foreground/60 font-mono select-none bottom-1 right-2 absolute"
+            class=":uno: text-[10px] text-muted-foreground font-mono select-none bottom-1 right-2 absolute"
           >
-            HL (Vert)
+            {t("demo.bandHl")}
           </span>
         </div>
         <div class=":uno: bg-background relative overflow-hidden">
@@ -165,9 +184,9 @@
             class=":uno: opacity-50 h-full w-full object-cover brightness-[0.4] contrast-[12] grayscale"
           />
           <span
-            class=":uno: text-[9px] text-muted-foreground/60 font-mono select-none bottom-1 right-2 absolute"
+            class=":uno: text-[10px] text-muted-foreground font-mono select-none bottom-1 right-2 absolute"
           >
-            HH (Diag Noise)
+            {t("demo.bandHh")}
           </span>
         </div>
       </div>
@@ -178,12 +197,16 @@
         <div
           class=":uno: p-4 border border-primary/20 rounded-lg bg-background/90 flex flex-col max-w-[200px] shadow-xl items-center justify-center"
         >
-          <Icon icon="lucide:binary" class=":uno: text-primary size-6 animate-bounce" />
+          <Icon
+            icon="lucide:binary"
+            class=":uno: text-primary size-6 animate-bounce"
+            aria-hidden="true"
+          />
           <span class=":uno: text-xs text-foreground font-bold font-mono mt-2 text-center">
-            Transforming Spectrum
+            {t("demo.spectrumTitle")}
           </span>
-          <span class=":uno: text-[9px] text-muted-foreground font-mono mt-1 text-center">
-            Embedding frequency watermark
+          <span class=":uno: text-[10px] text-muted-foreground font-mono mt-1 text-center">
+            {t("demo.spectrumSubtitle")}
           </span>
         </div>
       </div>
@@ -193,18 +216,22 @@
       <div class=":uno: h-full w-full relative">
         <enhanced:img
           src={demo}
-          alt=""
+          alt={t("demo.watermarkImageAlt")}
           loading="lazy"
           decoding="async"
           class=":uno: h-full w-full block object-cover"
         />
         <div class=":uno: bg-primary/5 pointer-events-none inset-0 absolute animate-pulse"></div>
         <div
-          class=":uno: px-3 py-1.5 border border-emerald-500/30 rounded bg-background/90 flex gap-1.5 max-w-[260px] shadow-lg items-center bottom-3 left-1/2 absolute z-30 -translate-x-1/2"
+          class=":uno: px-3 py-1.5 border border-primary/30 rounded bg-background/90 flex gap-1.5 max-w-[260px] shadow-lg items-center bottom-3 left-1/2 absolute z-30 -translate-x-1/2"
         >
-          <Icon icon="lucide:check-circle" class=":uno: text-emerald-500 flex-shrink-0 size-4" />
+          <Icon
+            icon="lucide:check-circle"
+            class=":uno: text-primary flex-shrink-0 size-4"
+            aria-hidden="true"
+          />
           <span class=":uno: text-[10px] text-foreground font-mono font-semibold">
-            Watermark Embedded (100% Invisible)
+            {t("demo.embeddedLabel")}
           </span>
         </div>
       </div>
@@ -214,23 +241,23 @@
       <div class=":uno: h-full w-full relative">
         <enhanced:img
           src={demo}
-          alt=""
+          alt={t("demo.watermarkImageAlt")}
           loading="lazy"
           decoding="async"
           class=":uno: h-full w-full block object-cover brightness-[0.7] contrast-[0.9] grayscale filter"
         />
 
         <div
-          class=":uno: border border-red-500 border-dashed bg-red-500/10 flex h-1/2 w-1/2 items-center right-4 top-4 justify-center absolute z-20"
+          class=":uno: border border-destructive border-dashed bg-destructive/10 flex h-1/2 w-1/2 items-center right-4 top-4 justify-center absolute z-20"
         >
           <span
-            class=":uno: text-[9px] text-red-500 font-bold font-mono px-1 py-0.5 border border-red-500/20 rounded bg-background/90 shadow"
+            class=":uno: text-[10px] text-destructive font-bold font-mono px-1 py-0.5 border border-destructive/40 rounded bg-background/90 shadow"
           >
-            Cropped & Compressed (10%)
+            {t("demo.croppedLabel")}
           </span>
         </div>
 
-        <div class=":uno: bg-red-500/5 pointer-events-none inset-0 absolute"></div>
+        <div class=":uno: bg-destructive/5 pointer-events-none inset-0 absolute"></div>
 
         {#if status === "extracting"}
           <div
@@ -241,15 +268,19 @@
 
         {#if status === "extracted"}
           <div
-            class=":uno: text-[9px] text-primary font-mono p-2.5 text-left border border-border/80 rounded bg-background/95 shadow-2xl inset-x-3 bottom-3 absolute z-30 backdrop-blur"
+            class=":uno: text-[10px] text-primary font-mono p-2.5 text-left border border-border/80 rounded bg-background/95 shadow-2xl inset-x-3 bottom-3 absolute z-30 backdrop-blur"
           >
-            <div class=":uno: text-primary/70">[SYSTEM] Scanning frequency spectrum...</div>
-            <div class=":uno: text-primary/70">[DWT/DCT] Extracting coefficients...</div>
-            <div class=":uno: text-emerald-500 font-bold mt-0.5 flex gap-1 items-center">
-              <Icon icon="lucide:shield-check" class=":uno: text-emerald-500 size-3" />
-              Signature Found: "&copy; Haruyu Sato - Authorized"
+            <div class=":uno: text-primary">{t("demo.scanLine1")}</div>
+            <div class=":uno: text-primary">{t("demo.scanLine2")}</div>
+            <div class=":uno: text-foreground font-bold mt-0.5 flex gap-1 items-center">
+              <Icon
+                icon="lucide:shield-check"
+                class=":uno: text-primary size-3"
+                aria-hidden="true"
+              />
+              {t("demo.scanFound")}
             </div>
-            <div class=":uno: text-[8px] text-primary/50 mt-0.5">[Frequency Match: 99.7%]</div>
+            <div class=":uno: text-muted-foreground mt-0.5">{t("demo.scanDemoNote")}</div>
           </div>
         {/if}
       </div>

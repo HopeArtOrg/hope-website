@@ -27,3 +27,15 @@ export function getLocalePath(lang: Locale, path: string) {
 
   return `/${lang}${normalizedPath}`;
 }
+
+export function getHtmlLang(lang: Locale): "vi" | "en" {
+  return lang === "vn" ? "vi" : "en";
+}
+
+export function getOgLocale(lang: Locale): "vi_VN" | "en_US" {
+  return lang === "vn" ? "vi_VN" : "en_US";
+}
+
+export function formatMessage(template: string, values: Record<string, string>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+}

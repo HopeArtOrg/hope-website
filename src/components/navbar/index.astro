@@ -22,4 +22,4 @@ const defaultLinks = navLinks.map(({ key, path, icon }) => ({
 const { links = defaultLinks } = Astro.props;
 ---
 
-<Navbar homePath={homePath} links={links} client:load />
+<Navbar homePath={homePath} links={links} {lang} client:load />

@@ -17,7 +17,9 @@
   let { lang = "vn", containerRef = $bindable(null) }: AboutImageProps = $props();
 
   const t = useTranslations(lang);
-  const screenshotAlt = $derived(t("about.screenshot"));
+  const screenshotAlt1 = $derived(t("about.screenshotAlt1"));
+  const screenshotAlt2 = $derived(t("about.screenshotAlt2"));
+  const screenshotAlt3 = $derived(t("about.screenshotAlt3"));
 
   let positions = $state([0, 1, 2]);
 
@@ -30,8 +32,8 @@
   bind:this={containerRef}
   type="button"
   onclick={cycleCards}
-  class=":uno: mx-auto text-left max-w-[240px] w-full cursor-pointer relative group focus:outline-none lg:max-w-sm sm:max-w-[280px]"
-  aria-label="Cycle screenshots"
+  class=":uno: mx-auto text-left max-w-[240px] w-full cursor-pointer relative group rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background lg:max-w-sm sm:max-w-[280px]"
+  aria-label={t("about.cycleScreenshots")}
 >
   <enhanced:img
     src={screenshot1}
@@ -50,7 +52,7 @@
   >
     <enhanced:img
       src={screenshot1}
-      alt={`${screenshotAlt} 1`}
+      alt={screenshotAlt1}
       loading="lazy"
       decoding="async"
       class=":uno: h-auto w-full block"
@@ -69,7 +71,7 @@
   >
     <enhanced:img
       src={screenshot2}
-      alt={`${screenshotAlt} 2`}
+      alt={screenshotAlt2}
       loading="lazy"
       decoding="async"
       class=":uno: h-auto w-full block"
@@ -88,7 +90,7 @@
   >
     <enhanced:img
       src={screenshot3}
-      alt={`${screenshotAlt} 3`}
+      alt={screenshotAlt3}
       loading="lazy"
       decoding="async"
       class=":uno: h-auto w-full block"

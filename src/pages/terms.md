@@ -1,82 +1,82 @@
 ---
 layout: ../layouts/reading-layout.astro
 title: "Điều khoản và Điều kiện"
-description: "Các Điều khoản và Điều kiện này quy định việc sử dụng phần mềm mã nguồn mở của chúng tôi, nêu chi tiết thỏa thuận cấp phép, hướng dẫn đóng góp cộng đồng, bảo hộ thương hiệu và các tuyên bố miễn trừ trách nhiệm thiết yếu."
-publishDate: 2026-05-19
+description: "Điều khoản và Điều kiện cho trang web và phần mềm mã nguồn mở miễn phí Hope:RE, bao gồm sử dụng hợp lý, đóng góp, sở hữu trí tuệ, liên kết bên thứ ba và tuyên bố miễn trừ trách nhiệm."
+publishDate: 2026-12-16
 ---
 
-# ĐIỀU KHOẢN VÀ ĐIỀU KIỆN SỬ DỤNG
+**Cập nhật lần cuối:** 16/12/2026
 
-**Cập nhật lần cuối:** 19/05/2026
+Chào mừng bạn đến với **Hope:RE**. Các Điều khoản và Điều kiện ("Điều khoản") này điều chỉnh việc sử dụng trang web tại [https://hope-art.app](https://hope-art.app) cùng phần mềm Hope:RE và các tài liệu liên quan của dự án **Hope Art**. Bằng việc truy cập trang web hoặc sử dụng phần mềm, bạn đồng ý với các Điều khoản này. Nếu không đồng ý, vui lòng không sử dụng trang web hoặc phần mềm.
 
-Chào mừng bạn đến với **Hope:RE**. Bằng cách tải xuống, cài đặt, truy cập hoặc sử dụng phần mềm và các dịch vụ liên quan của chúng tôi, bạn đồng ý chịu sự ràng buộc của các Điều khoản và Điều kiện sau đây. Nếu bạn không đồng ý với bất kỳ phần nào của các điều khoản này, vui lòng ngừng sử dụng phần mềm ngay lập tức.
+## 1. Mô tả Dịch vụ
 
----
-
-## 1. Chấp nhận các Điều khoản
-
-Bằng cách sử dụng **Hope:RE**, bạn xác nhận rằng bạn đã đọc, hiểu và đồng ý tuân thủ tất cả các quy định của các Điều khoản này. Các điều khoản này áp dụng cho tất cả người dùng, nhà phát triển và bất kỳ ai truy cập hoặc sử dụng phần mềm.
+- **Phần mềm Hope:RE:** là phần mềm máy tính mã nguồn mở miễn phí phát hành theo **Giấy phép MIT**, chạy cục bộ trên thiết bị của bạn.
+- **Trang web:** cung cấp thông tin về Hope:RE, liên kết tải xuống, tài liệu, bài viết và liên kết đến tài nguyên cộng đồng.
+- **Không có tài khoản hay thanh toán:** trang web không cung cấp tài khoản người dùng, gói đăng ký, thành viên, dịch vụ trả phí, sản phẩm vật lý hay sản phẩm số để mua và không xử lý thanh toán. Không có quan hệ mua bán, hủy hay hoàn tiền nào được tạo ra qua trang web.
 
 ## 2. Giấy phép Phần mềm
 
-**Hope:RE** là một phần mềm mã nguồn mở và được phân phối hoàn toàn miễn phí theo **Giấy phép MIT**.
+Mã nguồn Hope:RE được phân phối theo **Giấy phép MIT** trong kho dự án. Quyền sử dụng, sao chép, sửa đổi và phân phối lại phần mềm được điều chỉnh bởi tệp `LICENSE` và Giấy phép MIT. Nếu các Điều khoản này xung đột với Giấy phép MIT về việc sử dụng phần mềm, Giấy phép MIT sẽ điều chỉnh việc sử dụng đó.
 
-- Tất cả mã nguồn, phương thức sử dụng, sao chép, sửa đổi và phân phối lại phải tuân thủ nghiêm ngặt các quy định được nêu trong tệp `LICENSE` đi kèm trong thư mục gốc của phần mềm này.
-- Vi phạm các điều khoản của Giấy phép Mã nguồn mở có nghĩa là bạn tự động mất quyền sử dụng phần mềm.
+## 3. Sử dụng Hợp lý
 
-## 3. Đóng góp Cộng đồng
+Bạn đồng ý không:
 
-Chúng tôi luôn chào đón và đánh giá cao những đóng góp từ cộng đồng (bao gồm mã nguồn, báo cáo lỗi, tài liệu hoặc yêu cầu tính năng mới).
+- sử dụng trang web hoặc phần mềm trái pháp luật hiện hành;
+- cố gắng truy cập trái phép, can thiệp hoặc gây gián đoạn trang web, hạ tầng lưu trữ hoặc người dùng khác;
+- thực hiện thu thập dữ liệu tự động, tấn công từ chối dịch vụ hoặc gửi yêu cầu quá mức đến trang web hoặc nhà cung cấp lưu trữ;
+- giả mạo dự án Hope Art hoặc xuyên tạc mối liên hệ với dự án; hoặc
+- sử dụng nhãn hiệu của dự án gây nhầm lẫn hoặc vi phạm Mục 5.
 
-- Bằng cách gửi bất kỳ đóng góp nào cho **Hope:RE** (thông qua Pull Request, Issue, v.v.), bạn đồng ý rằng các đóng góp của bạn cũng sẽ được cấp phép theo giấy phép mã nguồn mở hiện tại của dự án.
-- Bạn cam đoan rằng nội dung đóng góp là tài sản hợp pháp của bạn và không vi phạm bản quyền của bất kỳ bên thứ ba nào.
-- Các đóng góp là hoàn toàn tự nguyện và không đi kèm với bất kỳ sự đền bù tài chính nào trừ khi có thỏa thuận khác bằng văn bản.
+## 4. Đóng góp Cộng đồng
 
-## 4. Miễn trừ Bảo hành
+Chúng tôi hoan nghênh đóng góp qua issue, pull request và thảo luận trên GitHub.
 
-PHẦN MỀM NÀY ĐƯỢC CUNG CẤP HOÀN TOÀN MIỄN PHÍ TRÊN CƠ SỞ **"NGUYÊN TRẠNG" (AS IS)** VÀ **"SẴN CÓ" (AS AVAILABLE)**.
+- Đóng góp là tự nguyện và không đi kèm thù lao trừ khi có thỏa thuận riêng bằng văn bản.
+- Khi gửi đóng góp, bạn đồng ý rằng đóng góp được cấp phép theo giấy phép mã nguồn mở hiện tại của dự án (hiện là Giấy phép MIT) và bạn có quyền gửi đóng góp đó.
+- Bạn chịu trách nhiệm bảo đảm đóng góp không vi phạm quyền của bên thứ ba.
+- Issue và pull request công khai tuân theo điều khoản và chính sách của GitHub.
 
-Trong phạm vi tối đa được pháp luật hiện hành cho phép, đội ngũ phát triển và những người đóng góp từ chối mọi hình thức bảo hành, dù rõ ràng hay ngụ ý, bao gồm nhưng không giới hạn ở:
+## 5. Sở hữu Trí tuệ và Thương hiệu
 
-- Bảo hành về khả năng thương mại hoặc tính phù hợp cho một mục đích cụ thể.
-- Bảo hành rằng phần mềm sẽ hoạt động không có lỗi, không bị gián đoạn, hoàn toàn an toàn hoặc bảo mật.
-- Bảo hành rằng bất kỳ lỗi hoặc khiếm khuyết phần mềm nào sẽ được khắc phục ngay lập tức.
+- **Mã nguồn mở:** được cấp phép theo Giấy phép MIT và tuân theo các điều khoản của giấy phép đó.
+- **Thương hiệu và nhận diện:** tên "Hope Art", "Hope:RE", logo dự án, nhận diện hình ảnh và tên miền chính thức thuộc dự án Hope Art. Không nội dung nào trong các Điều khoản này cấp quyền sử dụng chúng theo cách gợi ý sự chứng thực, hợp tác hoặc nguồn gốc chính thức khi chưa có sự đồng ý trước bằng văn bản.
+- **Nội dung và hình ảnh trang web:** bài viết, ảnh chụp màn hình, tác phẩm demo, ảnh tác giả và tư liệu khác có thể có tác giả hoặc điều khoản giấy phép riêng. Nguồn gốc cần được xác minh trước khi tái sử dụng; xem các hạng mục bên dưới.
 
-## 5. Giới hạn Trách nhiệm
+## 6. Liên kết, Nhúng và Dịch vụ Bên thứ ba
 
-Trong mọi trường hợp, các tác giả, nhà phát triển, những người đóng góp hoặc người giữ bản quyền của **Hope:RE** sẽ không chịu trách nhiệm cho bất kỳ khiếu nại, tổn thất hoặc thiệt hại nào (bao gồm các thiệt hại trực tiếp, gián tiếp, ngẫu nhiên, đặc biệt hoặc hệ quả) phát sinh từ:
+Trang web và phần mềm có thể liên kết hoặc nhúng dịch vụ bên thứ ba, bao gồm GitHub, GitHub Releases, GitHub Pages, Google Forms, YouTube (ở chế độ tăng cường quyền riêng tư `youtube-nocookie.com`), mạng xã hội và trang ủng hộ. Chúng tôi không kiểm soát các dịch vụ đó và không chịu trách nhiệm về nội dung, tính khả dụng, điều khoản hoặc thực tiễn quyền riêng tư của họ. Việc bạn sử dụng dịch vụ bên thứ ba tuân theo điều khoản và chính sách của nhà cung cấp đó. Video nhúng và liên kết bên ngoài có thể truyền dữ liệu kết nối như địa chỉ IP đến nhà cung cấp tương ứng.
 
-- Việc sử dụng hoặc không thể sử dụng phần mềm.
-- Mất dữ liệu, rò rỉ thông tin, hỏng hóc phần cứng hoặc hệ thống.
-- Gián đoạn kinh doanh hoặc bất kỳ tổn thất thương mại nào khác.
+## 7. Tuyên bố Miễn trừ Bảo hành
 
-_Cho dù những thiệt hại đó đã được cảnh báo trước hay phát sinh từ hợp đồng, sai sót dân sự hoặc các hành động pháp lý khác._
+TRANG WEB VÀ PHẦN MỀM ĐƯỢC CUNG CẤP "NGUYÊN TRẠNG" VÀ "SẴN CÓ" KHÔNG KÈM BẤT KỲ BẢO HÀNH NÀO, TRONG PHẠM VI TỐI ĐA PHÁP LUẬT HIỆN HÀNH CHO PHÉP. Chúng tôi từ chối các bảo hành ngụ ý về khả năng thương mại, tính phù hợp cho mục đích cụ thể, không xâm phạm quyền và việc hoạt động liên tục, không lỗi hoặc an toàn.
 
-## 6. Sở hữu Trí tuệ và Thương hiệu
+Hope:RE nhằm gây khó khăn hơn cho một số hành vi huấn luyện AI hoặc sao chép phong cách trái phép. Phần mềm không đảm bảo bảo vệ tuyệt đối, không thể ngăn mọi hành vi sao chép hoặc huấn luyện và không cung cấp tư vấn pháp lý. Bạn chịu trách nhiệm đánh giá phần mềm có đáp ứng nhu cầu của mình và tuân thủ pháp luật áp dụng.
 
-- **Mã nguồn:** Thuộc sở hữu của cộng đồng và được bảo hộ theo giấy phép mã nguồn mở đã chọn.
-- **Thương hiệu:** Tên **"Hope:RE"**, logo, nhận diện hình ảnh và tên miền chính thức là tài sản độc quyền của **Hope Art Organisation**.
-- Bạn **không được phép** sử dụng tên thương hiệu hoặc logo này để quảng bá hoặc đại diện cho các sản phẩm phái sinh hoặc dự án cá nhân của mình mà không có sự đồng ý trước bằng văn bản, nhằm tránh gây nhầm lẫn cho người dùng về nguồn gốc chính thức của phần mềm.
+## 8. Giới hạn Trách nhiệm
 
-## 7. Liên kết của Bên thứ ba
+Trong phạm vi tối đa pháp luật hiện hành cho phép, dự án Hope Art, những người duy trì, người đóng góp và người giữ bản quyền không chịu trách nhiệm cho bất kỳ thiệt hại gián tiếp, ngẫu nhiên, đặc biệt, hệ quả hoặc trừng phạt nào, hoặc mất dữ liệu, lợi nhuận, uy tín hay cơ hội kinh doanh phát sinh từ hoặc liên quan đến việc bạn sử dụng hoặc không thể sử dụng trang web hay phần mềm. Không nội dung nào trong các Điều khoản này loại trừ hoặc giới hạn trách nhiệm không thể bị loại trừ hoặc giới hạn theo pháp luật áp dụng.
 
-Phần mềm hoặc trang web của chúng tôi có thể chứa các liên kết đến các trang web, thư viện phần mềm hoặc dịch vụ của bên thứ ba không thuộc sự kiểm soát của chúng tôi. Chúng tôi không chịu trách nhiệm về nội dung, chính sách quyền riêng tư hoặc tính sẵn có của bất kỳ dịch vụ bên thứ ba nào. Bạn truy cập các liên kết này và tự chịu rủi ro.
+## 9. Thay đổi Trang web và Điều khoản
 
-## 8. Thay đổi Điều khoản
+Chúng tôi có thể sửa đổi, tạm ngừng hoặc dừng một phần trang web hoặc phần mềm, và có thể cập nhật các Điều khoản này theo thời gian. Điều khoản cập nhật sẽ được đăng trên trang này với ngày "Cập nhật lần cuối" mới. Thay đổi quan trọng sẽ được nêu rõ trên trang này. Việc bạn tiếp tục sử dụng sau khi cập nhật có nghĩa là bạn nên xem lại các Điều khoản đã sửa đổi.
 
-Chúng tôi có quyền sửa đổi, bổ sung hoặc thay thế các Điều khoản này bất kỳ lúc nào bằng cách cập nhật phiên bản mới nhất trên kho lưu trữ mã nguồn hoặc trang web chính thức của dự án.
+## 10. Luật Áp dụng và Thẩm quyền Xét xử
 
-- Việc bạn tiếp tục sử dụng phần mềm sau bất kỳ thay đổi nào đồng nghĩa với việc bạn chấp nhận các Điều khoản mới đó.
-- Bạn nên định kỳ kiểm tra trang này để nắm bắt các cập nhật mới nhất.
+Các Điều khoản này được điều chỉnh và giải thích theo luật pháp của **Việt Nam**. Tùy theo các biện pháp bảo vệ người tiêu dùng bắt buộc có thể áp dụng tại quốc gia bạn cư trú, tranh chấp liên quan đến các Điều khoản này thuộc thẩm quyền của các tòa án có thẩm quyền tại **Thành phố Hồ Chí Minh**, Việt Nam.
 
-## 9. Luật áp dụng và Thẩm quyền xét xử
+## 11. Liên hệ
 
-Các Điều khoản này sẽ được điều chỉnh và giải thích theo luật pháp của **Việt Nam**. Mọi tranh chấp phát sinh liên quan đến các điều khoản này sẽ thuộc thẩm quyền giải quyết duy nhất của các tòa án có thẩm quyền tại **Thành phố Hồ Chí Minh**.
+- **Email:** [trananhquan1009@gmail.com](mailto:trananhquan1009@gmail.com)
+- **Website:** [https://hope-art.app](https://hope-art.app)
+- **Mã nguồn ứng dụng:** [https://github.com/HopeArtOrg/hope-re](https://github.com/HopeArtOrg/hope-re)
+- **Mã nguồn trang web:** [https://github.com/HopeArtOrg/hope-website](https://github.com/HopeArtOrg/hope-website)
 
-## 10. Liên hệ với Chúng tôi
+## Hạng mục Cần Xác minh
 
-Nếu bạn có bất kỳ câu hỏi, góp ý hoặc yêu cầu nào liên quan đến các Điều khoản sử dụng này, vui lòng liên hệ với chúng tôi qua:
+Các Điều khoản này phản ánh dự án mã nguồn mở hiện tại và không phải tư vấn pháp lý. Các hạng mục sau cần chủ dự án hoặc cố vấn pháp lý xác nhận:
 
-- **Email:** trananhquan1009@gmail.com
-- **Website:** https://www.hope-art.app
-- **Mã nguồn (Kho lưu trữ):** https://github.com/HopeArtOrg/hope-re
+- TODO(BUSINESS): Add verified legal business name, registered address, and tax or registration details if required.
+- TODO(LEGAL): Confirm governing law, jurisdiction, age threshold, data retention, and any required disclosures for the target jurisdictions.
+- TODO(COPYRIGHT): Verify provenance and licenses for demo samples, author photos, app screenshots, landing SVGs, and public logo and favicon assets.

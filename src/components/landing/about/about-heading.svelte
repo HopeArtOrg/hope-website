@@ -29,7 +29,6 @@
 <div class=":uno: relative">
   <div bind:this={headingContainerRef} class=":uno: cursor-crosshair relative">
     <h2
-      aria-label={heading}
       class=":uno: text-2xl text-foreground tracking-tight font-bold font-mono lg:text-5xl md:text-4xl sm:text-3xl"
     >
       {heading}
@@ -45,10 +44,10 @@
   <button
     bind:this={cornerStarEl}
     type="button"
-    class=":uno: text-muted-foreground/30 cursor-pointer rotate-15 transition-colors duration-200 absolute z-20 hover:text-muted-foreground/50 -right-8 -top-4 md:-right-12 md:-top-8 sm:-right-10 sm:-top-6"
+    class=":uno: text-muted-foreground inline-flex items-center justify-center rounded-sm cursor-pointer rotate-15 transition-colors duration-200 absolute z-20 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -right-8 -top-4 md:-right-12 md:-top-8 sm:-right-10 sm:-top-6"
     onclick={() => cornerStarEl && tiltCornerStar(cornerStarEl)}
-    aria-hidden="true"
+    aria-label={t("about.starButton")}
   >
-    <StarIcon class=":uno: size-10 md:size-14 sm:size-12" />
+    <StarIcon class=":uno: size-10 md:size-14 sm:size-12" aria-hidden="true" />
   </button>
 </div>

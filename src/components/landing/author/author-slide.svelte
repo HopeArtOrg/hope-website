@@ -14,7 +14,7 @@
 <script lang="ts">
   import Icon from "@iconify/svelte";
 
-  import { useTranslations } from "@/i18n/utils";
+  import { formatMessage, useTranslations } from "@/i18n/utils";
   import { HARUYU_LINKS, NOAH_LINKS } from "@/lib/constants";
 
   import {
@@ -31,7 +31,8 @@
   const name = $derived(authorKey === "haruyu" ? t("author.haruyuName") : t("author.noahName"));
   const quote = $derived(authorKey === "haruyu" ? t("author.haruyuQuote") : t("author.noahQuote"));
   const heading = $derived(t("author.heading"));
-  const slideLabel = $derived(name);
+  const shuffleLabel = $derived(formatMessage(t("author.shufflePhotos"), { name }));
+  const revealLabel = $derived(formatMessage(t("author.revealEffects"), { name }));
 
   const links = $derived(authorKey === "haruyu" ? HARUYU_LINKS : NOAH_LINKS);
 
@@ -44,7 +45,7 @@
 
   let imageContainer = $state<HTMLDivElement | null>(null);
   let frontImg = $state<HTMLDivElement | null>(null);
-  let backImg = $state<HTMLDivElement | null>(null);
+  let backImg = $state<HTMLButtonElement | null>(null);
   let nameHeading = $state<HTMLHeadingElement | null>(null);
 
   const shuffleState = createShuffleState();
@@ -65,10 +66,7 @@
   }
 </script>
 
-<div
-  class=":uno: gap-8 grid w-full items-center lg:gap-16 sm:gap-12 lg:grid-cols-2"
-  aria-label={slideLabel}
->
+<div class=":uno: gap-8 grid w-full items-center lg:gap-16 sm:gap-12 lg:grid-cols-2">
   <div class=":uno: pb-6 pr-6 flex items-center justify-center relative">
     <div
       bind:this={imageContainer}
@@ -83,24 +81,23 @@
           {@render frontImage()}
         </div>
       </div>
-      <div
+      <button
         bind:this={backImg}
-        role="button"
-        tabindex="0"
-        aria-label="Shuffle {name} photos"
-        class=":uno: border border-border/50 rounded-lg cursor-pointer shadow-lg inset-0 absolute focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        type="button"
+        aria-label={shuffleLabel}
+        class=":uno: border border-border/50 rounded-lg bg-transparent p-0 cursor-pointer shadow-lg inset-0 absolute focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         style="z-index: 1;"
       >
         <div class=":uno: rounded-lg h-full w-full overflow-hidden">
           {@render backImage()}
         </div>
-      </div>
+      </button>
     </div>
   </div>
 
   <div class=":uno: text-center flex flex-col items-center lg:text-left lg:items-start">
     <span
-      class=":uno: text-xs text-muted-foreground/60 tracking-widest font-mono uppercase sm:text-sm"
+      class=":uno: text-xs text-muted-foreground tracking-widest font-mono uppercase sm:text-sm"
     >
       {heading}
     </span>
@@ -110,8 +107,8 @@
     >
       <button
         type="button"
-        class=":uno: text-inherit font-inherit p-0 bg-transparent cursor-pointer select-none"
-        aria-label="Reveal effects for {name}"
+        class=":uno: text-inherit font-inherit p-0 bg-transparent cursor-pointer select-none rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        aria-label={revealLabel}
         onclick={handleNameClick}
       >
         {name}
@@ -128,11 +125,15 @@
           href={link.href}
           target="_blank"
           rel="noopener noreferrer"
-          class=":uno: text-xs font-medium px-3 py-1.5 border border-border/50 rounded-sm inline-flex gap-1.5 transition-colors duration-200 items-center sm:text-sm hover:border-border"
-          style="color: {link.color};"
-          aria-label="{link.resolvedLabel} (opens in a new tab)"
+          class=":uno: text-xs text-muted-foreground font-medium min-h-8 px-3 py-1.5 border border-muted-foreground/80 rounded-sm inline-flex gap-1.5 transition-colors duration-200 items-center sm:text-sm hover:text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          aria-label={`${link.resolvedLabel} (${t("a11y.opensInNewTab")})`}
         >
-          <Icon icon={link.icon} class=":uno: size-3.5 sm:size-4" />
+          <Icon
+            icon={link.icon}
+            class=":uno: size-3.5 sm:size-4"
+            style={`color: ${link.color};`}
+            aria-hidden="true"
+          />
           {link.resolvedLabel}
         </a>
       {/each}

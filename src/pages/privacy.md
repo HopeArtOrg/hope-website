@@ -1,76 +1,102 @@
 ---
 layout: ../layouts/reading-layout.astro
 title: "Chính sách Quyền riêng tư"
-description: "Đọc Chính sách Quyền riêng tư của Hope:RE. Tìm hiểu cách chúng tôi bảo vệ dữ liệu của bạn, tôn trọng quyền riêng tư của bạn và duy trì sự minh bạch trong dự án mã nguồn mở của chúng tôi."
-publishDate: 2026-05-19
+description: "Đọc Chính sách Quyền riêng tư của Hope:RE. Tìm hiểu cách trang web tĩnh, phân tích tùy chọn và ứng dụng máy tính xử lý dữ liệu."
+publishDate: 2026-12-16
 ---
 
-# CHÍNH SÁCH QUYỀN RIÊNG TƯ
+**Cập nhật lần cuối:** 16/12/2026
 
-**Cập nhật lần cuối:** 19/05/2026
+Chính sách Quyền riêng tư này giải thích cách dự án **Hope Art** ("chúng tôi") xử lý thông tin liên quan đến ứng dụng máy tính **Hope:RE** và trang web tại [https://hope-art.app](https://hope-art.app). Hope:RE là phần mềm mã nguồn mở miễn phí phát hành theo Giấy phép MIT.
 
-Chào mừng bạn đến với **Hope:RE**. Chúng tôi tôn trọng sâu sắc quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân của bạn. Chính sách Quyền riêng tư này giải thích cách chúng tôi thu thập, sử dụng và bảo vệ thông tin của bạn khi bạn sử dụng phần mềm, trang web và các dịch vụ liên quan của chúng tôi.
+## 1. Tóm tắt
 
-Là một dự án mã nguồn mở, triết lý cốt lõi của chúng tôi là sự minh bạch. Chúng tôi hướng tới việc thu thập lượng dữ liệu tối thiểu tuyệt đối cần thiết để duy trì và cải thiện dự án.
+- **Ứng dụng Hope:RE:** chạy cục bộ trên thiết bị của bạn. Ứng dụng không có telemetry, phân tích, tài khoản hay báo cáo sử dụng và không gửi tranh vẽ hoặc dữ liệu sử dụng của bạn cho chúng tôi.
+- **Trang web:** là trang web tĩnh lưu trữ trên GitHub Pages. Trang web không có tài khoản, đăng nhập, biểu mẫu liên hệ, bản tin, bình luận, thanh toán hay xử lý giao dịch.
+- **Phân tích tùy chọn:** GoatCounter chỉ được tải sau khi bạn nhấn "Chấp nhận phân tích". Công cụ không dùng cookie hoặc bộ nhớ trình duyệt, và chúng tôi tải nó với chế độ tắt theo dõi phiên và tắt tự động gắn sự kiện.
+- **Tùy chọn cục bộ:** lựa chọn giao diện và lựa chọn phân tích chỉ được lưu trong `localStorage` của trình duyệt.
+- **Không bán dữ liệu:** chúng tôi không bán, cho thuê hoặc chia sẻ thông tin cá nhân cho quảng cáo hay tiếp thị.
 
----
+## 2. Thông tin Chúng tôi Xử lý
 
-## 1. Thông tin Chúng tôi Thu thập
+### Liên lạc tự nguyện
 
-Tùy thuộc vào cách bạn tương tác với dự án của chúng tôi, chúng tôi có thể thu thập các loại thông tin sau:
+Nếu bạn gửi email, mở issue trên GitHub hoặc gửi pull request, chúng tôi nhận được thông tin bạn chủ động cung cấp như tên, địa chỉ email, tên người dùng GitHub, nội dung tin nhắn và tệp đính kèm. Issue và pull request công khai trên GitHub được mọi người xem và cũng được GitHub xử lý theo điều khoản và chính sách riêng tư của GitHub. Vui lòng không gửi thông tin cá nhân nhạy cảm.
 
-- **Thông tin Tự nguyện:** Khi bạn liên hệ với chúng tôi qua email, gửi lỗi (issue) hoặc đóng góp vào kho lưu trữ, bạn có thể cung cấp cho chúng tôi tên, địa chỉ email, tên người dùng GitHub/GitLab và nội dung tin nhắn của bạn.
-- **Dữ liệu Sử dụng & Phân tích (Tùy chọn):** Nếu bạn truy cập trang web chính thức của chúng tôi, chúng tôi có thể tự động thu thập thông tin cơ bản, không định danh cá nhân như địa chỉ IP, loại trình duyệt, hệ điều hành và các trang đã truy cập. Phần mềm của chúng tôi chạy cục bộ trên thiết bị của bạn và không thu thập hoặc truyền bất kỳ dữ liệu đo lường từ xa (telemetry), dữ liệu sử dụng hoặc thông tin cá nhân nào về cho chúng tôi.
-- **Cookies:** Trang web của chúng tôi có thể sử dụng các cookie tiêu chuẩn để nâng cao trải nghiệm người dùng và phân tích lưu lượng truy cập trang web.
+### Phân tích GoatCounter (tùy chọn)
 
-## 2. Cách Chúng tôi Sử dụng Thông tin của Bạn
+Nếu bạn chấp nhận phân tích trong biểu ngữ đồng ý hoặc tại "Tùy chọn cookie" ở chân trang, trình duyệt sẽ tải script GoatCounter từ `https://gc.zgo.at/count.js` và gửi yêu cầu ghi nhận lượt xem trang đến `https://noahtran.goatcounter.com/count`.
 
-Chúng tôi không bán, cho thuê hoặc thương mại hóa dữ liệu cá nhân của bạn. Thông tin chúng tôi thu thập được sử dụng nghiêm ngặt cho các mục đích sau:
+- **Nhà cung cấp:** GoatCounter.com, do Martin Tournoij (Ireland) vận hành, dữ liệu lưu trên máy chủ của Hetzner Online GmbH tại Phần Lan và Đức.
+- **Dữ liệu script trình duyệt gửi:** đường dẫn trang, tiêu đề trang, trang giới thiệu, chiều rộng màn hình, chuỗi truy vấn, tín hiệu nhận diện bot và siêu dữ liệu HTTP tiêu chuẩn (địa chỉ IP và user agent) được GoatCounter xử lý để tạo số liệu tổng hợp về trình duyệt, hệ điều hành, ngôn ngữ và quốc gia gần đúng.
+- **Thiết lập quyền riêng tư:** chúng tôi chỉ tải script sau khi có sự đồng ý và cấu hình GoatCounter không tự động ghi nhận khi tải trang, không gắn sự kiện và không theo dõi phiên (`no_session`). Chúng tôi không bật tính năng thu thập từng lượt xem riêng lẻ.
+- **Cookie và bộ nhớ trình duyệt:** chính sách quyền riêng tư công khai của GoatCounter nêu rằng GoatCounter không đặt cookie và không lưu dữ liệu trong trình duyệt. Script có thể đặt cờ cục bộ `skipgc` chỉ khi bạn chủ động truy cập URL có phần `#toggle-goatcounter` sau khi đã chấp nhận phân tích.
+- **Dữ liệu lưu giữ:** theo tài liệu quyền riêng tư công khai của GoatCounter, GoatCounter lưu số liệu tổng hợp và không lưu địa chỉ IP, toàn bộ header user-agent hay mã theo dõi. Một số dữ liệu có thể còn trong bản sao lưu tối đa 30 ngày. Xem thêm tại [chính sách quyền riêng tư của GoatCounter](https://www.goatcounter.com/help/privacy).
+- **Rút lại đồng ý:** từ chối hoặc rút lại đồng ý sẽ dừng các yêu cầu ghi nhận lượt xem trong tương lai và gỡ phần tử script trên trang hiện tại. Bạn có thể rút lại bất cứ lúc nào tại "Tùy chọn cookie" ở chân trang.
 
-- Để cung cấp, duy trì và cải thiện phần mềm.
-- Để trả lời các câu hỏi, yêu cầu hỗ trợ hoặc đóng góp cộng đồng của bạn.
-- Để phân tích xu hướng sử dụng và khắc phục các sự cố kỹ thuật (lỗi và treo máy).
-- Để bảo vệ an ninh và tính toàn vẹn của dự án của chúng tôi.
+### Bộ nhớ cục bộ của trình duyệt
 
-## 3. Chia sẻ Thông tin
+Trang web lưu hai khóa tùy chọn trong `localStorage`: `hope-theme` (giao diện màu đã chọn) và `hope-analytics-consent` (lựa chọn phân tích của bạn). Đây là tùy chọn chức năng, không phải mã nhận dạng theo dõi. Xem [Chính sách Cookie](/cookie-policy) để biết chi tiết và cách xóa chúng.
 
-Chúng tôi sẽ chỉ chia sẻ thông tin của bạn trong các trường hợp hạn chế sau:
+### Lưu trữ và yêu cầu bên thứ ba
 
-- **Với các Nhà cung cấp Dịch vụ:** Chúng tôi có thể sử dụng các dịch vụ của bên thứ ba (như GitHub, GitLab, nhà cung cấp dịch vụ lưu trữ web hoặc các công cụ phân tích) để tạo điều kiện thuận lợi cho dự án của chúng tôi. Các nhà cung cấp này chỉ có quyền truy cập vào dữ liệu của bạn để thực hiện các tác vụ cụ thể thay mặt chúng tôi và có nghĩa vụ không tiết lộ hoặc sử dụng dữ liệu đó cho các mục đích khác.
-- **Yêu cầu Pháp lý:** Chúng tôi có thể tiết lộ thông tin của bạn nếu luật pháp yêu cầu, hoặc để đáp ứng các yêu cầu hợp lệ của các cơ quan công quyền.
-- **Sự Minh bạch trong Cộng đồng:** Vui lòng nhớ rằng bất kỳ thông tin nào bạn gửi công khai lên các kho lưu trữ mã nguồn của chúng tôi (ví dụ: mở một Issue hoặc Pull Request) sẽ trở thành thông tin công khai.
+- **GitHub Pages:** trang web được lưu trữ trên GitHub Pages. GitHub có thể xử lý thông tin kỹ thuật như địa chỉ IP, header yêu cầu và nhật ký để cung cấp và bảo vệ dịch vụ. Chúng tôi không nhận hoặc kiểm soát nhật ký máy chủ của GitHub Pages. Xem [Tuyên bố Quyền riêng tư của GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **GitHub API:** trang chủ yêu cầu siêu dữ liệu công khai của kho Hope:RE từ `api.github.com` để hiển thị số sao. GitHub nhận được yêu cầu và siêu dữ liệu kết nối tiêu chuẩn.
+- **Nhúng YouTube:** một số bài viết có thể nhúng video bằng chế độ tăng cường quyền riêng tư `youtube-nocookie.com`. Khi tải khung nhúng, trình duyệt sẽ liên hệ Google/YouTube và có thể gửi siêu dữ liệu kết nối như địa chỉ IP; Google cũng có thể đặt hoặc đọc bộ nhớ trình duyệt khi bạn phát video. Xem [Chính sách Quyền riêng tư của Google](https://policies.google.com/privacy).
+- **Liên kết bên ngoài:** các liên kết đến GitHub, Google Forms, mạng xã hội, trang ủng hộ và trang cá nhân của tác giả chỉ được liên hệ khi bạn mở chúng. Chính sách quyền riêng tư của các bên đó sẽ áp dụng.
+- **Tải xuống:** các bản phát hành Hope:RE được phân phối qua GitHub Releases; GitHub xử lý các yêu cầu tải xuống.
 
-## 4. Bảo mật Dữ liệu
+### Biểu mẫu góp ý
 
-Chúng tôi thực hiện các biện pháp bảo mật hợp lý để bảo vệ thông tin cá nhân của bạn khỏi việc truy cập, thay đổi, tiết lộ hoặc phá hủy trái phép. Tuy nhiên, xin lưu ý rằng không có phương thức truyền dẫn nào qua internet hoặc lưu trữ điện tử là an toàn 100%, và chúng tôi không thể đảm bảo an ninh tuyệt đối.
+Chân trang có liên kết đến một Google Form bên ngoài để gửi góp ý. Chúng tôi không nhúng biểu mẫu và không nhận dữ liệu cho đến khi bạn mở biểu mẫu; điều khoản và chính sách quyền riêng tư của Google áp dụng khi bạn sử dụng Google Forms. Vui lòng không nhập dữ liệu cá nhân nhạy cảm.
 
-## 5. Quyền về Dữ liệu của Bạn
+## 3. Cách Chúng tôi Sử dụng Thông tin
 
-Tùy thuộc vào vị trí của bạn (chẳng hạn như theo GDPR hoặc CCPA), bạn có thể có các quyền sau đối với dữ liệu cá nhân của mình:
+Chúng tôi chỉ sử dụng thông tin để:
 
-- Quyền truy cập vào dữ liệu chúng tôi có về bạn.
-- Quyền yêu cầu chỉnh sửa dữ liệu không chính xác.
-- Quyền yêu cầu xóa dữ liệu cá nhân của bạn.
-- Quyền chọn không tham gia thu thập dữ liệu (ví dụ: tắt cookie hoặc đo lường từ xa).
+- trả lời câu hỏi, góp ý và đóng góp;
+- duy trì, bảo vệ và cải thiện dự án và trang web;
+- hiểu lưu lượng truy cập tổng hợp của trang web nếu bạn đã chấp nhận phân tích; và
+- tuân thủ các nghĩa vụ pháp lý áp dụng.
 
-Nếu bạn muốn thực hiện bất kỳ quyền nào trong số này, vui lòng liên hệ với chúng tôi bằng thông tin được cung cấp bên dưới.
+Chúng tôi không bán, cho thuê hoặc sử dụng thông tin cá nhân cho quảng cáo.
 
-## 6. Liên kết của Bên thứ ba
+## 4. Cơ sở Pháp lý
 
-Trang web hoặc tài liệu của chúng tôi có thể chứa các liên kết đến các trang web hoặc dịch vụ khác không do chúng tôi điều hành. Chúng tôi không kiểm soát và không chịu trách nhiệm về nội dung, chính sách quyền riêng tư hoặc thực tiễn của bất kỳ trang web hoặc dịch vụ bên thứ ba nào. Chúng tôi khuyên bạn nên xem lại Chính sách Quyền riêng tư của mọi trang web bạn truy cập.
+Khi các luật bảo vệ dữ liệu như GDPR hoặc UK GDPR áp dụng, chúng tôi dựa trên: (a) lợi ích chính đáng trong việc phản hồi liên lạc, duy trì dự án và phòng chống lạm dụng; (b) sự đồng ý của bạn đối với phân tích GoatCounter tùy chọn, có thể rút lại bất cứ lúc nào; và (c) nghĩa vụ pháp lý khi có.
 
-## 7. Quyền riêng tư của Trẻ em
+## 5. Thời hạn Lưu giữ
 
-Phần mềm và dịch vụ của chúng tôi không hướng đến các cá nhân dưới 13 tuổi. Chúng tôi không cố ý thu thập dữ liệu cá nhân từ trẻ em dưới 13 tuổi. Nếu chúng tôi nhận thấy rằng một trẻ em dưới 13 tuổi đã cung cấp cho chúng tôi thông tin cá nhân, chúng tôi sẽ thực hiện các bước để xóa thông tin đó ngay lập tức.
+Thư từ tự nguyện và đóng góp công khai được lưu trong thời gian cần thiết để xử lý yêu cầu hoặc duy trì lịch sử công khai của dự án. Tùy chọn cục bộ tồn tại trong trình duyệt cho đến khi bạn xóa. Số liệu phân tích tổng hợp được lưu theo cài đặt tài khoản GoatCounter, bản sao lưu có thể được lưu tối đa 30 ngày theo tài liệu công khai của GoatCounter.
 
-## 8. Thay đổi đối với Chính sách Quyền riêng tư này
+## 6. Quyền của Bạn
 
-Chúng tôi có thể cập nhật Chính sách Quyền riêng tư của mình theo thời gian để phản ánh những thay đổi trong thực tiễn hoặc yêu cầu pháp lý của chúng tôi. Mọi thay đổi sẽ được đăng trên trang này với ngày "Cập nhật lần cuối" được làm mới. Việc bạn tiếp tục sử dụng phần mềm sau những cập nhật đó đồng nghĩa với việc bạn chấp nhận Chính sách Quyền riêng tư mới.
+Tùy theo nơi cư trú, bạn có thể có quyền truy cập, chỉnh sửa, xóa, hạn chế hoặc phản đối việc xử lý dữ liệu cá nhân, quyền chuyển dữ liệu, quyền rút lại đồng ý và quyền khiếu nại với cơ quan giám sát tại địa phương. Vì trang web thu thập rất ít dữ liệu và GoatCounter tổng hợp thống kê mà không lưu địa chỉ IP hay mã theo dõi, chúng tôi có thể không xác định được từng bản ghi phân tích cá nhân. Để gửi yêu cầu, hãy email [trananhquan1009@gmail.com](mailto:trananhquan1009@gmail.com).
 
-## 9. Liên hệ với Chúng tôi
+## 7. Chuyển Dữ liệu Quốc tế
 
-Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách Quyền riêng tư này, vui lòng liên hệ với chúng tôi tại:
+Các nhà cung cấp dịch vụ (GitHub, GoatCounter, Google/YouTube) có thể xử lý dữ liệu tại quốc gia khác nơi bạn cư trú. Khi được yêu cầu, việc chuyển dữ liệu dựa trên các biện pháp bảo vệ được mô tả bởi các nhà cung cấp đó. Chúng tôi không kiểm soát hạ tầng của họ.
 
-- **Email:** trananhquan1009@gmail.com
-- **Website:** https://www.hope-art.app
-- **Mã nguồn (Kho lưu trữ):** https://github.com/HopeArtOrg/hope-re
+## 8. Quyền riêng tư của Trẻ em
+
+Trang web và phần mềm không hướng đến trẻ em dưới 13 tuổi. Chúng tôi không cố ý thu thập thông tin cá nhân của trẻ em dưới 13 tuổi qua trang web. Nếu bạn cho rằng trẻ em đã gửi thông tin cá nhân cho chúng tôi, hãy liên hệ để chúng tôi có biện pháp xóa. Độ tuổi áp dụng có thể cao hơn tại một số quốc gia.
+
+## 9. Thay đổi Chính sách
+
+Chúng tôi có thể cập nhật Chính sách Quyền riêng tư này để phản ánh thay đổi trong thực tiễn, nhà cung cấp hoặc yêu cầu pháp lý. Phiên bản sửa đổi sẽ được đăng trên trang này với ngày cập nhật mới. Thay đổi quan trọng sẽ được nêu rõ trên trang này trước hoặc khi có hiệu lực.
+
+## 10. Liên hệ
+
+- **Email:** [trananhquan1009@gmail.com](mailto:trananhquan1009@gmail.com)
+- **Website:** [https://hope-art.app](https://hope-art.app)
+- **Mã nguồn ứng dụng:** [https://github.com/HopeArtOrg/hope-re](https://github.com/HopeArtOrg/hope-re)
+- **Mã nguồn trang web:** [https://github.com/HopeArtOrg/hope-website](https://github.com/HopeArtOrg/hope-website)
+
+## Hạng mục Cần Xác minh
+
+Chính sách này phản ánh cách triển khai hiện tại và không phải tư vấn pháp lý. Các hạng mục sau cần chủ dự án hoặc cố vấn pháp lý xác nhận:
+
+- TODO(BUSINESS): Add verified legal business name, registered address, and tax or registration details if required.
+- TODO(LEGAL): Confirm governing law, jurisdiction, age threshold, data retention, and any required disclosures for the target jurisdictions.
+- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, and any international transfer safeguards required for the target jurisdictions.
+- TODO(COPYRIGHT): Verify provenance and licenses for demo samples, author photos, app screenshots, landing SVGs, and public logo and favicon assets.

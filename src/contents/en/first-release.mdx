@@ -4,8 +4,6 @@ description: The first version of Hope App is officially released
 publishDate: 2025-12-22
 ---
 
-# Hope-AD: Advanced Adversarial Defense Mechanism
-
 The **Hope-AD** (Hope Adversarial Defense) project provides a set of image copyright protection tools designed to combat unintended exploitation by Generative AI models (Stable Diffusion, LoRA, etc.). The system integrates two defense methods based on adversarial perturbations, namely **Nightshade** and **Glaze**.
 
 **Current Version:** 1.1.1
@@ -89,14 +87,14 @@ Where:
           <img
             src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00124-3311833205.png"
             width="256"
-            alt="Before 1"
+            alt="Original artwork before processing (sample 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00123-3777966855.png?raw=true"
             width="256"
-            alt="After 1"
+            alt="Artwork after processing (sample 1)"
           />
         </td>
       </tr>
@@ -108,14 +106,14 @@ Where:
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00122-4241800357.png?raw=true"
             width="256"
-            alt="Before 2"
+            alt="Original artwork before processing (sample 2)"
           />
         </td>
         <td align="center">
           <img
             src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00121-3959498821.png"
             width="256"
-            alt="After 2"
+            alt="Artwork after processing (sample 2)"
           />
         </td>
       </tr>
@@ -194,14 +192,14 @@ Where:
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/NightShade%20Clean.png?raw=true"
             width="200%"
-            alt="Before 1"
+            alt="Original artwork before processing (sample 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GL.png?raw=true"
             width="200%"
-            alt="Before 2"
+            alt="Original artwork before processing (sample 2)"
           />
         </td>
       </tr>
@@ -213,14 +211,14 @@ Where:
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/Nightpoison.png?raw=true"
             width="200%"
-            alt="After 1"
+            alt="Artwork after processing (sample 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/yes.png?raw=true"
             width="200%"
-            alt="After 2"
+            alt="Artwork after processing (sample 2)"
           />
         </td>
       </tr>
@@ -321,14 +319,14 @@ As a result, the AI model will \"see\" an entirely different style (e.g., Anime 
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE.png?raw=true"
             width="256"
-            alt="Before 1"
+            alt="Original artwork before processing (sample 1)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE2.png?raw=true"
             width="256"
-            alt="After 1"
+            alt="Artwork after processing (sample 1)"
           />
         </td>
       </tr>
@@ -340,14 +338,14 @@ As a result, the AI model will \"see\" an entirely different style (e.g., Anime 
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4CL.png?raw=true"
             width="256"
-            alt="Before 2"
+            alt="Original artwork before processing (sample 2)"
           />
         </td>
         <td align="center">
           <img
             src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4.png?raw=true"
             width="256"
-            alt="After 2"
+            alt="Artwork after processing (sample 2)"
           />
         </td>
       </tr>
@@ -445,7 +443,7 @@ Final_Image = Original_Image + Upscale(Delta)
 
 **Advantages:**
 
-- ✅ Preserves 100% of the original image details
+- ✅ Preserves most of the original image details
 - ✅ Adds only a thin layer of protection noise
 - ✅ Works with any resolution (4K, 8K...)
 
@@ -500,7 +498,7 @@ If the local model is missing, the system automatically downloads from `runwayml
 
 > **In summary**:
 >
-> \"Nightshade and Glaze are the two options we encourage using for the best results.\" - _Noah_
+> \"Nightshade and Glaze are the two options we encourage using as recommended options.\" - _Noah_
 >
 > \"lmao\" - _QD_
 
@@ -508,7 +506,7 @@ If the local model is missing, the system automatically downloads from `runwayml
 
 ### Q: Effectiveness on small datasets (Few-Shot Learning)?
 
-**A: High effectiveness.** Fine-tuning diffusion models (like LoRA or DreamBooth) is very sensitive to the quality of small datasets ($N \approx 5-20$). If the **Poison Ratio** is high (e.g., 100% of the training set is poisoned), gradients will continuously diverge from the global minimum, leading to **Overfitting on Poisoned Features**.
+**A: Effectiveness depends on the setup.** Fine-tuning diffusion models (like LoRA or DreamBooth) is very sensitive to the quality of small datasets ($N \approx 5-20$). If the **Poison Ratio** is high (e.g., 100% of the training set is poisoned), gradients will continuously diverge from the global minimum, leading to **Overfitting on Poisoned Features**.
 
 ### Q: Why do Img2Img/Interrogation still work?
 
@@ -548,9 +546,9 @@ But instead of being a defensive measure against style mimicry, it is designed a
 
 A: **Trust, but not absolute.**
 
-1.  **Mathematically**: Hope-AD uses the same core algorithm (Projected Gradient Descent) as the original version from the University of Chicago (Glaze/Nightshade Team). So the attack effectiveness is equivalent.
+1.  **Mathematically**: Hope-AD uses the same core algorithm (Projected Gradient Descent) as the original version from the University of Chicago (Glaze/Nightshade Team). So the attack approach is similar, though results vary by model and setup.
 2.  **Practically**:
-    - **High efficiency (80-90%)**: With popular models like Stable Diffusion 1.5, SDXL, NAI (Anime).
+    - **Mixed results reported by maintainers**: Some users report stronger results with popular models like Stable Diffusion 1.5, SDXL, or NAI (Anime); these results have not been independently benchmarked here.
     - **Lower efficiency**: With models that are too new or have very different architectures (Midjourney v6, DALL-E 3, Gemini Banana Pro, GPT-4o, etc.) - as they do not publish their source code for attacks.
 3.  **Sincere advice**: No tool provides 100% protection. Hope-AD is like a high-quality \"door lock\" for your artistic home. It blocks most curious individuals who download images to train (the majority). However, if you encounter an expert intentionally picking the lock, it's very difficult. But don't worry, your paintings haven't reached the level of being targeted by major corporations yet. Just use it to create with peace of mind!
 

@@ -13,7 +13,7 @@
 <DefinitionPanel bind:ref position="left" class=":uno: font-notojp">
   <span class=":uno: text-sm">
     <span class=":uno: text-base font-semibold">望</span>
-    <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
+    <Icon icon="lucide:star" class=":uno: size-3.5 inline" aria-hidden="true" />
     <span class=":uno: text-xs font-mono font-primary">/bou/</span>
     <br />
     <span class=":uno: italic">名詞</span>

@@ -155,18 +155,6 @@ export function setupImageShuffle(
     { signal },
   );
 
-  backEl.addEventListener(
-    "keydown",
-    (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        e.stopPropagation();
-        toggleShuffle(frontEl, backEl, state);
-      }
-    },
-    { signal },
-  );
-
   return () => controller.abort();
 }
 

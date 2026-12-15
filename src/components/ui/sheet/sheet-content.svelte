@@ -41,11 +41,13 @@
     class: className,
     side = "right",
     portalProps,
+    closeLabel = "Close",
     children,
     ...restProps
   }: WithoutChildrenOrChild<SheetPrimitive.ContentProps> & {
     portalProps?: WithoutChildrenOrChild<ComponentProps<typeof SheetPortal>>;
     side?: Side;
+    closeLabel?: string;
     children: Snippet;
   } = $props();
 </script>
@@ -60,10 +62,10 @@
   >
     {@render children?.()}
     <SheetPrimitive.Close
-      class=":uno: rounded-sm opacity-70 ring-offset-background transition-opacity right-4 top-4 absolute focus-visible:outline-none hover:opacity-100 disabled:pointer-events-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      class=":uno: rounded-sm text-muted-foreground inline-flex size-10 items-center justify-center right-3 top-3 absolute ring-offset-background transition-colors hover:text-foreground disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
-      <Icon icon="lucide:x" class=":uno: size-4" />
-      <span class=":uno: sr-only">Close</span>
+      <Icon icon="lucide:x" class=":uno: size-5" aria-hidden="true" />
+      <span class=":uno: sr-only">{closeLabel}</span>
     </SheetPrimitive.Close>
   </SheetPrimitive.Content>
 </SheetPortal>
