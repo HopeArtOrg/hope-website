@@ -2,11 +2,7 @@
 import Footer from "@/components/footer/index.astro";
 import Navbar from "@/components/navbar/index.astro";
 import Head from "@/components/templates/head.astro";
-import {
-  getLangFromUrl,
-  getLocalePath,
-  useTranslations,
-} from "@/i18n/utils";
+import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -38,13 +34,7 @@ const links = [
 <!doctype html>
 <html lang={lang} class=":uno: scroll-smooth bg-background">
   <head>
-    <Head
-      {title}
-      {description}
-      {canonical}
-      {ogImage}
-      locale={lang}
-    />
+    <Head {title} {description} {canonical} {ogImage} locale={lang} />
   </head>
 
   <body class={cn(":uno: text-foreground font-primary min-h-screen antialiased", bodyClass)}>

@@ -24,5 +24,7 @@ jobs:
         with:
           node-version: 24.x
 
-      - run: pnpm install
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm check

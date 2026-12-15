@@ -71,6 +71,7 @@ export function setupAuroraBg(canvas: HTMLCanvasElement): () => void {
   const themeObserver = new MutationObserver(() => {
     baseColor = resolveBaseColor();
   });
+
   themeObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],
@@ -108,6 +109,7 @@ export function setupAuroraBg(canvas: HTMLCanvasElement): () => void {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       resize();
+
       if (isVisible) {
         computeAuroraGrid(grid, cols, rows, gridStep, zOffset, config, mouse);
         render();
@@ -116,16 +118,16 @@ export function setupAuroraBg(canvas: HTMLCanvasElement): () => void {
   }
 
   function onMouseMove(e: MouseEvent) {
-    if (!isVisible)
-      return;
+    if (!isVisible) return;
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
+
     if (x >= 0 && x <= rect.width && y >= 0 && y <= rect.height) {
       smoothX(x);
       smoothY(y);
-      if (mouse.s < 0.001)
-        gsap.to(mouse, { s: 1, duration: 0.3, ease: "power2.out" });
+
+      if (mouse.s < 0.001) gsap.to(mouse, { s: 1, duration: 0.3, ease: "power2.out" });
     }
   }
 
@@ -134,11 +136,10 @@ export function setupAuroraBg(canvas: HTMLCanvasElement): () => void {
   }
 
   function tick(_: number, dt: number) {
-    if (!isVisible)
-      return;
+    if (!isVisible) return;
     frameCount++;
-    if (frameCount % 2 !== 0)
-      return;
+
+    if (frameCount % 2 !== 0) return;
     zOffset += Z_SPEED * dt;
     computeAuroraGrid(grid, cols, rows, gridStep, zOffset, config, mouse);
     render();
@@ -150,13 +151,16 @@ export function setupAuroraBg(canvas: HTMLCanvasElement): () => void {
     },
     { threshold: 0.01 },
   );
+
   observer.observe(canvas);
 
   window.addEventListener("resize", onResize, { passive: true });
+
   if (!isMobile) {
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("mouseleave", onMouseLeave, { passive: true });
   }
+
   gsap.ticker.add(tick);
 
   return () => {
@@ -164,10 +168,12 @@ export function setupAuroraBg(canvas: HTMLCanvasElement): () => void {
     themeObserver.disconnect();
     observer.disconnect();
     window.removeEventListener("resize", onResize);
+
     if (!isMobile) {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);
     }
+
     gsap.ticker.remove(tick);
   };
 }

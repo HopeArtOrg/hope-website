@@ -34,7 +34,6 @@ Dành cho những người xây dựng và những ai quan tâm cách thức v�
 
 Chúng tớ chọn **Rust và Tauri v2** làm nền tảng. Runtime Python nặng nề và "địa ngục phụ thuộc" được thay thế bằng tính an toàn bộ nhớ và các trừu tượng hóa chi phí bằng không (zero-cost abstractions). Kết quả là tập tin thực thi thu nhỏ từ hàng trăm megabyte xuống chỉ còn 5MB, trong khi tốc độ xử lý tăng theo cấp số nhân.
 
-
 Giao diện người dùng vận hành bởi **Svelte 5** và hệ thống **Runes** mới. Điều này cho phép phản hồi cực kỳ chi tiết (fine-grained reactivity)—đảm bảo UI luôn mượt mà ngay cả khi backend đang thực hiện hàng ngàn lệnh suy luận ONNX nặng nề. Chúng tớ kết hợp điều này với **Tailwind 4 (Oxide)**, tận dụng trình biên dịch dựa trên Rust để duy trì chu kỳ phát triển nhanh như chính ứng dụng.
 
 Bằng cách dùng **ONNX Runtime**, chúng tớ đảm bảo khả năng tăng tốc phần cứng—dù là CUDA trên Windows hay CoreML trên macOS—đều tiếp cận được cho tất cả mọi người. Chúng tớ sử dụng cơ chế chia nhỏ (tiling) đặc biệt để xử lý hình ảnh theo các mảng 224x224, giúp bảo vệ các kiệt tác độ phân giải cao mà không làm cạn kiệt VRAM.

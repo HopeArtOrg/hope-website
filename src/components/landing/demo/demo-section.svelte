@@ -12,11 +12,7 @@
 
   import type { CarouselAPI } from "@/components/ui/carousel/context";
 
-  import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-  } from "@/components/ui/carousel";
+  import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
   import { CornerBrackets } from "@/components/ui/corner-brackets";
   import { DefinitionPanel } from "@/components/ui/definition-panel";
   import { useTranslations } from "@/i18n/utils";
@@ -27,7 +23,7 @@
   import DemoWatermarkSlide from "./demo-watermark-slide.svelte";
 
   const { lang = "vn" }: DemoSectionProps = $props();
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
 
   let sectionEl = $state<HTMLElement | null>(null);
   let definitionRef = $state<HTMLDivElement | null>(null);
@@ -39,13 +35,13 @@
   }
 
   $effect(() => {
-    if (!sectionEl || !carouselWrapper)
-      return;
+    if (!sectionEl || !carouselWrapper) return;
 
     if (prefersReducedMotion()) {
       gsap.set(carouselWrapper, { opacity: 1 });
-      if (definitionRef)
-        gsap.set(definitionRef, { autoAlpha: 1 });
+
+      if (definitionRef) gsap.set(definitionRef, { autoAlpha: 1 });
+
       return;
     }
 
@@ -64,17 +60,10 @@
 >
   <CornerBrackets corners={["tr", "bl"]} />
 
-  <DefinitionPanel
-    bind:ref={definitionRef}
-    position="right"
-    class=":uno: font-primary text-right"
-  >
+  <DefinitionPanel bind:ref={definitionRef} position="right" class=":uno: font-primary text-right">
     <span class=":uno: text-sm">
       <span class=":uno: text-base font-semibold">l'espoir</span>
-      <Icon
-        icon="lucide:star"
-        class=":uno: size-3.5 inline"
-      />
+      <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
       <br />
       <span class=":uno: text-xs font-mono">/l.ɛs.pwaʁ/</span>
       <br />
@@ -92,10 +81,7 @@
     </span>
   </DefinitionPanel>
 
-  <div
-    bind:this={carouselWrapper}
-    class=":uno: w-full invisible"
-  >
+  <div bind:this={carouselWrapper} class=":uno: w-full invisible">
     <Carousel
       opts={{ loop: true, align: "center" }}
       setApi={setCarouselApi}

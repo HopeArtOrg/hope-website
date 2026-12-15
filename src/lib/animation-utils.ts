@@ -31,6 +31,7 @@ export function createMiniStar(
   svg.appendChild(path);
   wrapper.appendChild(svg);
   container.appendChild(wrapper);
+
   return wrapper;
 }
 
@@ -43,9 +44,8 @@ export function applyTilt(
 ) {
   const rect = el.getBoundingClientRect();
   const offsetX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-  const offsetY = ((rect.top + rect.height / 2) - e.clientY) / (rect.height / 2);
-  el.style.transform
-    = `perspective(${perspective}px) rotateX(${offsetY * maxDeg}deg) rotateY(${offsetX * maxDeg}deg) scale(${scale})`;
+  const offsetY = (rect.top + rect.height / 2 - e.clientY) / (rect.height / 2);
+  el.style.transform = `perspective(${perspective}px) rotateX(${offsetY * maxDeg}deg) rotateY(${offsetX * maxDeg}deg) scale(${scale})`;
 }
 
 export function resetTilt(el: HTMLElement) {
@@ -55,6 +55,7 @@ export function resetTilt(el: HTMLElement) {
 export function isTriggerAlreadyPassed(trigger: HTMLElement, thresholdPercent = 0.85): boolean {
   const rect = trigger.getBoundingClientRect();
   const threshold = window.innerHeight * thresholdPercent;
+
   return rect.top < threshold;
 }
 
@@ -76,8 +77,8 @@ export function explodeStars(
     stars.push(createMiniStar(container, size));
   }
 
-  const angles = stars.map((_, i) =>
-    (i / config.count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4,
+  const angles = stars.map(
+    (_, i) => (i / config.count) * Math.PI * 2 + (Math.random() - 0.5) * 0.4,
   );
 
   tl.set(stars, { opacity: 1, scale: 0 });
@@ -99,7 +100,7 @@ export function explodeStars(
     duration: config.duration * 0.5,
     ease: "power1.in",
     stagger: { amount: 0.05, from: "random" },
-    onComplete: () => stars.forEach(el => el.remove()),
+    onComplete: () => stars.forEach((el) => el.remove()),
   });
 
   return tl;
@@ -135,9 +136,12 @@ export function animateScrollReveal(config: ScrollRevealConfig): () => void {
   const setProp = useAutoAlpha ? "autoAlpha" : "opacity";
 
   if (prefersReducedMotion() || isTriggerAlreadyPassed(trigger)) {
-    elements.forEach(el => gsap.set(el, { [setProp]: 1 }));
-    if (definitionEl)
-      gsap.set(definitionEl, { autoAlpha: 1 });
+    elements.forEach((el) => {
+      gsap.set(el, { [setProp]: 1 });
+    });
+
+    if (definitionEl) gsap.set(definitionEl, { autoAlpha: 1 });
+
     return () => {};
   }
 
@@ -153,33 +157,45 @@ export function animateScrollReveal(config: ScrollRevealConfig): () => void {
 
   elements.forEach((el, i) => {
     if (useAutoAlpha) {
-      tl.from(el, {
-        y,
-        autoAlpha: 0,
-        duration,
-        ease: "power3.out",
-      }, i * delay);
-    }
-    else {
-      tl.fromTo(el, {
-        y,
-        opacity: 0,
-      }, {
-        y: 0,
-        opacity: 1,
-        duration,
-        ease: "power3.out",
-      }, i * delay);
+      tl.from(
+        el,
+        {
+          y,
+          autoAlpha: 0,
+          duration,
+          ease: "power3.out",
+        },
+        i * delay,
+      );
+    } else {
+      tl.fromTo(
+        el,
+        {
+          y,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration,
+          ease: "power3.out",
+        },
+        i * delay,
+      );
     }
   });
 
   if (definitionEl) {
-    tl.from(definitionEl, {
-      y: y * 0.75,
-      autoAlpha: 0,
-      duration,
-      ease: "power3.out",
-    }, elements.length * delay);
+    tl.from(
+      definitionEl,
+      {
+        y: y * 0.75,
+        autoAlpha: 0,
+        duration,
+        ease: "power3.out",
+      },
+      elements.length * delay,
+    );
   }
 
   return () => {

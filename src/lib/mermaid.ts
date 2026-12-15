@@ -12,15 +12,18 @@ export async function renderMermaid() {
   });
 
   const codeBlocks = document.querySelectorAll("pre > code.language-mermaid");
+
   for (const code of codeBlocks) {
     const pre = code.parentElement;
+
     if (!pre || pre.getAttribute("data-mermaid-processed")) {
       continue;
     }
 
     const content = code.textContent;
     const div = document.createElement("div");
-    div.className = "mermaid-wrapper :uno: cursor-grab active:cursor-grabbing overflow-auto my-12 border border-border/20 rounded-xl bg-white/5 backdrop-blur-sm p-4";
+    div.className =
+      "mermaid-wrapper :uno: cursor-grab active:cursor-grabbing overflow-auto my-12 border border-border/20 rounded-xl bg-white/5 backdrop-blur-sm p-4";
 
     const inner = document.createElement("div");
     inner.className = "mermaid flex justify-center min-w-max origin-center py-8";
@@ -34,7 +37,10 @@ export async function renderMermaid() {
 
   await mermaid.run();
 
-  const wrappers = document.querySelectorAll(".mermaid-wrapper:not([data-zoom-initialized])");
+  const wrappers = document.querySelectorAll<HTMLElement>(
+    ".mermaid-wrapper:not([data-zoom-initialized])",
+  );
+
   wrappers.forEach((wrapper) => {
     let isDown = false;
     let startX: number;
@@ -49,8 +55,8 @@ export async function renderMermaid() {
     wrapper.addEventListener("mousedown", (e) => {
       isDown = true;
       wrapper.classList.add("active");
-      startX = (e as MouseEvent).pageX - (wrapper as HTMLElement).offsetLeft;
-      startY = (e as MouseEvent).pageY - (wrapper as HTMLElement).offsetTop;
+      startX = e.pageX - wrapper.offsetLeft;
+      startY = e.pageY - wrapper.offsetTop;
       scrollLeft = wrapper.scrollLeft;
       scrollTop = wrapper.scrollTop;
     });
@@ -67,53 +73,67 @@ export async function renderMermaid() {
       if (!isDown) {
         return;
       }
+
       e.preventDefault();
-      const x = (e as MouseEvent).pageX - (wrapper as HTMLElement).offsetLeft;
-      const y = (e as MouseEvent).pageY - (wrapper as HTMLElement).offsetTop;
+      const x = e.pageX - wrapper.offsetLeft;
+      const y = e.pageY - wrapper.offsetTop;
       const walkX = (x - startX) * 2;
       const walkY = (y - startY) * 2;
       wrapper.scrollLeft = scrollLeft - walkX;
       wrapper.scrollTop = scrollTop - walkY;
     });
 
-    wrapper.addEventListener("wheel", (e) => {
-      const wheelEvent = e as WheelEvent;
-      if (wheelEvent.ctrlKey || wheelEvent.metaKey) {
-        e.preventDefault();
-        const inner = wrapper.querySelector(".mermaid") as HTMLElement;
-        if (!inner)
-          return;
-        const delta = wheelEvent.deltaY > 0 ? 0.9 : 1.1;
-        currentScale = Math.min(Math.max(currentScale * delta, 0.5), 3);
-        inner.style.transform = `scale(${currentScale})`;
-      }
-    }, { passive: false });
+    wrapper.addEventListener(
+      "wheel",
+      (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          const inner = wrapper.querySelector<HTMLElement>(".mermaid");
 
-    wrapper.addEventListener("touchstart", (e) => {
-      if (e.touches.length === 2) {
-        initialPinchDistance = Math.hypot(
-          e.touches[0].pageX - e.touches[1].pageX,
-          e.touches[0].pageY - e.touches[1].pageY,
-        );
-      }
-    }, { passive: true });
+          if (!inner) return;
+          const delta = e.deltaY > 0 ? 0.9 : 1.1;
+          currentScale = Math.min(Math.max(currentScale * delta, 0.5), 3);
+          inner.style.transform = `scale(${currentScale})`;
+        }
+      },
+      { passive: false },
+    );
 
-    wrapper.addEventListener("touchmove", (e) => {
-      if (e.touches.length === 2 && initialPinchDistance > 0) {
-        e.preventDefault();
-        const currentDistance = Math.hypot(
-          e.touches[0].pageX - e.touches[1].pageX,
-          e.touches[0].pageY - e.touches[1].pageY,
-        );
-        const inner = wrapper.querySelector(".mermaid") as HTMLElement;
-        if (!inner)
-          return;
-        const delta = currentDistance / initialPinchDistance;
-        currentScale = Math.min(Math.max(currentScale * delta, 0.5), 3);
-        inner.style.transform = `scale(${currentScale})`;
-        initialPinchDistance = currentDistance;
-      }
-    }, { passive: false });
+    wrapper.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 2) {
+          initialPinchDistance = Math.hypot(
+            e.touches[0].pageX - e.touches[1].pageX,
+            e.touches[0].pageY - e.touches[1].pageY,
+          );
+        }
+      },
+      { passive: true },
+    );
+
+    wrapper.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches.length === 2 && initialPinchDistance > 0) {
+          e.preventDefault();
+
+          const currentDistance = Math.hypot(
+            e.touches[0].pageX - e.touches[1].pageX,
+            e.touches[0].pageY - e.touches[1].pageY,
+          );
+
+          const inner = wrapper.querySelector<HTMLElement>(".mermaid");
+
+          if (!inner) return;
+          const delta = currentDistance / initialPinchDistance;
+          currentScale = Math.min(Math.max(currentScale * delta, 0.5), 3);
+          inner.style.transform = `scale(${currentScale})`;
+          initialPinchDistance = currentDistance;
+        }
+      },
+      { passive: false },
+    );
   });
 }
 
@@ -121,13 +141,15 @@ export function setupMermaid() {
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "attributes" && mutation.attributeName === "class") {
-        renderMermaid();
+        void renderMermaid();
       }
     }
   });
 
   observer.observe(document.documentElement, { attributes: true });
 
-  renderMermaid();
-  document.addEventListener("astro:page-load", renderMermaid);
+  void renderMermaid();
+  document.addEventListener("astro:page-load", () => {
+    void renderMermaid();
+  });
 }

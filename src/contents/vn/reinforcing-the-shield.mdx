@@ -16,8 +16,8 @@ Dưới đây là phân tích kỹ thuật về những gì đã được giải
 
 Nghệ thuật không có ranh giới, và các công cụ bảo vệ nghệ thuật cũng vậy. Trong các PR #94, #95 và #97, một nỗ lực bản địa hóa lớn đã được hoàn thành để hỗ trợ bốn ngôn ngữ: Tiếng Anh, Tiếng Việt, Tiếng Nhật và Tiếng Trung.
 
--   [kiensony](https://github.com/kiensony) (PR #94, #95) đã thiết kế và xây dựng lớp cốt lõi bản địa hóa (i18n) nhẹ, không phụ thuộc thư viện ngoài. Thay vì thêm một thư viện cồng kềnh, lớp tùy chỉnh này tích hợp trực tiếp với các Svelte 5 state runes, giúp giảm thiểu tối đa dung lượng bộ nhớ. Họ cũng thiết kế lại trình chuyển đổi ngôn ngữ trên thanh tiêu đề để đồng bộ trực quan với các nút chuyển chủ đề và thông tin hệ thống.
--   [Coder-Blue](https://github.com/Coder-Blue) (tôi) (PR #97) đã thúc đẩy việc triển khai giao diện hoàn chỉnh, dịch thuật và thiết lập mọi nhãn hiển thị, nút bấm cũng như phần mô tả trên tất cả các thành phần giao diện, mang lại trải nghiệm bản địa hóa liền mạch.
+- [kiensony](https://github.com/kiensony) (PR #94, #95) đã thiết kế và xây dựng lớp cốt lõi bản địa hóa (i18n) nhẹ, không phụ thuộc thư viện ngoài. Thay vì thêm một thư viện cồng kềnh, lớp tùy chỉnh này tích hợp trực tiếp với các Svelte 5 state runes, giúp giảm thiểu tối đa dung lượng bộ nhớ. Họ cũng thiết kế lại trình chuyển đổi ngôn ngữ trên thanh tiêu đề để đồng bộ trực quan với các nút chuyển chủ đề và thông tin hệ thống.
+- [Coder-Blue](https://github.com/Coder-Blue) (tôi) (PR #97) đã thúc đẩy việc triển khai giao diện hoàn chỉnh, dịch thuật và thiết lập mọi nhãn hiển thị, nút bấm cũng như phần mô tả trên tất cả các thành phần giao diện, mang lại trải nghiệm bản địa hóa liền mạch.
 
 ```typescript
 // src/lib/stores/use-i18n.svelte.ts
@@ -58,6 +58,7 @@ Các ứng dụng máy tính xây dựng trên Tauri chạy giao diện web tron
 Trong các phiên bản đầu của bản viết lại bằng Rust, backend đã gặp phải các vấn đề nghiêm trọng về quản lý bộ nhớ và đồng thời (concurrency). Khi xử lý các khung ảnh lớn và các tensor nhiều chiều, các lỗi tiềm ẩn trong mã máy (native code) không chỉ làm chậm hệ thống mà còn gây ra các vụ sập ứng dụng nghiêm trọng.
 
 #### 1. Lỗi Sử Dụng Bộ Nhớ Sau Khi Giải Phóng (Use-After-Free) Và `STATUS_ACCESS_VIOLATION`
+
 Khi biên dịch logic làm nhiễu đối kháng SPSA (Simultaneous Perturbation Stochastic Approximation) trong Rust, chúng ta liên kết với thư viện C++ ONNX Runtime. Nếu Rust truyền một con trỏ vùng đệm pixel ảnh cho ONNX, nhưng vòng đời (lifetime) của vùng đệm này kết thúc hoặc bị di chuyển trước khi phiên suy luận bất đồng bộ (`session.run()`) hoàn thành, nó sẽ dẫn đến lỗi **use-after-free**.
 
 Trong các môi trường chạy mã máy, vi phạm an toàn bộ nhớ này sẽ kích hoạt lỗi truy cập nghiêm trọng `STATUS_ACCESS_VIOLATION` (segmentation fault). Vì Tauri ánh xạ các lỗi sập luồng (panic/abort) của Rust thành việc dừng ứng dụng ngay lập tức, cửa sổ ứng dụng sẽ bị đóng băng hoặc chuyển sang màu trắng xóa mà không hiển thị bất kỳ thông báo lỗi nào. Đối với nghệ sĩ đã dành hàng chục phút để xử lý tác phẩm độ phân giải cao, lỗi sập đột ngột này đồng nghĩa với việc mất toàn bộ tiến trình.
@@ -87,6 +88,7 @@ pub fn run_noise_model(session: &mut Session, input: &Array4<f32>) -> Result<f32
 ```
 
 #### 2. Rò Rỉ Bộ Nhớ Khi Hủy Tác Vụ Trong Nền
+
 Một vấn đề lớn khác là an toàn luồng khi hủy tác vụ. Khi người dùng nhấp vào nút "Hủy" tiến trình bảo vệ trong giao diện Svelte, giao diện người dùng sẽ lập tức thiết lập lại. Tuy nhiên, luồng Rust chạy ngầm thực hiện các vòng lặp tối ưu hóa SPSA nặng nề vẫn tiếp tục chạy ẩn.
 
 Nếu người dùng bắt đầu lại tiến trình bảo vệ, ứng dụng sẽ sinh ra luồng SPSA thứ hai song song. Điều này dẫn đến sự bùng nổ số lượng luồng và **rò rỉ VRAM/RAM nghiêm trọng**, nhanh chóng gây đóng băng toàn bộ hệ thống hoặc sập ứng dụng do tràn bộ nhớ (Out-of-Memory).
@@ -123,9 +125,9 @@ Các thuật toán làm nhiễu đối kháng đòi hỏi hàng trăm lượt su
 
 Tuy nhiên, việc tích hợp tăng tốc GPU trên các môi trường khách nhau (NVIDIA CUDA, macOS CoreML, Windows DirectML) từng gây ra các vấn đề mất ổn định nghiêm trọng:
 
--   **Xung Đột DirectML**: Trên Windows, nhà cung cấp thực thi DirectML của ONNX Runtime gặp lỗi sập `STATUS_ACCESS_VIOLATION` liên tục do xung đột với đường ống trình điều khiển đồ họa. Để đảm bảo tính ổn định, chúng tôi chọn giải pháp rút lui về suy luận CPU/CUDA trên Windows, trong khi vẫn giữ kích hoạt tăng tốc GPU trên các nền tảng khác.
--   **Lỗi Phân Tích Giao Diện GPU Trên Mac**: Trên macOS, việc phân tích sai các nhà cung cấp thực thi hệ thống đã khiến ứng dụng tự động chuyển về chế độ CPU mặc dù chip Apple Silicon có sẵn nhân xử lý trí tuệ nhân tạo Neural Engine. Chúng tôi đã thắt chặt logic phân tích để đảm bảo CoreML được nhận diện chính xác.
--   **Cấu Hình Nhà Cung Cấp Thực Thi**: Chúng tôi tách biệt mã cấu hình nhà cung cấp thực thi giữa Linux và Android, đồng thời thêm một khai báo `cancel_protection` tượng trưng để ngăn ngừa lỗi biên dịch đặc thù trên từng nền tảng.
+- **Xung Đột DirectML**: Trên Windows, nhà cung cấp thực thi DirectML của ONNX Runtime gặp lỗi sập `STATUS_ACCESS_VIOLATION` liên tục do xung đột với đường ống trình điều khiển đồ họa. Để đảm bảo tính ổn định, chúng tôi chọn giải pháp rút lui về suy luận CPU/CUDA trên Windows, trong khi vẫn giữ kích hoạt tăng tốc GPU trên các nền tảng khác.
+- **Lỗi Phân Tích Giao Diện GPU Trên Mac**: Trên macOS, việc phân tích sai các nhà cung cấp thực thi hệ thống đã khiến ứng dụng tự động chuyển về chế độ CPU mặc dù chip Apple Silicon có sẵn nhân xử lý trí tuệ nhân tạo Neural Engine. Chúng tôi đã thắt chặt logic phân tích để đảm bảo CoreML được nhận diện chính xác.
+- **Cấu Hình Nhà Cung Cấp Thực Thi**: Chúng tôi tách biệt mã cấu hình nhà cung cấp thực thi giữa Linux và Android, đồng thời thêm một khai báo `cancel_protection` tượng trưng để ngăn ngừa lỗi biên dịch đặc thù trên từng nền tảng.
 
 Bằng cách khắc phục những lỗi ẩn này, Hope:RE hiện tại có thể khai thác sức mạnh tăng tốc phần cứng một cách an toàn ở những nơi ổn định, và tự động chuyển về xử lý CPU không lỗi ở những hệ thống có trình điều khiển đồ họa không lường trước được.
 
@@ -134,11 +136,13 @@ Bằng cách khắc phục những lỗi ẩn này, Hope:RE hiện tại có th�
 Các lỗi ngầm dưới tầng mã máy không chỉ là vấn đề lý thuyết trên dòng lệnh; chúng gây ra những tác động tiêu cực trực tiếp đến cả nghệ sĩ sử dụng ứng dụng lẫn nhà phát triển duy trì dự án.
 
 #### Đối với Nhà Phát Triển:
+
 - **Hố Sâu Thử Nghiệm**: Các lỗi an toàn bộ nhớ như use-after-free hoạt động không xác định. Chúng có thể vượt qua các bài kiểm tra nội bộ nhưng lại làm sập ứng dụng dưới các áp lực bộ nhớ khác nhau trên máy của người dùng. Vì lỗi truy cập vùng nhớ (`STATUS_ACCESS_VIOLATION`) kích hoạt lệnh dừng tức thì từ hệ điều hành, chúng không để lại bất kỳ nhật ký (log) hay vết ngăn xếp (stack trace) nào, khiến việc dò lỗi trở nên vô cùng gian nan.
 - **Quá Tải Hỗ Trợ**: Những lỗi sập ứng dụng trong im lặng dẫn đến các báo cáo lỗi không rõ ràng (ví dụ: "cửa sổ bỗng dưng trắng xóa"). Điều này làm ngập lụt kho lưu trữ mã nguồn mở với những khiếu nại mơ hồ, tiêu tốn thời gian lẽ ra có thể dùng để phát triển tính năng mới.
 - **Nguy Cơ Bảo Mật**: Lỗi bộ nhớ như use-after-free là điểm yếu bảo mật tiềm ẩn. Việc gia cố ranh giới này giúp bảo vệ ứng dụng khỏi các hành vi khai thác bộ nhớ độc hại.
 
 #### Đối với Người Dùng (Nghệ Sĩ):
+
 - **Phá Hủy Tiến Trình Công Việc**: Việc tối ưu hóa SPSA trên các khung vẽ lớn đòi hỏi thời gian. Một cú sập ứng dụng đột ngột khi tiến trình đã chạy được 90% buộc nghệ sĩ phải làm lại từ đầu, phá hỏng mạch cảm xúc sáng tạo.
 - **Mất Ổn Định Hệ Thống**: Rò rỉ luồng chạy ngầm vắt kiệt RAM và VRAM của hệ điều hành. Sự thiếu hụt này có thể làm treo toàn bộ máy tính hoặc làm sập các phần mềm vẽ tranh đang mở khác như Photoshop hay Krita.
 - **Hao Mòn Phần Cứng**: Việc ép buộc xử lý bằng CPU do tích hợp GPU bị lỗi khiến các nhân xử lý phải chạy hết công suất 100% trong hơn 30 phút, gây ra lượng nhiệt cực lớn, tiếng quạt rú ga và làm giảm nhanh tuổi thọ pin của các thiết bị di động.
@@ -149,9 +153,9 @@ Các lỗi ngầm dưới tầng mã máy không chỉ là vấn đề lý thuy�
 
 Một mã nguồn an toàn phải là một mã nguồn dễ đọc và dễ bảo trì. Trong PR #98, [kiensony](https://github.com/kiensony) tái cấu trúc toàn bộ tài liệu kỹ thuật của dự án thành các tài liệu chuyên biệt:
 
--   `CODEBASE.md`: Sơ đồ kiến trúc, cấu trúc dự án và quy trình xử lý mô hình ONNX.
--   `CONTRIBUTE.md`: Hướng dẫn thiết lập môi trường, kiểm tra mã nguồn và quy trình phát hành.
--   `CODING_CONVENTION.md`: Quy chuẩn viết mã cho TypeScript, Svelte 5 và Rust.
+- `CODEBASE.md`: Sơ đồ kiến trúc, cấu trúc dự án và quy trình xử lý mô hình ONNX.
+- `CONTRIBUTE.md`: Hướng dẫn thiết lập môi trường, kiểm tra mã nguồn và quy trình phát hành.
+- `CODING_CONVENTION.md`: Quy chuẩn viết mã cho TypeScript, Svelte 5 và Rust.
 
 Ngoài ra, họ đã chuyển đổi quy trình CI/CD sang cơ chế kích hoạt bằng thẻ phiên bản (tag-driven release). Việc đẩy một thẻ phiên bản Git chuẩn (SemVer) giờ đây sẽ tự động chạy ma trận biên dịch đa nền tảng, đóng gói và tải các bản cài đặt an toàn trực tiếp lên GitHub.
 

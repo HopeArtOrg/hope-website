@@ -6,11 +6,11 @@
   let canvasRef = $state<HTMLCanvasElement | null>(null);
 
   onMount(() => {
-    if (!canvasRef)
-      return;
+    if (!canvasRef) return;
     const cleanup = setupAuroraBg(canvasRef);
     canvasRef.style.opacity = "1";
     canvasRef.style.transition = "opacity 1.2s ease-in-out";
+
     return cleanup;
   });
 </script>

@@ -3,11 +3,7 @@ import { getCollection, render } from "astro:content";
 
 import { BlogPostEntry } from "@/components/blogs/blog-post-entry";
 import YearDecoration from "@/components/blogs/year-decoration/index.astro";
-import {
-  getLangFromUrl,
-  getLocalePath,
-  useTranslations,
-} from "@/i18n/utils";
+import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 import BlogLayout from "@/layouts/blog-layout.astro";
 
 const lang = getLangFromUrl(Astro.url);
@@ -26,13 +22,15 @@ const allPosts = await Promise.all(
     }),
 );
 
-const groupedPosts = allPosts.reduce((acc, post) => {
+const groupedPosts = allPosts.reduce<Record<number, typeof allPosts>>((acc, post) => {
   const year = post.data.publishDate.getFullYear();
-  if (!acc[year])
-acc[year] = [];
-  acc[year].push(post);
+  const yearPosts = acc[year];
+
+  if (yearPosts) yearPosts.push(post);
+  else acc[year] = [post];
+
   return acc;
-}, {} as Record<number, typeof allPosts>);
+}, {});
 
 const sortedYears = Object.keys(groupedPosts)
   .map(Number)
@@ -52,34 +50,32 @@ const sortedYears = Object.keys(groupedPosts)
       </header>
 
       <div class="flex flex-col gap-24">
-        {
-          sortedYears.map((year, index) => (
-            <section class="relative">
-              {index !== 0 && (
-                <div class="mb-24 opacity-50 flex items-center">
-                  <div class="bg-border flex-1 h-px" />
-                </div>
-              )}
-              <YearDecoration year={year} />
-              <div class="flex flex-col gap-12 relative z-10 sm:gap-16">
-                {groupedPosts[year].map(post => (
-                  <BlogPostEntry
-                    client:visible
-                    id={post.id}
-                    title={post.data.title}
-                    description={post.data.description}
-                    publishDate={post.data.publishDate}
-                    readingTime={post.readingTime}
-                    href={getLocalePath(lang, `/blog/${post.id}`)}
-                    lang={lang}
-                    readMoreLabel={t("blog.readMore")}
-                    minReadLabel={t("blog.minRead")}
-                  />
-                ))}
+        {sortedYears.map((year, index) => (
+          <section class="relative">
+            {index !== 0 && (
+              <div class="mb-24 opacity-50 flex items-center">
+                <div class="bg-border flex-1 h-px" />
               </div>
-            </section>
-          ))
-        }
+            )}
+            <YearDecoration year={year} />
+            <div class="flex flex-col gap-12 relative z-10 sm:gap-16">
+              {groupedPosts[year].map((post) => (
+                <BlogPostEntry
+                  client:visible
+                  id={post.id}
+                  title={post.data.title}
+                  description={post.data.description}
+                  publishDate={post.data.publishDate}
+                  readingTime={post.readingTime}
+                  href={getLocalePath(lang, `/blog/${post.id}`)}
+                  lang={lang}
+                  readMoreLabel={t("blog.readMore")}
+                  minReadLabel={t("blog.minRead")}
+                />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   </div>

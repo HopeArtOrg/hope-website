@@ -2,10 +2,15 @@ import type { Locale, TranslationKey } from "./ui";
 
 import { defaultLang, showDefaultLang, ui } from "./ui";
 
+function isLocale(value: string | undefined): value is Locale {
+  return value !== undefined && value in ui;
+}
+
 export function getLangFromUrl(url: URL) {
   const [, lang] = url.pathname.split("/");
-  if (lang in ui)
-    return lang as Locale;
+
+  if (isLocale(lang)) return lang;
+
   return defaultLang;
 }
 
@@ -17,7 +22,8 @@ export function useTranslations(lang: Locale) {
 
 export function getLocalePath(lang: Locale, path: string) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  if (!showDefaultLang && lang === defaultLang)
-    return normalizedPath;
+
+  if (!showDefaultLang && lang === defaultLang) return normalizedPath;
+
   return `/${lang}${normalizedPath}`;
 }

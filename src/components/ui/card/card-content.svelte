@@ -13,9 +13,6 @@
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
 </script>
 
-<div bind:this={ref}
-     data-slot="card-content"
-     class={cn(":uno: px-6", className)}
-     {...restProps}>
+<div bind:this={ref} data-slot="card-content" class={cn(":uno: px-6", className)} {...restProps}>
   {@render children?.()}
 </div>

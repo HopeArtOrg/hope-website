@@ -21,9 +21,6 @@
     {messageText}
   </span>
   <span class=":uno: text-muted-foreground/15 shrink-0" aria-hidden="true">
-    <Icon
-      icon="lucide:star"
-      class=":uno: size-1.5 fill-current stroke-0 sm:size-2"
-    />
+    <Icon icon="lucide:star" class=":uno: size-1.5 fill-current stroke-0 sm:size-2" />
   </span>
 {/each}

@@ -1,4 +1,3 @@
-/* eslint-disable import/no-named-default */
 import type {
   default as emblaCarouselSvelte,
   EmblaCarouselSvelteType,
@@ -9,8 +8,8 @@ import { getContext, hasContext, setContext } from "svelte";
 
 import type { WithElementRef } from "@/lib/utils";
 
-export type CarouselAPI
-  = NonNullable<NonNullable<EmblaCarouselSvelteType["$$_attributes"]>["on:emblaInit"]> extends (
+export type CarouselAPI =
+  NonNullable<NonNullable<EmblaCarouselSvelteType["$$_attributes"]>["on:emblaInit"]> extends (
     evt: CustomEvent<infer CarouselAPI>,
   ) => void
     ? CarouselAPI
@@ -19,6 +18,7 @@ export type CarouselAPI
 type EmblaCarouselConfig = NonNullable<Parameters<typeof emblaCarouselSvelte>[1]>;
 
 export type CarouselOptions = EmblaCarouselConfig["options"];
+
 export type CarouselPlugins = EmblaCarouselConfig["plugins"];
 
 export type CarouselProps = {
@@ -48,6 +48,7 @@ export type EmblaContext = {
 
 export function setEmblaContext(config: EmblaContext): EmblaContext {
   setContext(EMBLA_CAROUSEL_CONTEXT, config);
+
   return config;
 }
 
@@ -55,5 +56,6 @@ export function getEmblaContext(name = "This component") {
   if (!hasContext(EMBLA_CAROUSEL_CONTEXT)) {
     throw new Error(`${name} must be used within a <Carousel.Root> component`);
   }
+
   return getContext<ReturnType<typeof setEmblaContext>>(EMBLA_CAROUSEL_CONTEXT);
 }

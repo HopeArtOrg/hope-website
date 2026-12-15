@@ -27,7 +27,7 @@ type UniverseResult = {
 };
 
 function cleanupElements(elements: HTMLElement[]) {
-  elements.forEach(el => el.remove());
+  elements.forEach((el) => el.remove());
 }
 
 function addFragmentCirclePhase(
@@ -36,10 +36,12 @@ function addFragmentCirclePhase(
   color: string,
 ): HTMLDivElement[] {
   const fragments: HTMLDivElement[] = [];
+
   for (let i = 0; i < FRAGMENT_COUNT; i++) {
     const size = 20 + Math.random() * 25;
     fragments.push(createMiniStar(container, size, color));
   }
+
   const circleRadius = Math.min(container.offsetWidth, container.offsetHeight) * 0.3;
 
   gsap.set(container, { autoAlpha: 1 });
@@ -64,20 +66,21 @@ function addFragmentCirclePhase(
   return fragments;
 }
 
-function addCollapsePhase(
-  tl: gsap.core.Timeline,
-  fragments: HTMLDivElement[],
-) {
-  tl.to(fragments, {
-    x: 0,
-    y: 0,
-    scale: 0.3,
-    rotation: 0,
-    opacity: 1,
-    duration: 0.4,
-    ease: "power3.in",
-    stagger: 0.04,
-  }, "+=0.05");
+function addCollapsePhase(tl: gsap.core.Timeline, fragments: HTMLDivElement[]) {
+  tl.to(
+    fragments,
+    {
+      x: 0,
+      y: 0,
+      scale: 0.3,
+      rotation: 0,
+      opacity: 1,
+      duration: 0.4,
+      ease: "power3.in",
+      stagger: 0.04,
+    },
+    "+=0.05",
+  );
 
   tl.to(fragments, {
     scale: 0,
@@ -138,6 +141,7 @@ function addExplodePhase(
   const scaleRange = mobile ? 0.9 : 1.6;
 
   const stars: StarMeta[] = [];
+
   for (let i = 0; i < starCount; i++) {
     const size = sizeBase + Math.random() * sizeRange;
     const el = createMiniStar(universeWrapper, size, color);
@@ -156,6 +160,7 @@ function addExplodePhase(
 
   const heroEl = createMiniStar(universeWrapper, HERO_STAR_SIZE, color);
   gsap.set(heroEl, { x: 0, y: 0, scale: 0, opacity: 0 });
+
   const heroStar: StarMeta = {
     el: heroEl,
     targetX: spreadX * HERO_STAR_X_RATIO,
@@ -164,37 +169,43 @@ function addExplodePhase(
     targetOpacity: HERO_STAR_OPACITY,
     baseSize: HERO_STAR_SIZE,
   };
+
   stars.push(heroStar);
 
   tl.add("explode");
 
-  const els = stars.map(s => s.el);
+  const els = stars.map((s) => s.el);
 
-  tl.to(els, {
-    x: (i: number) => stars[i].targetX,
-    y: (i: number) => stars[i].targetY,
-    rotation: () => Math.random() * 540 - 270,
-    scale: (i: number) => stars[i].targetScale,
-    opacity: (i: number) => stars[i].targetOpacity,
-    duration: 0.55,
-    ease: "power2.out",
-    stagger: 0.02,
-  }, "explode");
+  tl.to(
+    els,
+    {
+      x: (i: number) => stars[i].targetX,
+      y: (i: number) => stars[i].targetY,
+      rotation: () => Math.random() * 540 - 270,
+      scale: (i: number) => stars[i].targetScale,
+      opacity: (i: number) => stars[i].targetOpacity,
+      duration: 0.55,
+      ease: "power2.out",
+      stagger: 0.02,
+    },
+    "explode",
+  );
 
   return { wrapper: universeWrapper, stars, heroStar };
 }
 
-function addUniverseLingerPhase(
-  tl: gsap.core.Timeline,
-  stars: StarMeta[],
-) {
-  const els = stars.map(s => s.el);
-  tl.to(els, {
-    y: "+=6",
-    duration: 0.6,
-    ease: "sine.inOut",
-    stagger: { amount: 0.2, from: "random" },
-  }, "explode+=0.4");
+function addUniverseLingerPhase(tl: gsap.core.Timeline, stars: StarMeta[]) {
+  const els = stars.map((s) => s.el);
+  tl.to(
+    els,
+    {
+      y: "+=6",
+      duration: 0.6,
+      ease: "sine.inOut",
+      stagger: { amount: 0.2, from: "random" },
+    },
+    "explode+=0.4",
+  );
 }
 
 function addZoomIntoStarPhase(
@@ -205,29 +216,37 @@ function addZoomIntoStarPhase(
   fragments: HTMLDivElement[],
 ) {
   const chosen = universe.heroStar;
-  const otherEls = universe.stars
-    .filter(s => s !== chosen)
-    .map(s => s.el);
+
+  const otherEls = universe.stars.filter((s) => s !== chosen).map((s) => s.el);
+
   const targetScale = starSvgNaturalSize / chosen.baseSize;
 
   tl.add("zoom");
 
-  tl.to(otherEls, {
-    opacity: 0,
-    duration: 0.25,
-    ease: "power1.in",
-    stagger: { amount: 0.08, from: "random" },
-  }, "zoom");
+  tl.to(
+    otherEls,
+    {
+      opacity: 0,
+      duration: 0.25,
+      ease: "power1.in",
+      stagger: { amount: 0.08, from: "random" },
+    },
+    "zoom",
+  );
 
-  tl.to(chosen.el, {
-    x: 0,
-    y: 0,
-    scale: targetScale,
-    rotation: 0,
-    opacity: 1,
-    duration: 0.55,
-    ease: "power2.inOut",
-  }, "zoom");
+  tl.to(
+    chosen.el,
+    {
+      x: 0,
+      y: 0,
+      scale: targetScale,
+      rotation: 0,
+      opacity: 1,
+      duration: 0.55,
+      ease: "power2.inOut",
+    },
+    "zoom",
+  );
 
   tl.add(() => {
     gsap.set(starSvg, { scale: 1, opacity: 1 });
@@ -236,12 +255,7 @@ function addZoomIntoStarPhase(
   });
 }
 
-export function animateFloatDown(
-  el: HTMLElement,
-  offset: number,
-  duration: number,
-  delay = 0,
-) {
+export function animateFloatDown(el: HTMLElement, offset: number, duration: number, delay = 0) {
   gsap.from(el, {
     y: -offset,
     autoAlpha: 0,
@@ -251,10 +265,7 @@ export function animateFloatDown(
   });
 }
 
-export function animateBigBang(
-  el: HTMLElement,
-  mobile = false,
-) {
+export function animateBigBang(el: HTMLElement, mobile = false) {
   const tl = gsap.timeline();
   const starSvg = el.querySelector("svg")!;
   const starSvgNaturalSize = starSvg.getBoundingClientRect().width;
@@ -276,10 +287,7 @@ export function animateBigBang(
   return tl;
 }
 
-export function animateStarDrift(
-  el: HTMLElement,
-  targetLeft: string,
-) {
+export function animateStarDrift(el: HTMLElement, targetLeft: string) {
   const tl = gsap.timeline();
   const starSvg = el.querySelector("svg")!;
 
@@ -289,21 +297,29 @@ export function animateStarDrift(
     ease: "power1.inOut",
   });
 
-  tl.to(starSvg, {
-    rotation: 12,
-    duration: 0.6,
-    ease: "sine.inOut",
-    yoyo: true,
-    repeat: 1,
-  }, "<");
+  tl.to(
+    starSvg,
+    {
+      rotation: 12,
+      duration: 0.6,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: 1,
+    },
+    "<",
+  );
 
-  tl.to(starSvg, {
-    scale: 1.04,
-    duration: 0.6,
-    ease: "sine.inOut",
-    yoyo: true,
-    repeat: 1,
-  }, "<");
+  tl.to(
+    starSvg,
+    {
+      scale: 1.04,
+      duration: 0.6,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: 1,
+    },
+    "<",
+  );
 
   return tl;
 }
@@ -320,5 +336,6 @@ export function animateBounce(el: HTMLElement) {
     duration: 0.15,
     ease: "power2.in",
   });
+
   return tl;
 }

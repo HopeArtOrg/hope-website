@@ -5,7 +5,8 @@ import ReadingLayout from "@/layouts/reading-layout.astro";
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection("vnBlog");
-  return blogEntries.map(entry => ({
+
+  return blogEntries.map((entry) => ({
     params: { id: entry.id },
     props: { entry },
   }));

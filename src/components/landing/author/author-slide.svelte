@@ -24,14 +24,9 @@
     setupImageTilt,
   } from "./animations";
 
-  const {
-    lang = "vn",
-    authorKey,
-    frontImage,
-    backImage,
-  }: AuthorSlideProps = $props();
+  const { lang = "vn", authorKey, frontImage, backImage }: AuthorSlideProps = $props();
 
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
 
   const name = $derived(authorKey === "haruyu" ? t("author.haruyuName") : t("author.noahName"));
   const quote = $derived(authorKey === "haruyu" ? t("author.haruyuQuote") : t("author.noahQuote"));
@@ -39,10 +34,11 @@
   const slideLabel = $derived(name);
 
   const links = $derived(authorKey === "haruyu" ? HARUYU_LINKS : NOAH_LINKS);
+
   const resolvedLinks = $derived(
-    links.map(link => ({
+    links.map((link) => ({
       ...link,
-      resolvedLabel: t(link.labelKey as any),
+      resolvedLabel: t(link.labelKey),
     })),
   );
 
@@ -54,10 +50,10 @@
   const shuffleState = createShuffleState();
 
   $effect(() => {
-    if (!imageContainer || !frontImg || !backImg)
-      return;
+    if (!imageContainer || !frontImg || !backImg) return;
     const tiltCleanup = setupImageTilt(imageContainer, frontImg, backImg, shuffleState);
     const shuffleCleanup = setupImageShuffle(frontImg, backImg, shuffleState);
+
     return () => {
       tiltCleanup();
       shuffleCleanup();
@@ -65,8 +61,7 @@
   });
 
   function handleNameClick() {
-    if (nameHeading)
-      explodeStars(nameHeading);
+    if (nameHeading) explodeStars(nameHeading);
   }
 </script>
 
@@ -104,7 +99,9 @@
   </div>
 
   <div class=":uno: text-center flex flex-col items-center lg:text-left lg:items-start">
-    <span class=":uno: text-xs text-muted-foreground/60 tracking-widest font-mono uppercase sm:text-sm">
+    <span
+      class=":uno: text-xs text-muted-foreground/60 tracking-widest font-mono uppercase sm:text-sm"
+    >
       {heading}
     </span>
     <h2
@@ -120,7 +117,9 @@
         {name}
       </button>
     </h2>
-    <blockquote class=":uno: text-lg text-muted-foreground leading-relaxed font-semibold mt-4 pl-4 border-l-2 border-primary/40 max-w-md italic sm:text-xl sm:mt-6">
+    <blockquote
+      class=":uno: text-lg text-muted-foreground leading-relaxed font-semibold mt-4 pl-4 border-l-2 border-primary/40 max-w-md italic sm:text-xl sm:mt-6"
+    >
       &ldquo;{quote}&rdquo;
     </blockquote>
     <div class=":uno: mt-6 flex flex-wrap gap-3 items-center sm:mt-8">

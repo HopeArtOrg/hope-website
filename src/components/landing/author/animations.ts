@@ -25,13 +25,8 @@ export function createShuffleState(): ShuffleState {
   return { flipped: false, animating: false };
 }
 
-export function toggleShuffle(
-  frontEl: HTMLElement,
-  backEl: HTMLElement,
-  state: ShuffleState,
-) {
-  if (state.animating)
-    return;
+export function toggleShuffle(frontEl: HTMLElement, backEl: HTMLElement, state: ShuffleState) {
+  if (state.animating) return;
   state.animating = true;
 
   if (state.flipped) {
@@ -45,7 +40,9 @@ export function toggleShuffle(
       rotateY: 0,
       duration: AUTHOR_SHUFFLE_DURATION,
       ease: "power2.out",
-      onComplete: () => { state.animating = false; },
+      onComplete: () => {
+        state.animating = false;
+      },
     });
     gsap.to(frontEl, {
       zIndex: 10,
@@ -53,8 +50,7 @@ export function toggleShuffle(
       rotateY: 0,
       duration: 0.01,
     });
-  }
-  else {
+  } else {
     state.flipped = true;
     gsap.to(backEl, {
       x: 0,
@@ -65,7 +61,9 @@ export function toggleShuffle(
       rotateY: 0,
       duration: AUTHOR_SHUFFLE_DURATION,
       ease: "power2.out",
-      onComplete: () => { state.animating = false; },
+      onComplete: () => {
+        state.animating = false;
+      },
     });
     gsap.to(frontEl, {
       zIndex: 1,
@@ -89,8 +87,7 @@ export function setupImageTilt(
     y: AUTHOR_SHUFFLE_OFFSET_Y,
   });
 
-  if (prefersReducedMotion() || "ontouchstart" in window)
-    return () => {};
+  if (prefersReducedMotion() || "ontouchstart" in window) return () => {};
 
   const frontRx = gsap.quickTo(frontEl, "rotateX", { duration: 0.2, ease: "power1.out" });
   const frontRy = gsap.quickTo(frontEl, "rotateY", { duration: 0.2, ease: "power1.out" });
@@ -101,6 +98,7 @@ export function setupImageTilt(
   const { signal } = controller;
 
   let rect = container.getBoundingClientRect();
+
   const updateRect = () => {
     rect = container.getBoundingClientRect();
   };
@@ -108,27 +106,34 @@ export function setupImageTilt(
   window.addEventListener("resize", updateRect, { signal, passive: true });
   container.addEventListener("mouseenter", updateRect, { signal, passive: true });
 
-  container.addEventListener("mousemove", (e) => {
-    const offsetX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-    const offsetY = ((rect.top + rect.height / 2) - e.clientY) / (rect.height / 2);
-    const rx = offsetY * AUTHOR_TILT_MAX_DEG;
-    const ry = offsetX * AUTHOR_TILT_MAX_DEG;
+  container.addEventListener(
+    "mousemove",
+    (e) => {
+      const offsetX = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+      const offsetY = (rect.top + rect.height / 2 - e.clientY) / (rect.height / 2);
+      const rx = offsetY * AUTHOR_TILT_MAX_DEG;
+      const ry = offsetX * AUTHOR_TILT_MAX_DEG;
 
-    if (state.flipped) {
-      backRx(rx);
-      backRy(ry);
-    }
-    else {
-      frontRx(rx);
-      frontRy(ry);
-    }
-  }, { signal, passive: true });
+      if (state.flipped) {
+        backRx(rx);
+        backRy(ry);
+      } else {
+        frontRx(rx);
+        frontRy(ry);
+      }
+    },
+    { signal, passive: true },
+  );
 
-  container.addEventListener("mouseleave", () => {
-    const target = state.flipped ? { rx: backRx, ry: backRy } : { rx: frontRx, ry: frontRy };
-    target.rx(0);
-    target.ry(0);
-  }, { signal });
+  container.addEventListener(
+    "mouseleave",
+    () => {
+      const target = state.flipped ? { rx: backRx, ry: backRy } : { rx: frontRx, ry: frontRy };
+      target.rx(0);
+      target.ry(0);
+    },
+    { signal },
+  );
 
   return () => controller.abort();
 }
@@ -141,18 +146,26 @@ export function setupImageShuffle(
   const controller = new AbortController();
   const { signal } = controller;
 
-  backEl.addEventListener("click", (e) => {
-    e.stopPropagation();
-    toggleShuffle(frontEl, backEl, state);
-  }, { signal });
-
-  backEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
+  backEl.addEventListener(
+    "click",
+    (e) => {
       e.stopPropagation();
       toggleShuffle(frontEl, backEl, state);
-    }
-  }, { signal });
+    },
+    { signal },
+  );
+
+  backEl.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleShuffle(frontEl, backEl, state);
+      }
+    },
+    { signal },
+  );
 
   return () => controller.abort();
 }

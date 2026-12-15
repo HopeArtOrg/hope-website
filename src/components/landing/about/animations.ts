@@ -18,20 +18,27 @@ const CORNER_STAR_BASE_ROTATION = 15;
 const CORNER_STAR_TILT_ROTATION = 30;
 
 export function tiltCornerStar(el: HTMLElement) {
-  if (prefersReducedMotion())
-    return;
-  gsap.timeline()
+  if (prefersReducedMotion()) return;
+  gsap
+    .timeline()
     .to(el, { rotation: CORNER_STAR_TILT_ROTATION, scale: 1.1, duration: 0.15, ease: "power2.out" })
-    .to(el, { rotation: CORNER_STAR_BASE_ROTATION, scale: 1, duration: 0.3, ease: "elastic.out(1, 0.4)" });
+    .to(el, {
+      rotation: CORNER_STAR_BASE_ROTATION,
+      scale: 1,
+      duration: 0.3,
+      ease: "elastic.out(1, 0.4)",
+    });
 }
 
-export function setupSingleImageInteraction(
-  el: HTMLElement,
-): () => void {
+export function setupSingleImageInteraction(el: HTMLElement): () => void {
   const controller = new AbortController();
   const { signal } = controller;
 
-  el.addEventListener("mousemove", e => applyTilt(e, el, TILT_MAX_DEG, TILT_PERSPECTIVE, TILT_SCALE), { signal });
+  el.addEventListener(
+    "mousemove",
+    (e) => applyTilt(e, el, TILT_MAX_DEG, TILT_PERSPECTIVE, TILT_SCALE),
+    { signal },
+  );
   el.addEventListener("mouseleave", () => resetTilt(el), { signal });
 
   return () => controller.abort();
@@ -56,21 +63,24 @@ const RIPPLE_SHRINK_DURATION = 0.25;
 const RIPPLE_MOVE_DURATION = 0.15;
 const RIPPLE_OVERFLOW = 64;
 
-export function setupHeadingRipple(
-  container: HTMLElement,
-  jpLayer: HTMLElement,
-): () => void {
-  if (prefersReducedMotion())
-    return () => {};
+export function setupHeadingRipple(container: HTMLElement, jpLayer: HTMLElement): () => void {
+  if (prefersReducedMotion()) return () => {};
 
   const controller = new AbortController();
   const { signal } = controller;
 
-  const state = {
-    active: false,
-    moveTween: null as gsap.core.Tween | null,
-    sizeTween: null as gsap.core.Tween | null,
+  type RippleState = {
+    active: boolean;
+    moveTween: gsap.core.Tween | null;
+    sizeTween: gsap.core.Tween | null;
   };
+
+  const state: RippleState = {
+    active: false,
+    moveTween: null,
+    sizeTween: null,
+  };
+
   const pos = { x: 0, y: 0, r: 0 };
 
   function toLayerX(clientX: number, rect: DOMRect) {
@@ -88,56 +98,68 @@ export function setupHeadingRipple(
   gsap.set(jpLayer, { clipPath: "circle(0px at 0px 0px)" });
 
   let rect = container.getBoundingClientRect();
+
   const updateRect = () => {
     rect = container.getBoundingClientRect();
   };
 
-  container.addEventListener("mouseenter", (e) => {
-    updateRect();
-    pos.x = toLayerX(e.clientX, rect);
-    pos.y = toLayerY(e.clientY, rect);
-    state.active = true;
+  container.addEventListener(
+    "mouseenter",
+    (e) => {
+      updateRect();
+      pos.x = toLayerX(e.clientX, rect);
+      pos.y = toLayerY(e.clientY, rect);
+      state.active = true;
 
-    state.sizeTween?.kill();
-    state.sizeTween = gsap.to(pos, {
-      r: RIPPLE_RADIUS,
-      duration: RIPPLE_APPEAR_DURATION,
-      ease: "back.out(1.7)",
-      onUpdate: applyClip,
-    });
-  }, { signal });
+      state.sizeTween?.kill();
+      state.sizeTween = gsap.to(pos, {
+        r: RIPPLE_RADIUS,
+        duration: RIPPLE_APPEAR_DURATION,
+        ease: "back.out(1.7)",
+        onUpdate: applyClip,
+      });
+    },
+    { signal },
+  );
 
-  container.addEventListener("mousemove", (e) => {
-    if (!state.active)
-      return;
+  container.addEventListener(
+    "mousemove",
+    (e) => {
+      if (!state.active) return;
 
-    const x = toLayerX(e.clientX, rect);
-    const y = toLayerY(e.clientY, rect);
+      const x = toLayerX(e.clientX, rect);
+      const y = toLayerY(e.clientY, rect);
 
-    state.moveTween?.kill();
-    state.moveTween = gsap.to(pos, {
-      x,
-      y,
-      duration: RIPPLE_MOVE_DURATION,
-      ease: "power2.out",
-      onUpdate: applyClip,
-    });
-  }, { signal });
+      state.moveTween?.kill();
+      state.moveTween = gsap.to(pos, {
+        x,
+        y,
+        duration: RIPPLE_MOVE_DURATION,
+        ease: "power2.out",
+        onUpdate: applyClip,
+      });
+    },
+    { signal },
+  );
 
-  container.addEventListener("mouseleave", (e) => {
-    pos.x = toLayerX(e.clientX, rect);
-    pos.y = toLayerY(e.clientY, rect);
-    state.active = false;
+  container.addEventListener(
+    "mouseleave",
+    (e) => {
+      pos.x = toLayerX(e.clientX, rect);
+      pos.y = toLayerY(e.clientY, rect);
+      state.active = false;
 
-    state.moveTween?.kill();
-    state.sizeTween?.kill();
-    state.sizeTween = gsap.to(pos, {
-      r: 0,
-      duration: RIPPLE_SHRINK_DURATION,
-      ease: "power2.in",
-      onUpdate: applyClip,
-    });
-  }, { signal });
+      state.moveTween?.kill();
+      state.sizeTween?.kill();
+      state.sizeTween = gsap.to(pos, {
+        r: 0,
+        duration: RIPPLE_SHRINK_DURATION,
+        ease: "power2.in",
+        onUpdate: applyClip,
+      });
+    },
+    { signal },
+  );
 
   return () => {
     controller.abort();
@@ -146,12 +168,8 @@ export function setupHeadingRipple(
   };
 }
 
-export function setupCtaAnimation(
-  button: HTMLElement,
-  overlay: HTMLElement,
-): () => void {
-  if (prefersReducedMotion())
-    return () => {};
+export function setupCtaAnimation(button: HTMLElement, overlay: HTMLElement): () => void {
+  if (prefersReducedMotion()) return () => {};
 
   const controller = new AbortController();
   const { signal } = controller;
@@ -164,16 +182,33 @@ export function setupCtaAnimation(
   });
 
   const arrows = button.querySelectorAll(".cta-arrow");
+
   if (arrows.length > 0) {
-    tl.to(arrows, {
-      x: 2,
-      duration: 0.3,
-      ease: "power2.out",
-    }, 0);
+    tl.to(
+      arrows,
+      {
+        x: 2,
+        duration: 0.3,
+        ease: "power2.out",
+      },
+      0,
+    );
   }
 
-  button.addEventListener("mouseenter", () => tl.play(), { signal });
-  button.addEventListener("mouseleave", () => tl.reverse(), { signal });
+  button.addEventListener(
+    "mouseenter",
+    () => {
+      tl.play();
+    },
+    { signal },
+  );
+  button.addEventListener(
+    "mouseleave",
+    () => {
+      tl.reverse();
+    },
+    { signal },
+  );
 
   return () => {
     controller.abort();
@@ -185,12 +220,10 @@ const DOODLE_ARROW_SCROLL_START = "top 75%";
 const DOODLE_ARROW_DURATION = 0.8;
 const DOODLE_ARROW_STAGGER = 0.2;
 
-export function animateDoodleArrows(
-  trigger: HTMLElement,
-  arrows: HTMLElement[],
-): () => void {
+export function animateDoodleArrows(trigger: HTMLElement, arrows: HTMLElement[]): () => void {
   if (prefersReducedMotion()) {
     gsap.set(arrows, { autoAlpha: 1 });
+
     return () => {};
   }
 
@@ -203,13 +236,17 @@ export function animateDoodleArrows(
   });
 
   arrows.forEach((el, i) => {
-    tl.from(el, {
-      autoAlpha: 0,
-      scale: 0.2,
-      rotate: -30,
-      duration: DOODLE_ARROW_DURATION,
-      ease: "back.out(2.5)",
-    }, i * DOODLE_ARROW_STAGGER);
+    tl.from(
+      el,
+      {
+        autoAlpha: 0,
+        scale: 0.2,
+        rotate: -30,
+        duration: DOODLE_ARROW_DURATION,
+        ease: "back.out(2.5)",
+      },
+      i * DOODLE_ARROW_STAGGER,
+    );
   });
 
   return () => {

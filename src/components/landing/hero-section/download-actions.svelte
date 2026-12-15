@@ -1,6 +1,16 @@
 <script lang="ts" module>
   import type { Locale } from "@/i18n/ui";
 
+  type GitHubRepoStats = {
+    stargazers_count?: number;
+  };
+
+  function hasStarCount(
+    data: GitHubRepoStats,
+  ): data is GitHubRepoStats & { stargazers_count: number } {
+    return typeof data.stargazers_count === "number";
+  }
+
   export type DownloadActionsProps = {
     lang: Locale;
   };
@@ -22,33 +32,32 @@
   import { cn } from "@/lib/utils";
 
   const { lang = "vn" }: DownloadActionsProps = $props();
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
 
   let starCount = $state<number | null>(null);
   let downloadOpen = $state(false);
 
   const detectedPlatform = $derived(detectPlatform());
+
   const altPlatforms = $derived(
-    detectedPlatform
-      ? platforms.filter(p => p !== detectedPlatform)
-      : platforms,
+    detectedPlatform ? platforms.filter((p) => p !== detectedPlatform) : platforms,
   );
 
   $effect(() => {
     const controller = new AbortController();
     fetch(`https://api.github.com/repos/${GITHUB_REPO}`, { signal: controller.signal })
-      .then(res => res.json())
-      .then((data) => {
-        if (typeof data.stargazers_count === "number")
-          starCount = data.stargazers_count;
+      .then((res) => res.json())
+      .then((data: GitHubRepoStats) => {
+        if (hasStarCount(data)) starCount = data.stargazers_count;
       })
       .catch(() => {});
+
     return () => controller.abort();
   });
 
   function formatStars(count: number): string {
-    if (count >= 1000)
-      return `${(count / 1000).toFixed(1)}k`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}k`;
+
     return count.toString();
   }
 </script>
@@ -61,15 +70,19 @@
       target="_blank"
       rel="noopener noreferrer"
       class="rounded-r-none gap-2"
-      aria-label={detectedPlatform ? `${t("hero.downloadFor")} ${detectedPlatform.name}` : t("hero.download")}
-      onclick={detectedPlatform ? undefined : () => { downloadOpen = !downloadOpen; }}
+      aria-label={detectedPlatform
+        ? `${t("hero.downloadFor")} ${detectedPlatform.name}`
+        : t("hero.download")}
+      onclick={detectedPlatform
+        ? undefined
+        : () => {
+            downloadOpen = !downloadOpen;
+          }}
     >
-      <Icon
-        icon={detectedPlatform?.icon ?? "lucide:download"}
-        class=":uno: size-4"
-      />
+      <Icon icon={detectedPlatform?.icon ?? "lucide:download"} class=":uno: size-4" />
       {#if detectedPlatform}
-        {t("hero.downloadFor")} {detectedPlatform.name}
+        {t("hero.downloadFor")}
+        {detectedPlatform.name}
         <span class=":uno: text-primary-foreground/70 font-mono">{detectedPlatform.arch}</span>
       {:else}
         {t("hero.download")}
@@ -86,7 +99,10 @@
           >
             <Icon
               icon="lucide:chevron-down"
-              class={cn(":uno: size-3.5 transition-transform duration-200", downloadOpen && "rotate-180")}
+              class={cn(
+                ":uno: size-3.5 transition-transform duration-200",
+                downloadOpen && "rotate-180",
+              )}
             />
           </Button>
         {/snippet}
@@ -100,11 +116,7 @@
             onSelect={() => window.open(platform.href, "_blank", "noopener,noreferrer")}
             class="flex gap-2 cursor-pointer items-center"
           >
-            <Icon
-              icon={platform.icon}
-              class=":uno: size-4"
-              aria-hidden="true"
-            />
+            <Icon icon={platform.icon} class=":uno: size-4" aria-hidden="true" />
             {platform.name}
             <span class=":uno: text-muted-foreground font-mono">{platform.arch}</span>
           </DropdownMenuItem>
@@ -122,17 +134,11 @@
     class="gap-2"
     aria-label={t("hero.github")}
   >
-    <Icon
-      icon="lucide:github"
-      class=":uno: size-4"
-    />
+    <Icon icon="lucide:github" class=":uno: size-4" />
     {t("hero.github")}
     {#if starCount !== null}
       <span class=":uno: text-muted-foreground pl-2 border-l border-border flex gap-1 items-center">
-        <Icon
-          icon="lucide:star"
-          class=":uno: size-3.5"
-        />
+        <Icon icon="lucide:star" class=":uno: size-3.5" />
         {formatStars(starCount)}
       </span>
     {/if}

@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "svelte": true,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "sortImports": {
+    "groups": [
+      ["type-builtin", "type-external"],
+      ["value-builtin", "value-external"],
+      ["type-internal"],
+      ["value-internal"],
+      ["type-parent", "type-sibling", "type-index"],
+      ["value-parent", "value-sibling", "value-index"],
+      "unknown"
+    ],
+    "internalPattern": ["@/", "~/", "#"]
+  },
+  "ignorePatterns": [
+    ".agent/**",
+    ".agents/**",
+    ".astro/**",
+    ".claude/**",
+    ".codex/**",
+    ".direnv/**",
+    ".gemini/**",
+    ".opencode/**",
+    ".pnpm-store/**",
+    "AGENTS.md",
+    "GEMINI.md",
+    "dist/**",
+    "graphify-out/**",
+    "node_modules/**",
+    "opencode.json",
+    "pnpm-lock.yaml",
+    "public/**",
+    "skills-lock.json",
+    "tools/oxlint/**",
+    "tools/oxlint/anti-slop/**"
+  ]
+}

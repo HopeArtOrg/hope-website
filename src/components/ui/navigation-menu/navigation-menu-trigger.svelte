@@ -27,7 +27,9 @@
   {...restProps}
 >
   {@render children?.()}
-  <Icon icon="lucide:chevron-down"
-        class=":uno: ml-1 size-3 transition duration-300 top-[1px] relative group-data-[state=open]:rotate-180"
-        aria-hidden="true" />
+  <Icon
+    icon="lucide:chevron-down"
+    class=":uno: ml-1 size-3 transition duration-300 top-[1px] relative group-data-[state=open]:rotate-180"
+    aria-hidden="true"
+  />
 </NavigationMenuPrimitive.Trigger>

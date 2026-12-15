@@ -9,21 +9,25 @@ type Leaves<T> = {
       : never;
 }[keyof T & string];
 
-type TranslationMap = Record<Leaves<typeof vn>, string>;
+function isString(value: string | Record<string, string>): value is string {
+  return typeof value === "string";
+}
 
-function flatten(obj: Record<string, string | Record<string, string>>, prefix = ""): TranslationMap {
+function flatten(obj: Record<string, string | Record<string, string>>, prefix = "") {
   const result: Record<string, string> = {};
+
   for (const key of Object.keys(obj)) {
     const value = obj[key];
     const fullKey = prefix ? `${prefix}.${key}` : key;
-    if (typeof value === "string") {
+
+    if (isString(value)) {
       result[fullKey] = value;
-    }
-    else {
-      Object.assign(result, flatten(value as Record<string, string>, fullKey));
+    } else {
+      Object.assign(result, flatten(value, fullKey));
     }
   }
-  return result as TranslationMap;
+
+  return result;
 }
 
 export const languages = {
@@ -40,4 +44,5 @@ export const ui = {
 };
 
 export type Locale = keyof typeof languages;
+
 export type TranslationKey = Leaves<typeof vn>;

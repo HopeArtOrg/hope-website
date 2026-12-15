@@ -5,10 +5,7 @@
 
   import type { CarouselAPI, CarouselProps, EmblaContext } from "./context";
 
-  import {
-
-    setEmblaContext,
-  } from "./context";
+  import { setEmblaContext } from "./context";
 
   let {
     ref = $bindable(null),
@@ -58,18 +55,17 @@
   }
 
   function onSelect() {
-    if (!carouselState.api)
-      return;
+    if (!carouselState.api) return;
     carouselState.selectedIndex = carouselState.api.selectedScrollSnap();
     carouselState.canScrollNext = carouselState.api.canScrollNext();
     carouselState.canScrollPrev = carouselState.api.canScrollPrev();
   }
+
   function handleKeyDown(e: KeyboardEvent) {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
       scrollPrev();
-    }
-    else if (e.key === "ArrowRight") {
+    } else if (e.key === "ArrowRight") {
       e.preventDefault();
       scrollNext();
     }

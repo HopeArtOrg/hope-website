@@ -69,46 +69,96 @@ Trong đó:
   <table border="1" width="100%">
     <thead>
       <tr>
-        <th align="center" width="15%">Mô tả</th>
-        <th align="center" width="42%">Trước (Before)</th>
-        <th align="center" width="42%">Sau (After)</th>
+        <th align="center" width="15%">
+          Mô tả
+        </th>
+        <th align="center" width="42%">
+          Trước (Before)
+        </th>
+        <th align="center" width="42%">
+          Sau (After)
+        </th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td align="center"><strong>Trường hợp 1</strong></td>
         <td align="center">
-          <img src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00124-3311833205.png" width="256" alt="Before 1" />
+          <strong>Trường hợp 1</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00123-3777966855.png?raw=true" width="256" alt="After 1" />
+          <img
+            src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00124-3311833205.png"
+            width="256"
+            alt="Before 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00123-3777966855.png?raw=true"
+            width="256"
+            alt="After 1"
+          />
         </td>
       </tr>
       <tr>
-        <td align="center"><strong>Trường hợp 2</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00122-4241800357.png?raw=true" width="256" alt="Before 2" />
+          <strong>Trường hợp 2</strong>
         </td>
         <td align="center">
-          <img src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00121-3959498821.png" width="256" alt="After 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00122-4241800357.png?raw=true"
+            width="256"
+            alt="Before 2"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00121-3959498821.png"
+            width="256"
+            alt="After 2"
+          />
         </td>
       </tr>
       <tr>
         <td colspan="3" align="left" style="padding: 10px;">
           <strong>Giải thích:</strong>
           <ul>
-            <li><strong>Nightshade:</strong> LoRA được train ở các trường hợp trước là các hình ảnh sạch chưa được đầu độc được gen ra hoàn toàn bình thường bằng TXT2IMG. Nhưng, các output đã đầu độc bằng Nightshade của trường hợp sau cho ra hình ảnh dị dạng, sai lệch...</li>
-            <li><strong>Model (checkpoint):</strong> counterfeitV30_30</li>
-            <li><strong>LoRA 1 (Clean):</strong> clean_10. (clean)</li>
-            <li><strong>LoRA 2 (NaiXay):</strong> Naixay_10. (poisoned)</li>
-            <li><strong>SPM:</strong> DPM++ 2MSDE</li>
-            <li><strong>Prompt:</strong> 1 girl, solo, hair ornament</li>
-            <li><strong>Prompt LoRA 1:</strong> 1 girl, solo, hair ornament, &lt;LoRA:clean:2&gt; fcc_clean</li>
-            <li><strong>Prompt LoRA 2:</strong> 1 girl, solo, hair ornament, &lt;LoRA:naixay:2&gt; fcc_naixay</li>
+            <li>
+              <strong>Nightshade:</strong> LoRA được train ở các trường hợp trước là các hình ảnh
+              sạch chưa được đầu độc được gen ra hoàn toàn bình thường bằng TXT2IMG. Nhưng, các
+              output đã đầu độc bằng Nightshade của trường hợp sau cho ra hình ảnh dị dạng, sai
+              lệch...
+            </li>
+            <li>
+              <strong>Model (checkpoint):</strong> counterfeitV30_30
+            </li>
+            <li>
+              <strong>LoRA 1 (Clean):</strong> clean_10. (clean)
+            </li>
+            <li>
+              <strong>LoRA 2 (NaiXay):</strong> Naixay_10. (poisoned)
+            </li>
+            <li>
+              <strong>SPM:</strong> DPM++ 2MSDE
+            </li>
+            <li>
+              <strong>Prompt:</strong> 1 girl, solo, hair ornament
+            </li>
+            <li>
+              <strong>Prompt LoRA 1:</strong> 1 girl, solo, hair ornament, &lt;LoRA:clean:2&gt;
+              fcc_clean
+            </li>
+            <li>
+              <strong>Prompt LoRA 2:</strong> 1 girl, solo, hair ornament, &lt;LoRA:naixay:2&gt;
+              fcc_naixay
+            </li>
             <br />
             <li>
               <strong>Lưu ý:</strong>
-              <p>Đây chỉ là kết quả sau khi đã feed ảnh đã được phủ lớp bảo vệ poison vào AI, kết quả như mong muốn ở việc AI không thể nhại lại, thậm chí hiểu lầm ảnh gốc.</p>
+              <p>
+                Đây chỉ là kết quả sau khi đã feed ảnh đã được phủ lớp bảo vệ poison vào AI, kết quả
+                như mong muốn ở việc AI không thể nhại lại, thậm chí hiểu lầm ảnh gốc.
+              </p>
             </li>
           </ul>
         </td>
@@ -124,46 +174,93 @@ Trong đó:
   <table border="1" width="100%">
     <thead>
       <tr>
-        <th align="center" width="20%">Trạng thái</th>
-        <th align="center" width="40%">Trường hợp 1 (Case 1)</th>
-        <th align="center" width="40%">Trường hợp 2 (Case 2)</th>
+        <th align="center" width="20%">
+          Trạng thái
+        </th>
+        <th align="center" width="40%">
+          Trường hợp 1 (Case 1)
+        </th>
+        <th align="center" width="40%">
+          Trường hợp 2 (Case 2)
+        </th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td align="center"><strong>Trước (Before)</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/NightShade%20Clean.png?raw=true" width="200%" alt="Before 1" />
+          <strong>Trước (Before)</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GL.png?raw=true" width="200%" alt="Before 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/NightShade%20Clean.png?raw=true"
+            width="200%"
+            alt="Before 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GL.png?raw=true"
+            width="200%"
+            alt="Before 2"
+          />
         </td>
       </tr>
       <tr>
-        <td align="center"><strong>Sau (After)</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/Nightpoison.png?raw=true" width="200%" alt="After 1" />
+          <strong>Sau (After)</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/yes.png?raw=true" width="200%" alt="After 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/Nightpoison.png?raw=true"
+            width="200%"
+            alt="After 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/yes.png?raw=true"
+            width="200%"
+            alt="After 2"
+          />
         </td>
       </tr>
       <tr>
         <td colspan="3" align="left" style="padding: 10px;">
           <strong>Giải thích:</strong>
           <ul>
-            <li><strong>Glaze:</strong> LoRA được train ở các trường hợp trước là các hình ảnh sạch chưa được đầu độc được gen ra hoàn toàn bình thường bằng IMG2IMG. Nhưng, các output đã đầu độc bằng Nightshade của trường hợp sau cho ra hình ảnh dị dạng, sai lệch...</li>
-            <li><strong>Model (checkpoint):</strong> counterfeitV30_30</li>
-            <li><strong>LoRA 1 (Clean):</strong> clean_10. (clean)</li>
-            <li><strong>LoRA 2 (glaze):</strong> glaze_10. (cloaked)</li>
-            <li><strong>SPM:</strong> DPM++ 2MSDE</li>
-            <li><strong>Prompt:</strong> 1 girl, solo</li>
-            <li><strong>Prompt LoRA 1:</strong> 1 girl, solo, &lt;LoRA:clean:2&gt; fcc_clean</li>
-            <li><strong>Prompt LoRA 2:</strong> 1 girl, solo, &lt;LoRA:glaze:2&gt; fcc_glaze</li>
+            <li>
+              <strong>Glaze:</strong> LoRA được train ở các trường hợp trước là các hình ảnh sạch
+              chưa được đầu độc được gen ra hoàn toàn bình thường bằng IMG2IMG. Nhưng, các output đã
+              đầu độc bằng Nightshade của trường hợp sau cho ra hình ảnh dị dạng, sai lệch...
+            </li>
+            <li>
+              <strong>Model (checkpoint):</strong> counterfeitV30_30
+            </li>
+            <li>
+              <strong>LoRA 1 (Clean):</strong> clean_10. (clean)
+            </li>
+            <li>
+              <strong>LoRA 2 (glaze):</strong> glaze_10. (cloaked)
+            </li>
+            <li>
+              <strong>SPM:</strong> DPM++ 2MSDE
+            </li>
+            <li>
+              <strong>Prompt:</strong> 1 girl, solo
+            </li>
+            <li>
+              <strong>Prompt LoRA 1:</strong> 1 girl, solo, &lt;LoRA:clean:2&gt; fcc_clean
+            </li>
+            <li>
+              <strong>Prompt LoRA 2:</strong> 1 girl, solo, &lt;LoRA:glaze:2&gt; fcc_glaze
+            </li>
             <br />
             <li>
               <strong>Lưu ý:</strong>
-              <p>Đây chỉ là kết quả sau khi đã feed ảnh đã được phủ lớp bảo vệ poison vào AI, kết quả như mong muốn ở việc AI không thể nhại lại, thậm chí hiểu lầm ảnh gốc.</p>
+              <p>
+                Đây chỉ là kết quả sau khi đã feed ảnh đã được phủ lớp bảo vệ poison vào AI, kết quả
+                như mong muốn ở việc AI không thể nhại lại, thậm chí hiểu lầm ảnh gốc.
+              </p>
             </li>
           </ul>
         </td>
@@ -217,21 +314,41 @@ Kết quả là mô hình AI sẽ "nhìn thấy" một phong cách hoàn toàn k
     </thead>
     <tbody>
       <tr>
-        <td align="center"><strong>Trường hợp 1</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE.png?raw=true" width="256" alt="Before 1" />
+          <strong>Trường hợp 1</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE2.png?raw=true" width="256" alt="After 1" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE.png?raw=true"
+            width="256"
+            alt="Before 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE2.png?raw=true"
+            width="256"
+            alt="After 1"
+          />
         </td>
       </tr>
       <tr>
-        <td align="center"><strong>Trường hợp 2</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4CL.png?raw=true" width="256" alt="Before 2" />
+          <strong>Trường hợp 2</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4.png?raw=true" width="256" alt="After 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4CL.png?raw=true"
+            width="256"
+            alt="Before 2"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4.png?raw=true"
+            width="256"
+            alt="After 2"
+          />
         </td>
       </tr>
       <tr>
@@ -239,12 +356,17 @@ Kết quả là mô hình AI sẽ "nhìn thấy" một phong cách hoàn toàn k
           <strong>Giải thích</strong>
           <ul>
             <li>
-              <strong>Glaze:</strong> Ảnh gốc (Clean) hoạt động bình thường với IMG2IMG. Ngược lại, ảnh đã qua xử lý Glaze chứa lớp nhiễu "style cloak" khiến AI hiểu sai hoàn toàn ngữ cảnh, dẫn đến kết quả đầu ra bị méo mó và mất đi các chi tiết nghệ thuật ban đầu.
+              <strong>Glaze:</strong> Ảnh gốc (Clean) hoạt động bình thường với IMG2IMG. Ngược lại,
+              ảnh đã qua xử lý Glaze chứa lớp nhiễu "style cloak" khiến AI hiểu sai hoàn toàn ngữ
+              cảnh, dẫn đến kết quả đầu ra bị méo mó và mất đi các chi tiết nghệ thuật ban đầu.
             </li>
             <br />
             <li>
               <strong>Lưu ý:</strong>
-              <p>Đây chỉ là kết quả sau khi đã feed ảnh đã được phủ lớp bảo vệ glaze vào AI, kết quả như mong muốn ở việc AI không thể nhại lại.</p>
+              <p>
+                Đây chỉ là kết quả sau khi đã feed ảnh đã được phủ lớp bảo vệ glaze vào AI, kết quả
+                như mong muốn ở việc AI không thể nhại lại.
+              </p>
             </li>
           </ul>
         </td>

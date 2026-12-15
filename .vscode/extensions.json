@@ -3,7 +3,7 @@
     "astro-build.astro-vscode",
     "svelte.svelte-vscode",
     "antfu.unocss",
-    "dbaeumer.vscode-eslint"
+    "oxc.oxc-vscode"
   ],
-  "unwantedRecommendations": []
+  "unwantedRecommendations": ["dbaeumer.vscode-eslint"]
 }

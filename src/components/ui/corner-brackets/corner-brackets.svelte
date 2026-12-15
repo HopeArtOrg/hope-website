@@ -29,13 +29,8 @@
   }: CornerBracketsProps = $props();
 </script>
 
-<div
-  class={cn(":uno: pointer-events-none absolute", inset, className)}
-  aria-hidden="true"
->
+<div class={cn(":uno: pointer-events-none absolute", inset, className)} aria-hidden="true">
   {#each corners as corner (corner)}
-    <span
-      class={cn(":uno: absolute", cornerClasses[corner], size, borderColor)}
-    ></span>
+    <span class={cn(":uno: absolute", cornerClasses[corner], size, borderColor)}></span>
   {/each}
 </div>

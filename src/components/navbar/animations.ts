@@ -12,39 +12,41 @@ type NavbarAnimationState = {
   visible: boolean;
 };
 
-function showNavbar(
-  el: HTMLElement,
-  state: NavbarAnimationState,
-) {
-  if (state.visible)
-    return;
+function showNavbar(el: HTMLElement, state: NavbarAnimationState) {
+  if (state.visible) return;
   state.visible = true;
+
   if (prefersReducedMotion()) {
     gsap.set(el, { y: 0, autoAlpha: 1 });
+
     return;
   }
-  gsap.fromTo(el, {
-    y: -80,
-    autoAlpha: 0,
-  }, {
-    y: 0,
-    autoAlpha: 1,
-    duration: 0.6,
-    ease: "power3.out",
-  });
+
+  gsap.fromTo(
+    el,
+    {
+      y: -80,
+      autoAlpha: 0,
+    },
+    {
+      y: 0,
+      autoAlpha: 1,
+      duration: 0.6,
+      ease: "power3.out",
+    },
+  );
 }
 
-function hideNavbar(
-  el: HTMLElement,
-  state: NavbarAnimationState,
-) {
-  if (!state.visible)
-    return;
+function hideNavbar(el: HTMLElement, state: NavbarAnimationState) {
+  if (!state.visible) return;
   state.visible = false;
+
   if (prefersReducedMotion()) {
     gsap.set(el, { y: -80, autoAlpha: 0 });
+
     return;
   }
+
   gsap.to(el, {
     y: -80,
     autoAlpha: 0,
@@ -62,25 +64,24 @@ export function setupNavbarVisibility(el: HTMLElement): () => void {
 
   const st = ScrollTrigger.create({
     start: SCROLL_THRESHOLD,
-    onToggle: self => self.isActive ? showNavbar(el, state) : hideNavbar(el, state),
+    onToggle: (self) => (self.isActive ? showNavbar(el, state) : hideNavbar(el, state)),
   });
 
-  // Initial check
   if (window.scrollY > SCROLL_THRESHOLD) {
     showNavbar(el, state);
   }
 
   let mouseMoveTimer: number | null = null;
+
   function handleMouseMove(e: MouseEvent) {
-    if (mouseMoveTimer)
-      return;
+    if (mouseMoveTimer) return;
     mouseMoveTimer = window.requestAnimationFrame(() => {
       if (e.clientY <= HOVER_ZONE_HEIGHT) {
         showNavbar(el, state);
-      }
-      else if (state.visible && window.scrollY <= SCROLL_THRESHOLD) {
+      } else if (state.visible && window.scrollY <= SCROLL_THRESHOLD) {
         hideNavbar(el, state);
       }
+
       mouseMoveTimer = null;
     });
   }
@@ -96,7 +97,10 @@ export function setupNavbarVisibility(el: HTMLElement): () => void {
   }
 
   function handleFocusOut(e: FocusEvent) {
-    if (!el.contains(e.relatedTarget as Node) && window.scrollY <= SCROLL_THRESHOLD) {
+    const target = e.relatedTarget;
+    const isInside = target instanceof Node && el.contains(target);
+
+    if (!isInside && window.scrollY <= SCROLL_THRESHOLD) {
       hideNavbar(el, state);
     }
   }

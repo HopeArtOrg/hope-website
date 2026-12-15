@@ -17,7 +17,7 @@
     "verbatimModuleSyntax": true
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"],
+  "exclude": ["dist", "tools"],
   "plugins": [
     {
       "name": "@astrojs/ts-plugin"

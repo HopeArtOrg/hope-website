@@ -28,8 +28,8 @@
   let navRef = $state<HTMLElement | null>(null);
 
   $effect(() => {
-    if (!navRef)
-      return;
+    if (!navRef) return;
+
     return setupNavbarVisibility(navRef);
   });
 </script>
@@ -39,17 +39,14 @@
   class=":uno: px-3 pt-3 flex invisible pointer-events-none inset-x-0 top-0 justify-center fixed z-50 sm:px-6 sm:pt-5"
   style="will-change: transform;"
 >
-  <div class=":uno: px-4 border border-border/50 rounded-xl bg-background/60 flex h-14 w-full max-w-screen-xl pointer-events-auto ring-1 ring-white/10 ring-inset shadow-lg items-center justify-between backdrop-blur-xl backdrop-saturate-150 sm:px-12 sm:h-20">
-    <a
-      href={homePath}
-      class="flex gap-2 items-center group sm:gap-3"
-    >
-      <img
-        src="/logo.svg"
-        alt="Hope:Re"
-        class="h-8 w-8 sm:h-12 sm:w-12"
-      />
-      <span class="text-base text-foreground tracking-tight font-mono font-semibold transition-all duration-500 sm:text-xl group-hover:text-primary group-hover:drop-shadow-[0_0_10px_oklch(0.55_0.04_255/0.6)] dark:group-hover:drop-shadow-[0_0_12px_oklch(var(--color-primary)/0.7)]">
+  <div
+    class=":uno: px-4 border border-border/50 rounded-xl bg-background/60 flex h-14 w-full max-w-screen-xl pointer-events-auto ring-1 ring-white/10 ring-inset shadow-lg items-center justify-between backdrop-blur-xl backdrop-saturate-150 sm:px-12 sm:h-20"
+  >
+    <a href={homePath} class="flex gap-2 items-center group sm:gap-3">
+      <img src="/logo.svg" alt="Hope:Re" class="h-8 w-8 sm:h-12 sm:w-12" />
+      <span
+        class="text-base text-foreground tracking-tight font-mono font-semibold transition-all duration-500 sm:text-xl group-hover:text-primary group-hover:drop-shadow-[0_0_10px_oklch(0.55_0.04_255/0.6)] dark:group-hover:drop-shadow-[0_0_12px_oklch(var(--color-primary)/0.7)]"
+      >
         {SITE_NAME}
       </span>
     </a>
@@ -60,11 +57,7 @@
           {#if i > 0}
             <span class=":uno: text-base text-border select-none">/</span>
           {/if}
-          <NavLink
-            label={link.label}
-            href={link.href}
-            icon={link.icon}
-          />
+          <NavLink label={link.label} href={link.href} icon={link.icon} />
         {/each}
       </div>
 
@@ -75,16 +68,8 @@
         <Sheet bind:open={sheetOpen}>
           <SheetTrigger>
             {#snippet child({ props })}
-              <Button
-                {...props}
-                variant="ghost"
-                size="icon"
-                class=":uno: size-9 sm:size-10"
-              >
-                <Icon
-                  icon="lucide:menu"
-                  class=":uno: size-5 sm:size-6"
-                />
+              <Button {...props} variant="ghost" size="icon" class=":uno: size-9 sm:size-10">
+                <Icon icon="lucide:menu" class=":uno: size-5 sm:size-6" />
                 <span class=":uno: sr-only">Open menu</span>
               </Button>
             {/snippet}

@@ -7,11 +7,7 @@ import "katex/dist/katex.min.css";
 import { Icon } from "astro-icon/components";
 
 import { Button } from "@/components/ui/button";
-import {
-  getLangFromUrl,
-  getLocalePath,
-  useTranslations,
-} from "@/i18n/utils";
+import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 
 import BlogLayout from "./blog-layout.astro";
 
@@ -23,29 +19,18 @@ type Props = {
   ogImage?: string;
 };
 
-const {
-  title,
-  description,
-  pubDate,
-  readingTime,
-  ogImage,
-} = Astro.props;
+const { title, description, pubDate, readingTime, ogImage } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<BlogLayout
-  {title}
-  {description}
-  {ogImage}
-  bodyClass="bg-transparent"
->
+<BlogLayout {title} {description} {ogImage} bodyClass="bg-transparent">
   <div class=":uno: flex flex-col min-h-screen relative">
     <canvas
       id="aurora-canvas"
       class=":uno: hidden pointer-events-none inset-0 fixed z-[-1] overflow-hidden md:block"
-      style="opacity: 0;"
+      style="opacity: 0"
     ></canvas>
 
     <div
@@ -94,98 +79,102 @@ const t = useTranslations(lang);
 </BlogLayout>
 
 <script>
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import gsap from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-import { setupAuroraBlogBg } from "@/components/aurora-animations/aurora-blog-bg";
-import { setupMermaid } from "@/lib/mermaid";
+  import { setupAuroraBlogBg } from "@/components/aurora-animations/aurora-blog-bg";
+  import { setupMermaid } from "@/lib/mermaid";
 
-gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger);
 
-let auroraCleanup: (() => void) | undefined;
+  let auroraCleanup: (() => void) | undefined;
 
-function initAurora() {
-  auroraCleanup?.();
-  const canvas = document.getElementById("aurora-canvas") as HTMLCanvasElement;
-  if (!canvas || window.innerWidth < 768)
-    return;
+  function initAurora() {
+    auroraCleanup?.();
+    const canvas = document.querySelector<HTMLCanvasElement>("#aurora-canvas");
 
-  auroraCleanup = setupAuroraBlogBg(canvas);
+    if (!canvas || window.innerWidth < 768) return;
 
-  gsap.to(canvas, {
-    opacity: 1,
-    duration: 1.5,
-    ease: "power2.inOut",
+    auroraCleanup = setupAuroraBlogBg(canvas);
+
+    gsap.to(canvas, {
+      opacity: 1,
+      duration: 1.5,
+      ease: "power2.inOut",
+    });
+  }
+
+  const tl = gsap.timeline({ delay: 0.1 });
+
+  tl.from("#glass-container", {
+    y: 60,
+    opacity: 0,
+    duration: 1,
+    ease: "power4.out",
   });
-}
 
-const tl = gsap.timeline({ delay: 0.1 });
+  function initScrollAnimations() {
+    const backButton = document.getElementById("back-button-container");
 
-tl.from("#glass-container", {
-  y: 60,
-  opacity: 0,
-  duration: 1,
-  ease: "power4.out",
-});
+    if (!backButton) return;
 
-function initScrollAnimations() {
-  const backButton = document.getElementById("back-button-container");
-  if (!backButton)
-    return;
+    ScrollTrigger.create({
+      trigger: "#glass-container",
+      start: "top +=200",
+      endTrigger: "footer",
+      end: "top bottom-=80",
+      onEnter: () => {
+        gsap.to(backButton, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power2.out",
+        });
+      },
+      onLeaveBack: () => {
+        gsap.to(backButton, {
+          opacity: 0,
+          y: 16,
+          duration: 0.4,
+          ease: "power2.in",
+        });
+      },
+      onEnterBack: () => {
+        gsap.to(backButton, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          ease: "power2.out",
+        });
+      },
+      onLeave: () => {
+        gsap.to(backButton, {
+          opacity: 0,
+          y: 16,
+          duration: 0.4,
+          ease: "power2.in",
+        });
+      },
+    });
+  }
 
-  ScrollTrigger.create({
-    trigger: "#glass-container",
-    start: "top +=200",
-    endTrigger: "footer",
-    end: "top bottom-=80",
-    onEnter: () => {
-      gsap.to(backButton, {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power2.out",
-      });
-    },
-    onLeaveBack: () => {
-      gsap.to(backButton, {
-        opacity: 0,
-        y: 16,
-        duration: 0.4,
-        ease: "power2.in",
-      });
-    },
-    onEnterBack: () => {
-      gsap.to(backButton, {
-        opacity: 1,
-        y: 0,
-        duration: 0.6,
-        ease: "power2.out",
-      });
-    },
-    onLeave: () => {
-      gsap.to(backButton, {
-        opacity: 0,
-        y: 16,
-        duration: 0.4,
-        ease: "power2.in",
-      });
-    },
+  document.addEventListener("astro:page-load", () => {
+    initAurora();
+    setupMermaid();
+    initScrollAnimations();
   });
-}
 
-document.addEventListener("astro:page-load", () => {
   initAurora();
-  setupMermaid();
-  initScrollAnimations();
-});
 
-initAurora();
-setupMermaid();
-initScrollAnimations();
+  setupMermaid();
+
+  initScrollAnimations();
 </script>
 
 <style is:global>
   #glass-container {
-    transition: background-color 0.3s ease, border-color 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease;
   }
 </style>
