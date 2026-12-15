@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import type { AuroraConfig } from "./utils";
-
 import { buildThresholds, computeAuroraGrid } from "./utils";
 
-function createConfig(): AuroraConfig {
+function createConfig() {
   return {
     gridStep: 4,
     noiseScale: 0.05,

@@ -20,12 +20,12 @@ function buildTree(text: string): Root {
 describe("remarkReadingTime", () => {
   it("sets rounded reading time in astro frontmatter", () => {
     const file = new VFile({ data: { astro: { frontmatter: {} } } });
-    const tree = buildTree("word ".repeat(400));
+    const tree = buildTree("word ".repeat(500));
 
     remarkReadingTime()(tree, file);
 
     expect(file.data).toStrictEqual({
-      astro: { frontmatter: { readingTimeInMin: 2 } },
+      astro: { frontmatter: { readingTimeInMin: 3 } },
     });
   });
 
