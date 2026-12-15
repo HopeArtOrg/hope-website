@@ -119,7 +119,7 @@ Every role follows the Graphify rule below. Vendored skill text under `.agents/s
 | `pnpm build`   | Production static build to `dist/`, delete `dist/` after verification |
 | `pnpm preview` | Preview the production build                                          |
 
-No test script is configured yet. Husky runs `lint-staged` on pre-commit and CI runs `pnpm lint` on pull requests to `main` with pnpm 11.11 and Node.js 24.
+No test script is configured yet. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint` on pull requests to `main` with pnpm 11.11 and Node.js 24.
 
 OpenCode commands in `.opencode/commands/`:
 
