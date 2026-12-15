@@ -1,0 +1,85 @@
+---
+title: "Sharper Shield, Faster Canvas: Hope:RE v2.6.3"
+description: "Hope:RE v2.6.3 is here. From cached ONNX sessions and parallel fallback work to stricter safety limits, a sturdier updater, and two new languages, this is what changed since v2.5.1 and the community who made it possible."
+publishDate: 2026-12-16
+---
+
+## Thank you for staying
+
+Hope:RE v2.6.3 is out. Before I get to what changed, I want to say thank you.
+
+Hope:RE is still a small project, not a famous one, and there were stretches over the past months that were genuinely hard. Progress slowed. Bugs felt bigger than the time I had. It would have been easy to let the project sit still. What kept it moving was the people who stayed through those hardest times. Some of you followed updates without saying much. Others installed test builds, sent bug reports, translated strings, reviewed pull requests, or left a kind word right when it was needed. I do not take any of that for granted. You are a big reason Hope:RE kept going.
+
+The work itself has stayed true to the same idea from the start: artwork stays on your machine, and the protection happens locally. This release carries that idea forward from v2.5.1 through v2.5.2, v2.5.3, v2.5.4, v2.5.5, v2.6.0, v2.6.1, v2.6.2, and v2.6.3. You can download it for Windows, macOS, or Linux from the [v2.6.3 release page](https://github.com/HopeArtOrg/hope-re/releases/tag/v2.6.3).
+
+## What changed since v2.5.1
+
+When v2.5.1 shipped in July, Hope:RE worked, but it still did the heavy lifting the expensive way. Every protection request read and initialized a roughly 350 MB model. The SPSA loop allocated two tiles per direction on every iteration. Fallback noise generation, pixel application, and result blending ran one after another. In v2.5.2, all three changed: ONNX sessions are cached by model name, SPSA direction and plus/minus tile buffers are reused, and Rayon parallelizes the fallback work. The same release also brought oxlint and oxfmt, Vitest and Cargo test suites, split lint and test workflows, a lean Nix and direnv shell, Graphify, and the Orca agent roster.
+
+The releases from v2.5.3 through v2.5.5 made the project easier to contribute to and easier to use. Localization moved to x18n JSON locale resources with an automated locale check. Spanish and Korean joined the app for six languages total. Frontend and Rust dependencies were refreshed, and the Windows release build was restored with `ort = 2.0.0-rc.15` and the published CPU runtime bundle.
+
+Then came v2.6.0, which spent its time on the edges of the app. PNG, JPEG, and WebP inputs are now limited to 64 MiB and 16,384 pixels per side, with protection accepting up to 33,554,432 pixels in total and watermarking up to 16,777,216. Model sizes and SHA-256 hashes are checked before files are loaded or replaced, and failed downloads leave existing models intact so offline protection keeps working with verified local models. Model checks and system-information lookups run in the background to keep the interface responsive. Late results are discarded when protection is cancelled, including during encoding, and a new job waits for the active one to stop. Watermark results clear when an image is replaced, signatures must fit the image and contain 1 to 4,096 UTF-8 bytes, and watermarks are processed in memory. The release also applies a content security policy, narrows Tauri permissions, and sanitizes release notes. By this point the project had moved to `ort = 2.0.0-rc.15`, which bundles ONNX Runtime 1.31.0.
+
+v2.6.1 and v2.6.2 were mostly about the updater, which is the part people meet when something goes wrong. Progress and errors now stay visible in the dialog, with plain-language explanations and a manual download path. A failed background check is shown separately from an install failure, and a successful install is no longer reported as failed when the automatic restart fails. A copy-link control keeps the release URL selectable because the packaged app blocks new windows. Superseded update handles close at the right time, a fresh update is checked before retrying a stale handle, error messages recognize permission denied, disk space, read-only filesystem, and cross-device link failures, and regression tests cover the install and restart flow plus the dialog layout that keeps status and actions visible.
+
+v2.6.3 itself updates `@tanstack/svelte-query-devtools` from 6.1.48 to 6.4.10 for development only. There are no runtime behavior changes in this final build.
+
+## What the numbers actually say
+
+None of these changes matter unless they make the real work feel lighter. The numbers below are local Linux CPU measurements recorded in the project's pull requests on the 2.6 line. They are not independent lab results, and they are not a direct benchmark of the exact v2.5.1 binary. The before column in the measured table refers to the pre-change baseline in the relevant pull request; v2.5.1 did not have session caching, SPSA buffer reuse, or parallelized fallback. Read the figures as directional evidence on the machine and workload tested, not as a universal guarantee. Other work in the 2.6 line includes GPU results that expire after five seconds.
+
+Here is what changed in the architecture since v2.5.1:
+
+| Area                | v2.5.1                                                                    | v2.6.3                                                       |
+| ------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| ONNX model sessions | Read and initialized a roughly 350 MB model on each protection request    | Sessions are cached by model name and reused across requests |
+| SPSA workspace      | Allocated two tiles per direction on each iteration                       | Reuses direction and plus/minus tile buffers                 |
+| Fallback pipeline   | Noise generation, pixel application, and result blending ran sequentially | Parallelized with Rayon                                      |
+
+### Measured improvement introduced since v2.5.1
+
+| Measurement (local Linux CPU)                 |                     Before |                      After | Result                                   | Notes                                  |
+| --------------------------------------------- | -------------------------: | -------------------------: | ---------------------------------------- | -------------------------------------- |
+| 375-iteration fallback (PR #143)              |                   1,470 ms |                     269 ms | About 5.5x faster; about 81.7% less time | Identical output                       |
+| Repeated system-information lookups (PR #143) |           283.46 ms median |             2.90 ms median | About 97.7x faster; about 99% less time  | Paired run                             |
+| Three ONNX inference paths (PR #143)          | Same loss and pixel hashes | Same loss and pixel hashes | No consistent speedup                    | Timings depend on machine and workload |
+
+The three ONNX inference paths retained their loss and pixel hashes and showed no consistent inference speedup. Timing depends on the machine and workload, so your own experience will vary.
+
+## The people who made this release better
+
+Releases look like a list of changes once they are done. Up close, they are made of people who noticed something, cared enough to investigate it, and stayed to finish the work. I want to name a few of them.
+
+### Pedro Flores and a warmer Spanish interface
+
+[Pedro Flores (@PedroFlores199)](https://github.com/PedroFlores199) contributed the Spanish localization in [PR #105](https://github.com/HopeArtOrg/hope-re/pull/105). The change translated all 211 strings, using Spain Spanish with the informal "tú" form and keeping the playful studio tone of the English interface. The work was later ported to the JSON locale resources, and it was merged with a merge commit that preserved authorship. Thank you, Pedro, for making Hope:RE feel at home for Spanish-speaking artists.
+
+### Jiyu Park and the memory question
+
+[Jiyu Park (@robin-maki)](https://github.com/robin-maki) investigated repeated-inference memory growth in [PR #104](https://github.com/HopeArtOrg/hope-re/pull/104) and traced the issue to ONNX Runtime's KleidiAI cache. The pull request also shared benchmark data from an earlier FP32 direct API CPU experiment, comparing ONNX Runtime 1.24.2 with `ort` rc.12 against ONNX Runtime 1.28.0 with `ort` rc.13:
+
+| Metric from the earlier experiment             | ORT 1.24.2 / rc.12 | ORT 1.28.0 / rc.13 |  Change |
+| ---------------------------------------------- | -----------------: | -----------------: | ------: |
+| Peak RSS                                       |          12.09 GiB |           1.86 GiB | -84.59% |
+| Increase in reported peak RSS during timed run |          10.38 GiB |          164.4 MiB | -98.45% |
+| Elapsed time                                   |          204.447 s |          204.768 s |  +0.16% |
+
+In that experiment, the maximum absolute loss difference was `3.43e-7` against a `1e-4` tolerance. Output images were not bit-identical, and protection efficacy was not evaluated. This was an earlier experiment, not a benchmark of the desktop commit or of v2.6.3.
+
+PR #104 was closed as superseded because `main` had moved to `ort` rc.15, which bundles ONNX Runtime 1.31.0, newer than the 1.28.0 in the pull request, and rc.15 brought API changes. There has not yet been a repeated-inference memory re-measurement on rc.15. Thank you, Jiyu. The pull request was not merged, but the diagnosis and shared data remain useful context for the project and for future memory work.
+
+### The community behind the project
+
+Thank you as well to the community members who reviewed translations, especially the Korean localization review, tested builds, reported edge cases, and helped keep the project welcoming. Every review and every translation makes the shield stronger, and every person who stayed with Hope:RE through the quiet stretches is part of this release.
+
+## Notes for developers
+
+Some of the most useful work in this stretch never shows up in the app window. The project adopted oxlint and oxfmt with anti-slop and no-emoji checks, added Vitest and Cargo test suites, wired x18n JSON locale checks into CI, added Nix and direnv for reproducible development, introduced Graphify and an Orca worktree and agent workflow, and split lint and test workflows. Dependency updates and release engineering kept the toolchain current while the application code was hardened. That groundwork is why changes could be tested, reviewed, and shipped with more confidence.
+
+For the full developer notes, pull request discussions, and implementation details, visit the [Hope:RE pull requests](https://github.com/HopeArtOrg/hope-re/pulls). Every measurable improvement and every fixed edge case lives there in the open.
+
+## Thank you, and a small ask
+
+Hope:RE v2.6.3 is ready on the [release page](https://github.com/HopeArtOrg/hope-re/releases/tag/v2.6.3). If you are still on v2.5.1, this is a meaningful jump in performance, safety, updater reliability, and language support. Update when you have a quiet moment, then return to your canvas with a little less waiting and a stronger shield.
+
+Hope:RE remains a small, independent project, and the people around it are the reason each release is possible. If you would like to support my work on Hope, you can do so at [https://github.com/sponsors/Coder-Blue](https://github.com/sponsors/Coder-Blue). Thank you for being here.

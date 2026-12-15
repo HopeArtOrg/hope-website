@@ -1,9 +1,24 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { detectPlatform } from "./constants";
+import { detectPlatform, LATEST_VERSION, platforms } from "./constants";
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe("release downloads", () => {
+  it("targets the latest Hope:RE release", () => {
+    expect(LATEST_VERSION).toBe("2.6.3");
+  });
+
+  it("links each platform to the matching v2.6.3 release asset", () => {
+    expect(platforms.map((platform) => platform.href)).toEqual([
+      "https://github.com/HopeArtOrg/hope-re/releases/download/v2.6.3/Hope-RE_2.6.3_x64-setup.exe",
+      "https://github.com/HopeArtOrg/hope-re/releases/download/v2.6.3/Hope-RE_2.6.3_aarch64.dmg",
+      "https://github.com/HopeArtOrg/hope-re/releases/download/v2.6.3/Hope-RE_2.6.3_amd64.AppImage",
+      "https://github.com/HopeArtOrg/hope-re/releases/download/v2.6.3/Hope-RE_2.6.3_aarch64.AppImage",
+    ]);
+  });
 });
 
 describe("detectPlatform", () => {
