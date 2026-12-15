@@ -42,6 +42,7 @@
       <MessageRow
         messageText={item.name}
         messageColor={item.color}
+        messageLightColor={item.lightColor}
         repeatCount={REPEAT_COUNT}
         centerIndex={CENTER_INDEX}
       />

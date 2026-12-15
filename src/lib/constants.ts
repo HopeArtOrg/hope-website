@@ -1,12 +1,5 @@
 import type { TranslationKey } from "@/i18n/ui";
 
-import sample1 from "@/components/landing/demo/assets/sample-1.jpg";
-import sample2 from "@/components/landing/demo/assets/sample-2.png";
-import sample3 from "@/components/landing/demo/assets/sample-3.png";
-import sample4 from "@/components/landing/demo/assets/sample-4.png";
-import sample5 from "@/components/landing/demo/assets/sample-5.png";
-import sample6 from "@/components/landing/demo/assets/sample-6.jpg";
-
 export const SITE_NAME = "Hope Art";
 export const THEME_STORAGE_KEY = "hope-theme";
 export const GITHUB_REPO = "HopeArtOrg/hope-re";
@@ -85,13 +78,14 @@ type NavLink = {
 type TechItem = {
   name: string;
   color: string;
+  lightColor: string;
 };
 
 export const MESSAGE_LIST: TechItem[] = [
-  { name: "Art", color: "#f96743" },
-  { name: "Creativity", color: "#ffc131" },
-  { name: "Hope", color: "#38bdf8" },
-  { name: "Humanity", color: "#a78bfa" },
+  { name: "Art", color: "#f96743", lightColor: "#a94125" },
+  { name: "Creativity", color: "#ffc131", lightColor: "#836400" },
+  { name: "Hope", color: "#38bdf8", lightColor: "#146b8e" },
+  { name: "Humanity", color: "#a78bfa", lightColor: "#6948be" },
 ];
 
 export const navLinks: NavLink[] = [
@@ -100,15 +94,6 @@ export const navLinks: NavLink[] = [
   { key: "nav.demo", path: "/#demo", icon: "lucide:play" },
   { key: "nav.blogs", path: "/blog", icon: "lucide:pen-line" },
 ];
-
-export const DEMO_IMAGES = [
-  { src: sample1, alt: "demo.imageAlt1" },
-  { src: sample2, alt: "demo.imageAlt2" },
-  { src: sample3, alt: "demo.imageAlt3" },
-  { src: sample4, alt: "demo.imageAlt4" },
-  { src: sample5, alt: "demo.imageAlt5" },
-  { src: sample6, alt: "demo.imageAlt6" },
-] as const;
 
 export const PROTECTION_METHODS = [
   { name: "Nightshade", color: "#ef4444" },

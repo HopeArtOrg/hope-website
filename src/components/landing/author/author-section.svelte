@@ -17,6 +17,10 @@
   import { formatMessage, useTranslations } from "@/i18n/utils";
   import { animateScrollReveal } from "@/lib/animation-utils";
 
+  import haru1 from "./assets/haru-1.jpg?enhanced&w=240;280;320;480;640";
+  import haru2 from "./assets/haru-2.jpg?enhanced&w=240;280;320;480;640";
+  import noah1 from "./assets/noah-1.jpg?enhanced&w=240;280;320;480;640";
+  import noah2 from "./assets/noah-2.jpg?enhanced&w=240;280;320;480;640";
   import AuthorSlide from "./author-slide.svelte";
 
   const { lang = "vn" }: AuthorSectionProps = $props();
@@ -92,7 +96,8 @@
           <AuthorSlide {lang} authorKey="haruyu">
             {#snippet frontImage()}
               <enhanced:img
-                src="./assets/haru-1.jpg"
+                sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 240px"
+                src={haru1}
                 alt={formatMessage(t("author.photoAlt"), { name: haruyuName })}
                 loading="lazy"
                 decoding="async"
@@ -101,7 +106,8 @@
             {/snippet}
             {#snippet backImage()}
               <enhanced:img
-                src="./assets/haru-2.jpg"
+                sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 240px"
+                src={haru2}
                 alt={formatMessage(t("author.photoAltBack"), { name: haruyuName })}
                 loading="lazy"
                 decoding="async"
@@ -115,7 +121,8 @@
           <AuthorSlide {lang} authorKey="noah">
             {#snippet frontImage()}
               <enhanced:img
-                src="./assets/noah-1.jpg"
+                sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 240px"
+                src={noah1}
                 alt={formatMessage(t("author.photoAlt"), { name: noahName })}
                 loading="lazy"
                 decoding="async"
@@ -124,7 +131,8 @@
             {/snippet}
             {#snippet backImage()}
               <enhanced:img
-                src="./assets/noah-2.jpg"
+                sizes="(min-width: 768px) 320px, (min-width: 640px) 280px, 240px"
+                src={noah2}
                 alt={formatMessage(t("author.photoAltBack"), { name: noahName })}
                 loading="lazy"
                 decoding="async"

@@ -1,9 +1,11 @@
 <script lang="ts" module>
+  import type { Picture } from "@sveltejs/enhanced-img";
+
   export type DemoImageStackProps = {
     imageEls: HTMLDivElement[];
     imageStackRef: HTMLDivElement | null;
     frameSvgRef: SVGSVGElement | null;
-    images: { src: string; alt: string }[];
+    images: { src: Picture; alt: string }[];
   };
 </script>
 
@@ -42,11 +44,10 @@
       class=":uno: border border-border/50 rounded-lg shadow-lg transition-transform duration-200 ease-out inset-0 absolute overflow-hidden"
       style="z-index: {image.zIndex}; transform: {image.transform};"
     >
-      <img
+      <enhanced:img
         src={image.src}
         alt={image.alt}
-        width="400"
-        height="300"
+        sizes="(min-width: 768px) 448px, (min-width: 640px) 384px, 320px"
         loading="lazy"
         decoding="async"
         class=":uno: h-full w-full object-cover"

@@ -50,7 +50,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@astrojs/ts-plugin": "^1.11.1",
-    "@iconify-json/cib": "^1.2.3",
     "@iconify-json/lucide": "^1.2.165",
     "@img/sharp-win32-x64": "^0.35.6",
     "@oxlint/plugins": "1.98.0",

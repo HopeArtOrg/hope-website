@@ -129,7 +129,11 @@ const pubDateIso = Astro.props.pubDateIso ?? formatIsoDate(dateValue);
           </div>
         </header>
 
-        <article class=":uno: prose-zen max-w-none prose dark:prose-invert">
+        <article
+          class=":uno: prose-zen max-w-none prose dark:prose-invert"
+          data-mermaid-error={t("blog.mermaidError")}
+          data-mermaid-retry={t("blog.mermaidRetry")}
+        >
           <slot />
         </article>
       </div>

@@ -1,8 +1,40 @@
-import mermaid from "mermaid";
+import type { Mermaid } from "mermaid";
 
 export function clampMermaidScale(value: number) {
   return Math.min(Math.max(value, 0.5), 3);
 }
+
+export function shouldLoadMermaid(codeBlockCount: number, diagramCount: number): boolean {
+  return codeBlockCount > 0 || diagramCount > 0;
+}
+
+export function createCachedLoader<T>(load: () => Promise<T>): () => Promise<T> {
+  let cached: Promise<T> | null = null;
+
+  return () => {
+    if (!cached) {
+      cached = load().catch(() => {
+        cached = null;
+        throw new Error("mermaid-load-failed");
+      });
+    }
+
+    return cached;
+  };
+}
+
+type MermaidFallbackLabels = {
+  error: string;
+  retry: string;
+};
+
+const FALLBACK_SELECTOR = "[data-mermaid-fallback]";
+
+const loadMermaid = createCachedLoader<Mermaid>(() =>
+  import("mermaid").then((module) => module.default),
+);
+
+let renderQueue: Promise<void> = Promise.resolve();
 
 function setupMermaidZoom(wrapper: HTMLElement) {
   let isDown = false;
@@ -99,63 +131,133 @@ function setupMermaidZoom(wrapper: HTMLElement) {
   );
 }
 
-async function renderMermaid() {
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: document.documentElement.classList.contains("dark") ? "dark" : "neutral",
-    fontFamily: "JetBrains Mono, monospace",
-    securityLevel: "loose",
-    flowchart: { useMaxWidth: false, htmlLabels: true },
-    er: { useMaxWidth: false },
-    sequence: { useMaxWidth: false },
+function getFallbackLabels(): MermaidFallbackLabels | null {
+  const container = document.querySelector<HTMLElement>("[data-mermaid-error][data-mermaid-retry]");
+
+  if (!container) return null;
+
+  const error = container.dataset.mermaidError;
+  const retry = container.dataset.mermaidRetry;
+
+  if (!error || !retry) return null;
+
+  return { error, retry };
+}
+
+function clearMermaidFallback() {
+  document.querySelectorAll(FALLBACK_SELECTOR).forEach((element) => element.remove());
+}
+
+function showMermaidFallback() {
+  if (document.querySelector(FALLBACK_SELECTOR)) return;
+
+  const container = document.querySelector<HTMLElement>("[data-mermaid-error]");
+  const labels = getFallbackLabels();
+
+  if (!container || !labels) return;
+
+  const fallback = document.createElement("div");
+  fallback.className = "mermaid-fallback";
+  fallback.setAttribute("data-mermaid-fallback", "true");
+
+  const message = document.createElement("p");
+  message.className = "mermaid-fallback-message";
+  message.setAttribute("role", "status");
+  message.setAttribute("aria-live", "polite");
+  message.textContent = labels.error;
+
+  const retryButton = document.createElement("button");
+  retryButton.type = "button";
+  retryButton.className = "mermaid-retry";
+  retryButton.textContent = labels.retry;
+  retryButton.addEventListener("click", () => {
+    clearMermaidFallback();
+    scheduleRenderMermaid();
   });
 
+  fallback.append(message, retryButton);
+
+  const codeBlock = container.querySelector("pre > code.language-mermaid");
+  const anchor = container.querySelector(".mermaid-wrapper") ?? codeBlock?.parentElement;
+
+  if (anchor?.parentElement) {
+    anchor.parentElement.insertBefore(fallback, anchor);
+  } else {
+    container.prepend(fallback);
+  }
+}
+
+async function renderMermaid() {
   const codeBlocks = document.querySelectorAll("pre > code.language-mermaid");
+  const diagrams = document.querySelectorAll(".mermaid");
 
-  for (const code of codeBlocks) {
-    const pre = code.parentElement;
+  if (!shouldLoadMermaid(codeBlocks.length, diagrams.length)) return;
 
-    if (!pre || pre.getAttribute("data-mermaid-processed")) {
-      continue;
+  try {
+    const mermaid = await loadMermaid();
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: document.documentElement.classList.contains("dark") ? "dark" : "neutral",
+      fontFamily: "JetBrains Mono, monospace",
+      securityLevel: "loose",
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      er: { useMaxWidth: false },
+      sequence: { useMaxWidth: false },
+    });
+
+    for (const code of codeBlocks) {
+      const pre = code.parentElement;
+
+      if (!pre || pre.getAttribute("data-mermaid-processed")) {
+        continue;
+      }
+
+      const content = code.textContent;
+      const div = document.createElement("div");
+      div.className =
+        "mermaid-wrapper :uno: cursor-grab active:cursor-grabbing overflow-auto my-12 border border-border/20 rounded-xl bg-white/5 backdrop-blur-sm p-4";
+
+      const inner = document.createElement("div");
+      inner.className = "mermaid flex justify-center min-w-max origin-center py-8";
+      inner.style.transform = "scale(1.1)";
+      inner.textContent = content ?? "";
+
+      div.appendChild(inner);
+      pre.parentElement?.replaceChild(div, pre);
+      pre.setAttribute("data-mermaid-processed", "true");
     }
 
-    const content = code.textContent;
-    const div = document.createElement("div");
-    div.className =
-      "mermaid-wrapper :uno: cursor-grab active:cursor-grabbing overflow-auto my-12 border border-border/20 rounded-xl bg-white/5 backdrop-blur-sm p-4";
+    await mermaid.run();
 
-    const inner = document.createElement("div");
-    inner.className = "mermaid flex justify-center min-w-max origin-center py-8";
-    inner.style.transform = "scale(1.1)";
-    inner.textContent = content ?? "";
+    const wrappers = document.querySelectorAll<HTMLElement>(
+      ".mermaid-wrapper:not([data-zoom-initialized])",
+    );
 
-    div.appendChild(inner);
-    pre.parentElement?.replaceChild(div, pre);
-    pre.setAttribute("data-mermaid-processed", "true");
+    wrappers.forEach((wrapper) => setupMermaidZoom(wrapper));
+    clearMermaidFallback();
+  } catch {
+    showMermaidFallback();
   }
+}
 
-  await mermaid.run();
-
-  const wrappers = document.querySelectorAll<HTMLElement>(
-    ".mermaid-wrapper:not([data-zoom-initialized])",
-  );
-
-  wrappers.forEach((wrapper) => setupMermaidZoom(wrapper));
+function scheduleRenderMermaid() {
+  renderQueue = renderQueue.then(renderMermaid).catch(() => {});
 }
 
 export function setupMermaid() {
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "attributes" && mutation.attributeName === "class") {
-        void renderMermaid();
+        scheduleRenderMermaid();
       }
     }
   });
 
   observer.observe(document.documentElement, { attributes: true });
 
-  void renderMermaid();
+  scheduleRenderMermaid();
   document.addEventListener("astro:page-load", () => {
-    void renderMermaid();
+    scheduleRenderMermaid();
   });
 }

@@ -24,6 +24,7 @@
     "github": "View on GitHub",
     "comingSoon": "Coming soon to",
     "moreDownloads": "More download options",
+    "githubStarsLoading": "Loading GitHub star count",
     "scrollDown": "Scroll down to the next section"
   },
   "theme": {
@@ -162,7 +163,9 @@
     "description": "A place to share stories about art, technology, and the journey of Hope Art.",
     "readMore": "Read more",
     "back": "Back",
-    "minRead": "min read"
+    "minRead": "min read",
+    "mermaidError": "Diagrams could not be loaded. You can still read the page and try again.",
+    "mermaidRetry": "Retry diagrams"
   },
   "404": {
     "title": "404 - Not Found",
