@@ -108,43 +108,55 @@ Skills are installed under `.agents/skills/` and shared sources are pinned in `s
 
 ### Workflow
 
-| Skill                                 | Use for                                          |
-| ------------------------------------- | ------------------------------------------------ |
-| `planning-and-task-breakdown`         | Ordered slices, scope, and acceptance criteria   |
-| `test-driven-development`             | Failing test first, then implementation          |
-| `incremental-implementation`          | Thin, verifiable changes                         |
-| `code-review-and-quality`             | Multi-axis review before merge                   |
-| `debugging-and-error-recovery`        | Root-cause debugging and minimal fixes           |
-| `git-workflow-and-versioning`         | Branches, commits, pull requests, and releases   |
-| `documentation-and-adrs`              | Decisions, docs, and drift checks                |
-| `security-and-hardening`              | Untrusted input, dependencies, and supply chain  |
-| `codebase-design`                     | Deep-module vocabulary and interface design      |
-| `improve-codebase-architecture`       | Deepening and architecture review                |
-| `untangle-codebase`                   | Whole-codebase refactor planning                 |
-| `grill-me`                            | Stress-test a plan before implementation         |
-| `thermo-nuclear-code-quality-review`  | Maximum-rigor quality review                     |
-| `pragmatic-functional-programming`    | Practical FP without academic overhead           |
-| `functional-programming-fundamentals` | Pure functions, composition, currying            |
-| `install-anti-slop`                   | Anti-slop Oxlint plugin installation and updates |
-| `find-skills`                         | Discover a skill for a missing capability        |
-| `context7`                            | Current library docs via Context7                |
+| Skill                                 | Use for                                                    |
+| ------------------------------------- | ---------------------------------------------------------- |
+| `planning-and-task-breakdown`         | Ordered slices, scope, and acceptance criteria             |
+| `test-driven-development`             | Failing test first, then implementation                    |
+| `incremental-implementation`          | Thin, verifiable changes                                   |
+| `code-review-and-quality`             | Multi-axis review before merge                             |
+| `debugging-and-error-recovery`        | Root-cause debugging and minimal fixes                     |
+| `git-workflow-and-versioning`         | Branches, commits, pull requests, and releases             |
+| `documentation-and-adrs`              | Decisions, docs, and drift checks                          |
+| `security-and-hardening`              | Untrusted input, dependencies, and supply chain            |
+| `codebase-design`                     | Deep-module vocabulary and interface design                |
+| `improve-codebase-architecture`       | Deepening and architecture review                          |
+| `untangle-codebase`                   | Whole-codebase refactor planning                           |
+| `grill-me`                            | Stress-test a plan before implementation                   |
+| `grilling`                            | Relentless interview for a plan, decision, or idea         |
+| `domain-modeling`                     | Build and sharpen domain vocabulary, glossaries, and ADRs  |
+| `thermo-nuclear-code-quality-review`  | Maximum-rigor quality review                               |
+| `performance-optimization`            | Frontend, backend, query, and load-time performance work   |
+| `constraint-driven-development`       | Written quality contract and regression bar checks         |
+| `api-and-interface-design`            | Stable API, module boundary, and public interface design   |
+| `deprecation-and-migration`           | Removing or sunsetting old APIs, systems, and schemas      |
+| `shipping-and-launch`                 | Pre-launch checklist, rollout, monitoring, and rollback    |
+| `observability-and-instrumentation`   | Logs, metrics, traces, and production evidence             |
+| `browser-testing-with-devtools`       | Real-browser testing, DOM inspection, and console checks   |
+| `code-simplification`                 | Behavior-preserving simplification and readability cleanup |
+| `pragmatic-functional-programming`    | Practical FP without academic overhead                     |
+| `functional-programming-fundamentals` | Pure functions, composition, currying                      |
+| `install-anti-slop`                   | Anti-slop Oxlint plugin installation and updates           |
+| `find-skills`                         | Discover a skill for a missing capability                  |
+| `context7`                            | Current library docs via Context7                          |
 
 ### Frontend
 
-| Skill                       | Use for                                                |
-| --------------------------- | ------------------------------------------------------ |
-| `svelte5-best-practices`    | Runes, snippets, and modern Svelte 5 patterns          |
-| `svelte-code-writer`        | Svelte documentation lookup and analysis               |
-| `typescript-expert`         | TypeScript types and compile diagnostics               |
-| `typescript-best-practices` | Practical TypeScript patterns                          |
-| `typescript-advanced-types` | Generics, conditional, mapped, and utility types       |
-| `unocss-styling`            | UnoCSS, Wind4, zen theme tokens, and `:uno:` prefixing |
-| `gsap-animations`           | Minimalist Zen animations with GSAP and ScrollTrigger  |
-| `fix-shadcn`                | Post-install fixes for shadcn-svelte components        |
-| `ui-ux-pro-max`             | Styles, palettes, typography, and UX guidelines        |
-| `frontend-design`           | Distinctive interface design and typography            |
-| `chrome-devtools`           | Browser automation and debugging                       |
-| `essay`                     | Blog, guide, and markdown writing pipeline             |
+| Skill                              | Use for                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `svelte5-best-practices`           | Runes, snippets, and modern Svelte 5 patterns                           |
+| `svelte-code-writer`               | Svelte documentation lookup and analysis                                |
+| `typescript-expert`                | TypeScript types and compile diagnostics                                |
+| `typescript-best-practices`        | Practical TypeScript patterns                                           |
+| `typescript-advanced-types`        | Generics, conditional, mapped, and utility types                        |
+| `principle-type-system-discipline` | Illegal states unrepresentable, branded primitives, exhaustive variants |
+| `principle-boundary-discipline`    | Concentrate parsing and guards at system boundaries                     |
+| `unocss-styling`                   | UnoCSS, Wind4, zen theme tokens, and `:uno:` prefixing                  |
+| `gsap-animations`                  | Minimalist Zen animations with GSAP and ScrollTrigger                   |
+| `fix-shadcn`                       | Post-install fixes for shadcn-svelte components                         |
+| `ui-ux-pro-max`                    | Styles, palettes, typography, and UX guidelines                         |
+| `frontend-design`                  | Distinctive interface design and typography                             |
+| `chrome-devtools`                  | Browser automation and debugging                                        |
+| `essay`                            | Blog, guide, and markdown writing pipeline                              |
 
 ### Orchestration
 

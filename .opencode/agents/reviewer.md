@@ -30,6 +30,36 @@ permissions:
   - action: shell
     resource: "gh pr checks*"
     effect: allow
+  - action: shell
+    resource: "graphify query*"
+    effect: allow
+  - action: shell
+    resource: "graphify path*"
+    effect: allow
+  - action: shell
+    resource: "graphify explain*"
+    effect: allow
+  - action: shell
+    resource: "graphify section*"
+    effect: allow
+  - action: shell
+    resource: "graphify update*"
+    effect: allow
+  - action: shell
+    resource: "npx skills list*"
+    effect: allow
+  - action: shell
+    resource: "npx --yes skills list*"
+    effect: allow
+  - action: shell
+    resource: "pnpm lint*"
+    effect: allow
+  - action: shell
+    resource: "pnpm format:check*"
+    effect: allow
+  - action: shell
+    resource: "pnpm check*"
+    effect: allow
 ---
 
 # Hope Website Reviewer
