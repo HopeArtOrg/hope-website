@@ -24,6 +24,7 @@ export default defineConfig({
   vite: {
     plugins: [enhancedImages()],
     build: {
+      chunkSizeWarningLimit: 1600,
       rollupOptions: {
         external: ["fsevents"],
       },
