@@ -1,7 +1,20 @@
-import mermaid from "mermaid";
+import type { Mermaid } from "mermaid";
 
 export function clampMermaidScale(value: number) {
   return Math.min(Math.max(value, 0.5), 3);
+}
+
+export function shouldLoadMermaid(codeBlockCount: number, diagramCount: number): boolean {
+  return codeBlockCount > 0 || diagramCount > 0;
+}
+
+let mermaidLoader: Promise<Mermaid> | null = null;
+let renderQueue: Promise<void> = Promise.resolve();
+
+function loadMermaid() {
+  mermaidLoader ??= import("mermaid").then((module) => module.default);
+
+  return mermaidLoader;
 }
 
 function setupMermaidZoom(wrapper: HTMLElement) {
@@ -100,6 +113,13 @@ function setupMermaidZoom(wrapper: HTMLElement) {
 }
 
 async function renderMermaid() {
+  const codeBlocks = document.querySelectorAll("pre > code.language-mermaid");
+  const diagrams = document.querySelectorAll(".mermaid");
+
+  if (!shouldLoadMermaid(codeBlocks.length, diagrams.length)) return;
+
+  const mermaid = await loadMermaid();
+
   mermaid.initialize({
     startOnLoad: false,
     theme: document.documentElement.classList.contains("dark") ? "dark" : "neutral",
@@ -109,8 +129,6 @@ async function renderMermaid() {
     er: { useMaxWidth: false },
     sequence: { useMaxWidth: false },
   });
-
-  const codeBlocks = document.querySelectorAll("pre > code.language-mermaid");
 
   for (const code of codeBlocks) {
     const pre = code.parentElement;
@@ -143,19 +161,23 @@ async function renderMermaid() {
   wrappers.forEach((wrapper) => setupMermaidZoom(wrapper));
 }
 
+function scheduleRenderMermaid() {
+  renderQueue = renderQueue.then(renderMermaid).catch(() => {});
+}
+
 export function setupMermaid() {
   const observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
       if (mutation.type === "attributes" && mutation.attributeName === "class") {
-        void renderMermaid();
+        scheduleRenderMermaid();
       }
     }
   });
 
   observer.observe(document.documentElement, { attributes: true });
 
-  void renderMermaid();
+  scheduleRenderMermaid();
   document.addEventListener("astro:page-load", () => {
-    void renderMermaid();
+    scheduleRenderMermaid();
   });
 }

@@ -15,7 +15,7 @@
   import { Button } from "@/components/ui/button";
   import { useTranslations } from "@/i18n/utils";
 
-  import demo from "./assets/demo-watermark.png?enhanced";
+  import demo from "./assets/demo-watermark.png?enhanced&w=320;448;640;896";
 
   const { lang = "vn" }: DemoWatermarkVisualsProps = $props();
   const t = useTranslations(lang);
@@ -121,6 +121,7 @@
 
     {#if status === "idle"}
       <enhanced:img
+        sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
         src={demo}
         alt={t("demo.watermarkImageAlt")}
         loading="lazy"
@@ -135,6 +136,7 @@
       >
         <div class=":uno: bg-background relative overflow-hidden">
           <enhanced:img
+            sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
             src={demo}
             alt=""
             loading="lazy"
@@ -149,6 +151,7 @@
         </div>
         <div class=":uno: bg-background relative overflow-hidden">
           <enhanced:img
+            sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
             src={demo}
             alt=""
             loading="lazy"
@@ -163,6 +166,7 @@
         </div>
         <div class=":uno: bg-background relative overflow-hidden">
           <enhanced:img
+            sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
             src={demo}
             alt=""
             loading="lazy"
@@ -177,6 +181,7 @@
         </div>
         <div class=":uno: bg-background relative overflow-hidden">
           <enhanced:img
+            sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
             src={demo}
             alt=""
             loading="lazy"
@@ -215,6 +220,7 @@
     {#if status === "watermarked"}
       <div class=":uno: h-full w-full relative">
         <enhanced:img
+          sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
           src={demo}
           alt={t("demo.watermarkImageAlt")}
           loading="lazy"
@@ -240,6 +246,7 @@
     {#if status === "distorted" || status === "extracting" || status === "extracted"}
       <div class=":uno: h-full w-full relative">
         <enhanced:img
+          sizes="(min-width: 768px) 448px, (min-width: 640px) 340px, 320px"
           src={demo}
           alt={t("demo.watermarkImageAlt")}
           loading="lazy"

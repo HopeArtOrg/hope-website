@@ -11,11 +11,12 @@
   import { untrack } from "svelte";
 
   import { useTranslations } from "@/i18n/utils";
-  import { DEMO_IMAGES as DEFAULT_IMAGES, PROTECTION_METHODS } from "@/lib/constants";
+  import { PROTECTION_METHODS } from "@/lib/constants";
   import { prefersReducedMotion } from "@/lib/utils";
 
   import { animateDottedFrame, cycleImage, explodeStars, setupImageTilt } from "./animations";
   import DemoImageStack from "./demo-image-stack.svelte";
+  import { DEMO_IMAGES as DEFAULT_IMAGES } from "./demo-images";
   import DemoTriggerButton from "./demo-trigger-button.svelte";
 
   const { lang = "vn" }: DemoAdversarialSlideProps = $props();
@@ -23,7 +24,7 @@
 
   const images = $derived(
     DEFAULT_IMAGES.map((img) => ({
-      src: img.src.src,
+      src: img.src,
       alt: t(img.alt),
     })),
   );

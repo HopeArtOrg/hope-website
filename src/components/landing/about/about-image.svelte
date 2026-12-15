@@ -10,9 +10,9 @@
 <script lang="ts">
   import { useTranslations } from "@/i18n/utils";
 
-  import screenshot1 from "./assets/screenshot-1.png?enhanced";
-  import screenshot2 from "./assets/screenshot-2.png?enhanced";
-  import screenshot3 from "./assets/screenshot-3.png?enhanced";
+  import screenshot1 from "./assets/screenshot-1.png?enhanced&w=240;280;384;560;768&format=avif;webp;jpg";
+  import screenshot2 from "./assets/screenshot-2.png?enhanced&w=240;280;384;560;768&format=avif;webp;jpg";
+  import screenshot3 from "./assets/screenshot-3.png?enhanced&w=240;280;384;560;768&format=avif;webp;jpg";
 
   let { lang = "vn", containerRef = $bindable(null) }: AboutImageProps = $props();
 
@@ -36,6 +36,7 @@
   aria-label={t("about.cycleScreenshots")}
 >
   <enhanced:img
+    sizes="(min-width: 1024px) 384px, (min-width: 640px) 280px, 240px"
     src={screenshot1}
     alt=""
     loading="lazy"
@@ -51,9 +52,11 @@
         : ":uno: will-change-transform border border-border/40 rounded-xl bg-card h-auto w-full pointer-events-none shadow-lg origin-bottom rotate-6 transition-transform duration-500 ease-out bottom-0 left-0 absolute z-10 overflow-hidden group-hover:translate-x-14 group-hover:rotate-18"}
   >
     <enhanced:img
+      sizes="(min-width: 1024px) 384px, (min-width: 640px) 280px, 240px"
       src={screenshot1}
       alt={screenshotAlt1}
-      loading="lazy"
+      loading="eager"
+      fetchpriority="high"
       decoding="async"
       class=":uno: h-auto w-full block"
     />
@@ -70,6 +73,7 @@
         : ":uno: will-change-transform border border-border/40 rounded-xl bg-card h-auto w-full pointer-events-none shadow-lg origin-bottom rotate-6 transition-transform duration-500 ease-out bottom-0 left-0 absolute z-10 overflow-hidden group-hover:translate-x-14 group-hover:rotate-18"}
   >
     <enhanced:img
+      sizes="(min-width: 1024px) 384px, (min-width: 640px) 280px, 240px"
       src={screenshot2}
       alt={screenshotAlt2}
       loading="lazy"
@@ -89,6 +93,7 @@
         : ":uno: will-change-transform border border-border/40 rounded-xl bg-card h-auto w-full pointer-events-none shadow-lg origin-bottom rotate-6 transition-transform duration-500 ease-out bottom-0 left-0 absolute z-10 overflow-hidden group-hover:translate-x-14 group-hover:rotate-18"}
   >
     <enhanced:img
+      sizes="(min-width: 1024px) 384px, (min-width: 640px) 280px, 240px"
       src={screenshot3}
       alt={screenshotAlt3}
       loading="lazy"

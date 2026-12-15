@@ -80,7 +80,7 @@ const externalLinkClass =
       <a href={getLocalePath(lang, "/refund-policy")} class={linkClass}>
         {t("footer.refundPolicy")}
       </a>
-      <CookiePreferencesButton lang={lang} client:load />
+      <CookiePreferencesButton lang={lang} client:visible />
       <a
         href="https://forms.gle/fvTTUjQY1oCANDKU6"
         target="_blank"
@@ -121,8 +121,8 @@ const externalLinkClass =
         </span>
       </a>
       <hr class=":uno: border-0 bg-border h-px w-28" />
-      <LanguageSwitch currentLocale={lang} locales={locales} client:load />
-      <ThemeSwitch lang={lang} client:load />
+      <LanguageSwitch currentLocale={lang} locales={locales} />
+      <ThemeSwitch lang={lang} client:visible />
     </div>
   </div>
 </footer>

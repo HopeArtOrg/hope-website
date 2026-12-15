@@ -44,7 +44,10 @@
     src="/landing/about/doodle-arrow-1.svg"
     alt=""
     aria-hidden="true"
+    width="800"
+    height="800"
     loading="lazy"
+    decoding="async"
     class=":uno: mt-2 opacity-20 hidden invisible pointer-events-none rotate-[-90deg] left-1/2 top-full absolute md:mt-4 sm:mt-3 lg:size-18 md:size-16 sm:size-12 sm:block -translate-x-1/2 -scale-y-100 dark:invert"
   />
   <img
@@ -52,7 +55,10 @@
     src="/landing/about/doodle-arrow-2.svg"
     alt=""
     aria-hidden="true"
+    width="800"
+    height="800"
     loading="lazy"
+    decoding="async"
     class=":uno: opacity-20 hidden invisible pointer-events-none rotate-[150deg] bottom-full left-full absolute -mb-2 -ml-2 lg:size-18 md:size-16 sm:size-12 sm:block dark:invert sm:-mb-3 sm:-ml-3"
   />
   <img
@@ -60,7 +66,10 @@
     src="/landing/about/doodle-arrow-3.svg"
     alt=""
     aria-hidden="true"
+    width="800"
+    height="800"
     loading="lazy"
+    decoding="async"
     class=":uno: ml-1 mt-1 opacity-20 hidden invisible pointer-events-none left-full top-full absolute sm:ml-2 sm:mt-2 lg:size-18 md:size-16 sm:size-12 sm:block -scale-x-100 dark:invert"
   />
   <Button
