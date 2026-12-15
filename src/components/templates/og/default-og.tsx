@@ -27,7 +27,7 @@ function cornerFrame({ position, version }: { position: CornerPosition; version:
 
   const paths = {
     tl: `M0 ${size} L0 0 L${size} 0`,
-    tr: `M${size - size} 0 L${size} 0 L${size} ${size}`,
+    tr: `M0 0 L${size} 0 L${size} ${size}`,
     bl: `M0 0 L0 ${size} L${size} ${size}`,
     br: `M0 ${size} L${size} ${size} L${size} 0`,
   } satisfies Record<CornerPosition, string>;

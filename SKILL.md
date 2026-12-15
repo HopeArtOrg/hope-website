@@ -63,11 +63,12 @@ pnpm install       # install dependencies with pnpm
 pnpm dev           # Astro dev server on port 3000
 pnpm lint          # repository lint gate
 pnpm format        # auto-fix lint and formatting
+pnpm test          # run the Vitest test suite
 pnpm build         # production static build to dist/, delete dist/ after verification
 pnpm preview       # preview the production build
 ```
 
-No test script is configured yet. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint` on pull requests to `main`.
+Vitest runs pure Node.js tests through `pnpm test`. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint`, `pnpm format:check`, `pnpm check`, and `pnpm test` on pull requests to `main`.
 
 ## Conventions
 

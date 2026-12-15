@@ -4,7 +4,8 @@ import { Icon } from "astro-icon/components";
 import StarIcon from "@/components/icons/star-icon.svelte";
 import { LanguageSwitch } from "@/components/language-toggle";
 import { ThemeSwitch } from "@/components/theme-toggle";
-import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
+import { languages } from "@/i18n/ui";
+import { getLangFromUrl, getLocalePath, isLocale, useTranslations } from "@/i18n/utils";
 
 import Banner from "./banner/index.astro";
 
@@ -13,7 +14,7 @@ const t = useTranslations(lang);
 
 const currentPath = Astro.url.pathname.replace(/^\/(en|vn)/, "") || "/";
 
-const localeCodes = ["vn", "en"] as const;
+const localeCodes = Object.keys(languages).filter(isLocale);
 
 const locales = localeCodes.map((code) => ({
   code,

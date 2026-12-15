@@ -2,8 +2,8 @@ import type { Locale, TranslationKey } from "./ui";
 
 import { defaultLang, showDefaultLang, ui } from "./ui";
 
-function isLocale(value: string | undefined): value is Locale {
-  return value !== undefined && value in ui;
+export function isLocale(value: string | undefined): value is Locale {
+  return value !== undefined && Object.hasOwn(ui, value);
 }
 
 export function getLangFromUrl(url: URL) {

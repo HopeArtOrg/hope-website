@@ -133,13 +133,6 @@ export const DEMO_FRAME_STROKE_WIDTH = 2;
 export const DEMO_FRAME_BORDER_RADIUS = 8;
 export const DEMO_FRAME_PADDING = 6;
 
-export const DEMO_SCROLL_REVEAL_DURATION = 1;
-export const DEMO_SCROLL_REVEAL_DELAY = 0.2;
-export const DEMO_SCROLL_REVEAL_Y = 80;
-export const DEMO_SCROLL_REVEAL_Y_MOBILE = 40;
-export const DEMO_SCROLL_TRIGGER_START = "top 85%";
-export const DEMO_SMALL_BREAKPOINT = 640;
-
 export const DEMO_CYCLE_TRANSITION_DURATION = 0.4;
 
 export const AUTHOR_TILT_MAX_DEG = 8;
@@ -149,18 +142,11 @@ export const AUTHOR_SHUFFLE_DURATION = 0.5;
 export const AUTHOR_SHUFFLE_OFFSET_X = 20;
 export const AUTHOR_SHUFFLE_OFFSET_Y = 15;
 
-export const AUTHOR_SCROLL_REVEAL_DURATION = 1;
-export const AUTHOR_SCROLL_REVEAL_DELAY = 0.2;
-export const AUTHOR_SCROLL_REVEAL_Y = 80;
-export const AUTHOR_SCROLL_REVEAL_Y_MOBILE = 40;
-export const AUTHOR_SCROLL_TRIGGER_START = "top 85%";
-export const AUTHOR_SMALL_BREAKPOINT = 640;
-
 export const AUTHOR_STAR_EXPLOSION_COUNT = 6;
 export const AUTHOR_STAR_EXPLOSION_RADIUS = 80;
 export const AUTHOR_STAR_EXPLOSION_DURATION = 0.6;
 
-export type AuthorSocialLink = {
+type AuthorSocialLink = {
   labelKey: TranslationKey;
   href: string;
   icon: string;
