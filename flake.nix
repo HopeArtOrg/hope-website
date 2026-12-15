@@ -21,9 +21,48 @@
           if system == "x86_64-darwin"
           then inputs.nixpkgs-intel-mac.legacyPackages.${system}
           else inputs.nixpkgs.legacyPackages.${system};
-        tools = p:
+        tools = p: let
+          platform = p.stdenv.hostPlatform;
+          binaryPlatform = "${platform.parsed.kernel.name}-${
+            if platform.isAarch64
+            then "arm64"
+            else "x64"
+          }";
+          patchHooks = p.lib.optional platform.isLinux p.autoPatchelfHook;
+          runtimeLibraries = p.lib.optional platform.isLinux p.stdenv.cc.cc.lib;
+          musl = platform.isLinux && platform.isMusl;
+          archivePlatform = binaryPlatform + p.lib.optionalString musl "-musl";
+          nodejs = p.stdenvNoCC.mkDerivation rec {
+            pname = "nodejs";
+            version = "24.24.0";
+            src = p.fetchurl {
+              url = "${
+                if musl
+                then "https://unofficial-builds.nodejs.org/download/release"
+                else "https://nodejs.org/dist"
+              }/v${version}/node-v${version}-${archivePlatform}.tar.xz";
+              hash =
+                {
+                  darwin-arm64 = "sha256-tE3afqi0g/Y0/GiQV1fOP3XyClJGfXSKEt/DZOtgWWA=";
+                  darwin-x64 = "sha256-n3SdiNxuiXQIBSr6vkdjT5VDs/eaHgGTJMvIrbpMSGI=";
+                  linux-arm64 = "sha256-HXK2wPlL7TAPRVr3pXw3OxuJnPZ2jFEXazNqIA213jE=";
+                  linux-arm64-musl = "sha256-Pwo4hb88k9tVAEhoFeo3OZiikyHT24Xdh+MyUJ3v+Ro=";
+                  linux-x64 = "sha256-4Y9iXFkJZ3OgjqvIieQam0SiZUeMo602RBtm+CFt3hc=";
+                  linux-x64-musl = "sha256-SIjLMZPyMWXMvG0vvZ9gbWPNT4K8ZkpmRmQbiF97h/8=";
+                }.${
+                  archivePlatform
+                };
+            };
+            nativeBuildInputs = patchHooks;
+            buildInputs = runtimeLibraries;
+            installPhase = ''
+              mkdir -p "$out"
+              cp -r bin include lib share "$out/"
+            '';
+          };
+        in
           with p; [
-            nodejs_24
+            nodejs
             pnpm
             git
             lefthook
