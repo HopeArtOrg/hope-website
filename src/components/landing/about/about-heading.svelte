@@ -20,17 +20,14 @@
     headingJpLayerRef = $bindable(null),
   }: AboutHeadingProps = $props();
 
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
   const heading = $derived(t("about.heading"));
 
   let cornerStarEl = $state<HTMLButtonElement | null>(null);
 </script>
 
 <div class=":uno: relative">
-  <div
-    bind:this={headingContainerRef}
-    class=":uno: cursor-crosshair relative"
-  >
+  <div bind:this={headingContainerRef} class=":uno: cursor-crosshair relative">
     <h2
       aria-label={heading}
       class=":uno: text-2xl text-foreground tracking-tight font-bold font-mono lg:text-5xl md:text-4xl sm:text-3xl"

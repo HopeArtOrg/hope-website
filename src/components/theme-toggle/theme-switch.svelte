@@ -37,10 +37,7 @@
       )}
       onclick={() => (themeStore.current = option.value)}
     >
-      <Icon
-        icon={option.icon}
-        class=":uno: size-3.5"
-      />
+      <Icon icon={option.icon} class=":uno: size-3.5" />
       <span>{option.label}</span>
     </button>
   {/each}

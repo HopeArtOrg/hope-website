@@ -11,7 +11,12 @@
   import gsap from "gsap";
 
   import { AuroraBackground } from "@/components/aurora-animations";
-  import { animateBigBang, animateBounce, animateFloatDown, animateStarDrift } from "@/components/aurora-animations/animations";
+  import {
+    animateBigBang,
+    animateBounce,
+    animateFloatDown,
+    animateStarDrift,
+  } from "@/components/aurora-animations/animations";
   import { StarIcon } from "@/components/icons";
   import { ScrollDownPill } from "@/components/landing/scroll-down-pill";
   import { CornerBrackets } from "@/components/ui/corner-brackets";
@@ -23,7 +28,7 @@
   import DownloadActions from "./download-actions.svelte";
 
   const { lang = "vn" }: HeroSectionProps = $props();
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
 
   let mobileStar = $state<HTMLDivElement | null>(null);
   let desktopStar = $state<HTMLDivElement | null>(null);
@@ -32,17 +37,17 @@
   let auroraWrapper = $state<HTMLDivElement | null>(null);
 
   $effect(() => {
-    if (!mobileStar || !heroContent || !auroraWrapper)
-      return;
+    if (!mobileStar || !heroContent || !auroraWrapper) return;
 
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (isDesktop)
-      return;
+
+    if (isDesktop) return;
 
     if (prefersReducedMotion()) {
       gsap.set(mobileStar, { autoAlpha: 1 });
       gsap.set(heroContent, { autoAlpha: 1 });
       gsap.set(auroraWrapper, { opacity: 1 });
+
       return;
     }
 
@@ -61,18 +66,18 @@
   });
 
   $effect(() => {
-    if (!desktopStar || !heroContent || !definitionRef || !auroraWrapper)
-      return;
+    if (!desktopStar || !heroContent || !definitionRef || !auroraWrapper) return;
 
     const isDesktop = window.matchMedia("(min-width: 1024px)").matches;
-    if (!isDesktop)
-      return;
+
+    if (!isDesktop) return;
 
     if (prefersReducedMotion()) {
       gsap.set(desktopStar, { autoAlpha: 1, left: "33.333%" });
       gsap.set(heroContent, { autoAlpha: 1 });
       gsap.set(definitionRef, { autoAlpha: 1 });
       gsap.set(auroraWrapper, { opacity: 1 });
+
       return;
     }
 
@@ -125,28 +130,24 @@
     bind:this={desktopStar}
     class=":uno: hidden invisible pointer-events-none items-center inset-y-0 left-0 right-0 justify-center absolute lg:flex"
   >
-    <StarIcon class=":uno: text-[oklch(0.18_0.01_60/0.35)] h-[80dvh] w-[80dvh] dark:text-[oklch(0.55_0.04_255/0.25)] xl:h-[90dvh] xl:w-[90dvh]" />
+    <StarIcon
+      class=":uno: text-[oklch(0.18_0.01_60/0.35)] h-[80dvh] w-[80dvh] dark:text-[oklch(0.55_0.04_255/0.25)] xl:h-[90dvh] xl:w-[90dvh]"
+    />
   </div>
 
   <div
     bind:this={mobileStar}
     class=":uno: flex invisible items-center justify-center relative lg:hidden"
   >
-    <StarIcon class=":uno: text-[oklch(0.18_0.01_60/0.45)] size-48 dark:text-[oklch(0.55_0.04_255/0.35)] sm:size-64" />
+    <StarIcon
+      class=":uno: text-[oklch(0.18_0.01_60/0.45)] size-48 dark:text-[oklch(0.55_0.04_255/0.35)] sm:size-64"
+    />
   </div>
 
-  <DefinitionPanel
-    bind:ref={definitionRef}
-    position="right"
-    vertical
-    class=":uno: bottom-32"
-  >
+  <DefinitionPanel bind:ref={definitionRef} position="right" vertical class=":uno: bottom-32">
     <span class=":uno: text-sm text-right">
       Hope
-      <Icon
-        icon="lucide:star"
-        class=":uno: size-3.5 inline"
-      />
+      <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
       -
       <span class=":uno: font-mono">/h&#x0259;&#x028A;p/</span>
       <br />

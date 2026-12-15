@@ -1,12 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 
-import type { Locale } from "@/i18n/ui";
-
 import StarIcon from "@/components/icons/star-icon.svelte";
 import { LanguageSwitch } from "@/components/language-toggle";
 import { ThemeSwitch } from "@/components/theme-toggle";
-import { languages } from "@/i18n/ui";
 import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 
 import Banner from "./banner/index.astro";
@@ -15,9 +12,12 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const currentPath = Astro.url.pathname.replace(/^\/(en|vn)/, "") || "/";
-const locales = Object.keys(languages).map(code => ({
+
+const localeCodes = ["vn", "en"] as const;
+
+const locales = localeCodes.map((code) => ({
   code,
-  href: getLocalePath(code as Locale, currentPath),
+  href: getLocalePath(code, currentPath),
 }));
 ---
 
@@ -44,9 +44,7 @@ const locales = Object.keys(languages).map(code => ({
           MIT License
         </a>
       </p>
-      <p class=":uno: text-sm text-muted-foreground">
-        &copy; 2025 &ndash; 2026 HopeArtOrg
-      </p>
+      <p class=":uno: text-sm text-muted-foreground">&copy; 2025 &ndash; 2026 HopeArtOrg</p>
     </div>
 
     <div class=":uno: flex flex-col gap-3">
@@ -112,18 +110,10 @@ const locales = Object.keys(languages).map(code => ({
         </span>
       </a>
       <hr class=":uno: border-0 bg-border h-px w-28" />
-      <LanguageSwitch
-        currentLocale={lang}
-        locales={locales}
-        client:load
-      />
-      <ThemeSwitch
-        lang={lang}
-        client:load
-      />
+      <LanguageSwitch currentLocale={lang} locales={locales} client:load />
+      <ThemeSwitch lang={lang} client:load />
     </div>
   </div>
 </footer>
 
 <Banner />
-

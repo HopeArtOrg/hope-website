@@ -4,8 +4,8 @@ import type { APIContext } from "astro";
 import mdxServer from "@astrojs/mdx/server.js";
 import rss from "@astrojs/rss";
 import svelteServer from "@astrojs/svelte/server.js";
-import { getCollection, render } from "astro:content";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { getCollection, render } from "astro:content";
 import XMLBuilder from "fast-xml-builder";
 import sanitizeHtml from "sanitize-html";
 import { resolveURL } from "ufo";
@@ -20,16 +20,16 @@ export async function GET(context: APIContext) {
   const siteURL = context.site!.toString();
 
   const allPosts = [
-    ...vnPosts.map(post => ({ ...post, lang: "vn" })),
-    ...enPosts.map(post => ({ ...post, lang: "en" })),
+    ...vnPosts.map((post) => ({ ...post, lang: "vn" })),
+    ...enPosts.map((post) => ({ ...post, lang: "en" })),
   ].sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
 
   const channelMeta = builder.build({
-    "language": "vn",
-    "copyright": `CC BY-NC 4.0 © ${SITE_NAME}`,
-    "managingEditor": `trananhquan1009@gmail.com (Noah Trần)`,
-    "webMaster": `trananhquan1009@gmail.com (Noah Trần)`,
-    "image": {
+    language: "vn",
+    copyright: `CC BY-NC 4.0 \u00A9 ${SITE_NAME}`,
+    managingEditor: `trananhquan1009@gmail.com (Noah Trần)`,
+    webMaster: `trananhquan1009@gmail.com (Noah Trần)`,
+    image: {
       url: resolveURL(siteURL, "logo.svg"),
       link: siteURL,
       title: SITE_NAME,
@@ -46,11 +46,11 @@ export async function GET(context: APIContext) {
       {
         name: "astro:jsx",
         ssr: mdxServer,
-      } as any,
+      },
       {
         name: "@astrojs/svelte",
         ssr: svelteServer,
-      } as any,
+      },
     ],
   });
 
@@ -66,12 +66,14 @@ export async function GET(context: APIContext) {
             if (attribs.href?.startsWith("/")) {
               attribs.href = resolveURL(siteURL, attribs.href);
             }
+
             return { tagName, attribs };
           },
           img: (tagName, attribs) => {
             if (attribs.src?.startsWith("/")) {
               attribs.src = resolveURL(siteURL, attribs.src);
             }
+
             return { tagName, attribs };
           },
         },

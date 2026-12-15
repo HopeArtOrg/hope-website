@@ -19,8 +19,7 @@
     bind:this={explosionContainerRef}
     class=":uno: text-muted-foreground/60 flex pointer-events-none items-center inset-0 justify-center absolute z-10 overflow-visible"
     aria-hidden="true"
-  >
-  </div>
+  ></div>
   <button
     bind:this={triggerBtnRef}
     type="button"

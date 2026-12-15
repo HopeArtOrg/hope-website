@@ -20,8 +20,7 @@
   const rowEls = $state<HTMLDivElement[]>([]);
 
   $effect(() => {
-    if (!sectionEl || rowEls.length !== MESSAGE_LIST.length)
-      return;
+    if (!sectionEl || rowEls.length !== MESSAGE_LIST.length) return;
 
     return animateMessageRows(sectionEl, rowEls);
   });

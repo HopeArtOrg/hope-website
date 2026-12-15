@@ -2,9 +2,4 @@ import type { DefinitionPanelPosition, DefinitionPanelProps } from "./definition
 
 import Root from "./definition-panel.svelte";
 
-export {
-  Root as DefinitionPanel,
-  type DefinitionPanelPosition,
-  type DefinitionPanelProps,
-  Root,
-};
+export { Root as DefinitionPanel, type DefinitionPanelPosition, type DefinitionPanelProps, Root };

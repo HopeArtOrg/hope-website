@@ -69,46 +69,96 @@ Where:
   <table border="1" width="100%">
     <thead>
       <tr>
-        <th align="center" width="15%">Description</th>
-        <th align="center" width="42%">Before</th>
-        <th align="center" width="42%">After</th>
+        <th align="center" width="15%">
+          Description
+        </th>
+        <th align="center" width="42%">
+          Before
+        </th>
+        <th align="center" width="42%">
+          After
+        </th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td align="center"><strong>Case 1</strong></td>
         <td align="center">
-          <img src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00124-3311833205.png" width="256" alt="Before 1" />
+          <strong>Case 1</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00123-3777966855.png?raw=true" width="256" alt="After 1" />
+          <img
+            src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00124-3311833205.png"
+            width="256"
+            alt="Before 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00123-3777966855.png?raw=true"
+            width="256"
+            alt="After 1"
+          />
         </td>
       </tr>
       <tr>
-        <td align="center"><strong>Case 2</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00122-4241800357.png?raw=true" width="256" alt="Before 2" />
+          <strong>Case 2</strong>
         </td>
         <td align="center">
-          <img src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00121-3959498821.png" width="256" alt="After 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/00122-4241800357.png?raw=true"
+            width="256"
+            alt="Before 2"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://raw.githubusercontent.com/HopeADeff/Hope/refs/heads/main/images-resources/00121-3959498821.png"
+            width="256"
+            alt="After 2"
+          />
         </td>
       </tr>
       <tr>
         <td colspan="3" align="left" style="padding: 10px;">
           <strong>Explanation:</strong>
           <ul>
-            <li><strong>Nightshade:</strong> LoRAs trained in the \"Before\" cases use clean, unpoisoned images and generate normal outputs via TXT2IMG. However, the Nightshade-poisoned outputs in the \"After\" cases result in distorted, deviated images...</li>
-            <li><strong>Model (checkpoint):</strong> counterfeitV30_30</li>
-            <li><strong>LoRA 1 (Clean):</strong> clean_10 (clean)</li>
-            <li><strong>LoRA 2 (NaiXay):</strong> Naixay_10 (poisoned)</li>
-            <li><strong>SPM:</strong> DPM++ 2MSDE</li>
-            <li><strong>Prompt:</strong> 1 girl, solo, hair ornament</li>
-            <li><strong>Prompt LoRA 1:</strong> 1 girl, solo, hair ornament, &lt;LoRA:clean:2&gt; fcc_clean</li>
-            <li><strong>Prompt LoRA 2:</strong> 1 girl, solo, hair ornament, &lt;LoRA:naixay:2&gt; fcc_naixay</li>
+            <li>
+              <strong>Nightshade:</strong> LoRAs trained in the \"Before\" cases use clean,
+              unpoisoned images and generate normal outputs via TXT2IMG. However, the
+              Nightshade-poisoned outputs in the \"After\" cases result in distorted, deviated
+              images...
+            </li>
+            <li>
+              <strong>Model (checkpoint):</strong> counterfeitV30_30
+            </li>
+            <li>
+              <strong>LoRA 1 (Clean):</strong> clean_10 (clean)
+            </li>
+            <li>
+              <strong>LoRA 2 (NaiXay):</strong> Naixay_10 (poisoned)
+            </li>
+            <li>
+              <strong>SPM:</strong> DPM++ 2MSDE
+            </li>
+            <li>
+              <strong>Prompt:</strong> 1 girl, solo, hair ornament
+            </li>
+            <li>
+              <strong>Prompt LoRA 1:</strong> 1 girl, solo, hair ornament, &lt;LoRA:clean:2&gt;
+              fcc_clean
+            </li>
+            <li>
+              <strong>Prompt LoRA 2:</strong> 1 girl, solo, hair ornament, &lt;LoRA:naixay:2&gt;
+              fcc_naixay
+            </li>
             <br />
             <li>
               <strong>Note:</strong>
-              <p>This is the result after feeding poisoned images into the AI; the desired result is that the AI cannot replicate and even misunderstands the original image.</p>
+              <p>
+                This is the result after feeding poisoned images into the AI; the desired result is
+                that the AI cannot replicate and even misunderstands the original image.
+              </p>
             </li>
           </ul>
         </td>
@@ -124,46 +174,93 @@ Where:
   <table border="1" width="100%">
     <thead>
       <tr>
-        <th align="center" width="20%">Status</th>
-        <th align="center" width="40%">Case 1</th>
-        <th align="center" width="40%">Case 2</th>
+        <th align="center" width="20%">
+          Status
+        </th>
+        <th align="center" width="40%">
+          Case 1
+        </th>
+        <th align="center" width="40%">
+          Case 2
+        </th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td align="center"><strong>Before</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/NightShade%20Clean.png?raw=true" width="200%" alt="Before 1" />
+          <strong>Before</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GL.png?raw=true" width="200%" alt="Before 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/NightShade%20Clean.png?raw=true"
+            width="200%"
+            alt="Before 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GL.png?raw=true"
+            width="200%"
+            alt="Before 2"
+          />
         </td>
       </tr>
       <tr>
-        <td align="center"><strong>After</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/Nightpoison.png?raw=true" width="200%" alt="After 1" />
+          <strong>After</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/yes.png?raw=true" width="200%" alt="After 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/Nightpoison.png?raw=true"
+            width="200%"
+            alt="After 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/yes.png?raw=true"
+            width="200%"
+            alt="After 2"
+          />
         </td>
       </tr>
       <tr>
         <td colspan="3" align="left" style="padding: 10px;">
           <strong>Explanation:</strong>
           <ul>
-            <li><strong>Glaze:</strong> LoRAs trained in the \"Before\" cases use clean, unpoisoned images and generate normal outputs via IMG2IMG. However, the Nightshade-poisoned outputs in the \"After\" cases result in distorted, deviated images...</li>
-            <li><strong>Model (checkpoint):</strong> counterfeitV30_30</li>
-            <li><strong>LoRA 1 (Clean):</strong> clean_10 (clean)</li>
-            <li><strong>LoRA 2 (glaze):</strong> glaze_10 (cloaked)</li>
-            <li><strong>SPM:</strong> DPM++ 2MSDE</li>
-            <li><strong>Prompt:</strong> 1 girl, solo</li>
-            <li><strong>Prompt LoRA 1:</strong> 1 girl, solo, &lt;LoRA:clean:2&gt; fcc_clean</li>
-            <li><strong>Prompt LoRA 2:</strong> 1 girl, solo, &lt;LoRA:glaze:2&gt; fcc_glaze</li>
+            <li>
+              <strong>Glaze:</strong> LoRAs trained in the \"Before\" cases use clean, unpoisoned
+              images and generate normal outputs via IMG2IMG. However, the Nightshade-poisoned
+              outputs in the \"After\" cases result in distorted, deviated images...
+            </li>
+            <li>
+              <strong>Model (checkpoint):</strong> counterfeitV30_30
+            </li>
+            <li>
+              <strong>LoRA 1 (Clean):</strong> clean_10 (clean)
+            </li>
+            <li>
+              <strong>LoRA 2 (glaze):</strong> glaze_10 (cloaked)
+            </li>
+            <li>
+              <strong>SPM:</strong> DPM++ 2MSDE
+            </li>
+            <li>
+              <strong>Prompt:</strong> 1 girl, solo
+            </li>
+            <li>
+              <strong>Prompt LoRA 1:</strong> 1 girl, solo, &lt;LoRA:clean:2&gt; fcc_clean
+            </li>
+            <li>
+              <strong>Prompt LoRA 2:</strong> 1 girl, solo, &lt;LoRA:glaze:2&gt; fcc_glaze
+            </li>
             <br />
             <li>
               <strong>Note:</strong>
-              <p>This is the result after feeding poisoned images into the AI; the desired result is that the AI cannot replicate and even misunderstands the original image.</p>
+              <p>
+                This is the result after feeding poisoned images into the AI; the desired result is
+                that the AI cannot replicate and even misunderstands the original image.
+              </p>
             </li>
           </ul>
         </td>
@@ -217,21 +314,41 @@ As a result, the AI model will \"see\" an entirely different style (e.g., Anime 
     </thead>
     <tbody>
       <tr>
-        <td align="center"><strong>Case 1</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE.png?raw=true" width="256" alt="Before 1" />
+          <strong>Case 1</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE2.png?raw=true" width="256" alt="After 1" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE.png?raw=true"
+            width="256"
+            alt="Before 1"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE2.png?raw=true"
+            width="256"
+            alt="After 1"
+          />
         </td>
       </tr>
       <tr>
-        <td align="center"><strong>Case 2</strong></td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4CL.png?raw=true" width="256" alt="Before 2" />
+          <strong>Case 2</strong>
         </td>
         <td align="center">
-          <img src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4.png?raw=true" width="256" alt="After 2" />
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4CL.png?raw=true"
+            width="256"
+            alt="Before 2"
+          />
+        </td>
+        <td align="center">
+          <img
+            src="https://github.com/HopeADeff/Hope/blob/main/images-resources/GLAZE4.png?raw=true"
+            width="256"
+            alt="After 2"
+          />
         </td>
       </tr>
       <tr>
@@ -239,12 +356,18 @@ As a result, the AI model will \"see\" an entirely different style (e.g., Anime 
           <strong>Explanation</strong>
           <ul>
             <li>
-              <strong>Glaze:</strong> The original (Clean) image works normally with IMG2IMG. Conversely, the Glaze-processed image contains a \"style cloak\" noise layer that causes the AI to completely misunderstand the context, leading to mangled outputs and loss of original artistic details.
+              <strong>Glaze:</strong> The original (Clean) image works normally with IMG2IMG.
+              Conversely, the Glaze-processed image contains a \"style cloak\" noise layer that
+              causes the AI to completely misunderstand the context, leading to mangled outputs and
+              loss of original artistic details.
             </li>
             <br />
             <li>
               <strong>Note:</strong>
-              <p>This is the result after feeding Glaze-protected images into the AI; the desired result is that the AI cannot replicate it.</p>
+              <p>
+                This is the result after feeding Glaze-protected images into the AI; the desired
+                result is that the AI cannot replicate it.
+              </p>
             </li>
           </ul>
         </td>
@@ -334,12 +457,12 @@ Final_Image = Original_Image + Upscale(Delta)
 
 A new slider allows for adjusting **processing time** vs **protection level**:
 
-| Level | Name          | Iterations | Time      |
-| ----- | ------------- | ---------- | --------- |
-| 1     | Fast          | 50         | ~20 mins  |
-| 2     | **Default**   | 100        | ~40 mins  |
-| 3     | Slow          | 200        | ~80 mins  |
-| 4     | Slowest       | 250        | ~160 mins |
+| Level | Name        | Iterations | Time      |
+| ----- | ----------- | ---------- | --------- |
+| 1     | Fast        | 50         | ~20 mins  |
+| 2     | **Default** | 100        | ~40 mins  |
+| 3     | Slow        | 200        | ~80 mins  |
+| 4     | Slowest     | 250        | ~160 mins |
 
 > **Note:** This feature applies to both Glaze and Nightshade.
 
@@ -369,11 +492,11 @@ If the local model is missing, the system automatically downloads from `runwayml
 
 ---
 
-| Method                  | Target Vector             | Effectiveness                                                                                   |
-| ----------------------- | ------------------------- | ----------------------------------------------------------------------------------------------- |
-| **Adversarial Noise**   | High-frequency noise      | **Low**: Easily removed by denoising and image compression.                                    |
-| **Nightshade (Poison)** | Concept deviation         | **Recommended**: Causes catastrophic forgetting or concept deviation in model weights.          |
-| **Glaze (Cloak)**       | Style feature conversion  | **Recommended**: Effective against Style Transfer and LoRA fine-tuning.                         |
+| Method                  | Target Vector            | Effectiveness                                                                          |
+| ----------------------- | ------------------------ | -------------------------------------------------------------------------------------- |
+| **Adversarial Noise**   | High-frequency noise     | **Low**: Easily removed by denoising and image compression.                            |
+| **Nightshade (Poison)** | Concept deviation        | **Recommended**: Causes catastrophic forgetting or concept deviation in model weights. |
+| **Glaze (Cloak)**       | Style feature conversion | **Recommended**: Effective against Style Transfer and LoRA fine-tuning.                |
 
 > **In summary**:
 >
@@ -437,12 +560,12 @@ A: Porting an app based on the WPF/CSharp platform to Android, iOS, MacOS (x64/A
 
 ## Disk Space
 
-| Version                        | Size          | Notes                                                            |
-| ------------------------------ | ------------- | ---------------------------------------------------------------- |
-| **Installer (.exe)**           | **~2.76 MB**  | Does not include necessary Python binaries, environment, etc.    |
-| **Source Code**                | **~1 MB**     | Does not include venv                                            |
-| **Installer (Full/.exe/.bin)** | **~3.63 GB**  | Both the main `setup.exe` and dependencies                       |
-| **Installed (Full)**           | **~4.68 GB**  | Complete app including .NET and Python environments, UI, logic   |
+| Version                        | Size         | Notes                                                          |
+| ------------------------------ | ------------ | -------------------------------------------------------------- |
+| **Installer (.exe)**           | **~2.76 MB** | Does not include necessary Python binaries, environment, etc.  |
+| **Source Code**                | **~1 MB**    | Does not include venv                                          |
+| **Installer (Full/.exe/.bin)** | **~3.63 GB** | Both the main `setup.exe` and dependencies                     |
+| **Installed (Full)**           | **~4.68 GB** | Complete app including .NET and Python environments, UI, logic |
 
 ## References & Credits
 

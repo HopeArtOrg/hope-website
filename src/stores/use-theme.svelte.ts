@@ -3,19 +3,19 @@ import { THEME_STORAGE_KEY } from "@/lib/constants";
 export type Theme = "light" | "dark" | "system";
 
 function getStoredTheme(): Theme {
-  if (typeof localStorage === "undefined")
-    return "system";
+  if (typeof localStorage === "undefined") return "system";
   const stored = localStorage.getItem(THEME_STORAGE_KEY);
-  if (stored === "light" || stored === "dark" || stored === "system")
-    return stored;
+
+  if (stored === "light" || stored === "dark" || stored === "system") return stored;
+
   return "system";
 }
 
 function resolveTheme(theme: Theme): "light" | "dark" {
-  if (theme !== "system")
-    return theme;
-  if (typeof window === "undefined")
-    return "light";
+  if (theme !== "system") return theme;
+
+  if (typeof window === "undefined") return "light";
+
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
@@ -34,12 +34,12 @@ export function useThemeStore() {
   });
 
   $effect(() => {
-    if (theme !== "system")
-      return;
+    if (theme !== "system") return;
 
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
     const handler = () => applyTheme("system");
     mql.addEventListener("change", handler);
+
     return () => mql.removeEventListener("change", handler);
   });
 

@@ -66,6 +66,7 @@ export function setupAuroraBlogBg(canvas: HTMLCanvasElement): () => void {
   const themeObserver = new MutationObserver(() => {
     baseColor = resolveBaseColor();
   });
+
   themeObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["class"],
@@ -110,8 +111,8 @@ export function setupAuroraBlogBg(canvas: HTMLCanvasElement): () => void {
   function onMouseMove(e: MouseEvent) {
     smoothX(e.clientX);
     smoothY(e.clientY);
-    if (mouse.s < 0.001)
-      gsap.to(mouse, { s: 1, duration: 0.3, ease: "power2.out" });
+
+    if (mouse.s < 0.001) gsap.to(mouse, { s: 1, duration: 0.3, ease: "power2.out" });
   }
 
   function onMouseLeave() {
@@ -120,28 +121,32 @@ export function setupAuroraBlogBg(canvas: HTMLCanvasElement): () => void {
 
   function tick(_: number, dt: number) {
     frameCount++;
-    if (frameCount % 2 !== 0)
-      return;
+
+    if (frameCount % 2 !== 0) return;
     zOffset += Z_SPEED * dt;
     computeAuroraGrid(grid, cols, rows, GRID_STEP, zOffset, config, mouse);
     render();
   }
 
   window.addEventListener("resize", onResize, { passive: true });
+
   if (!isMobile) {
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("mouseleave", onMouseLeave, { passive: true });
   }
+
   gsap.ticker.add(tick);
 
   return () => {
     clearTimeout(resizeTimer);
     themeObserver.disconnect();
     window.removeEventListener("resize", onResize);
+
     if (!isMobile) {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);
     }
+
     gsap.ticker.remove(tick);
   };
 }

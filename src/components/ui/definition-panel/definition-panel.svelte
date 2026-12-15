@@ -28,9 +28,7 @@
   }: DefinitionPanelProps = $props();
 
   const positionClasses = $derived(
-    position === "left"
-      ? "left-12 xl:left-16"
-      : "right-12 xl:right-16",
+    position === "left" ? "left-12 xl:left-16" : "right-12 xl:right-16",
   );
 </script>
 

@@ -14,7 +14,15 @@ export type AuroraConfig = {
   };
 };
 
-export function buildThresholds(count: number, min: number, max: number, opacityMin: number, opacityMax: number, widthMin: number, widthMax: number) {
+export function buildThresholds(
+  count: number,
+  min: number,
+  max: number,
+  opacityMin: number,
+  opacityMax: number,
+  widthMin: number,
+  widthMax: number,
+) {
   const values = new Float64Array(count);
   const opacities = new Float64Array(count);
   const widths = new Float64Array(count);
@@ -28,6 +36,7 @@ export function buildThresholds(count: number, min: number, max: number, opacity
     opacities[i] = opacityMin + (0.3 + Math.random() * 0.7) * opRange;
     widths[i] = widthMin + (0.2 + Math.random() * 0.8) * wRange;
   }
+
   return { values, opacities, widths };
 }
 
@@ -58,18 +67,22 @@ export function computeAuroraGrid(
     const py = r * gridStep;
     const rowOff = r * cols;
     const pyNoise = py * noiseScale;
+
     for (let c = 0; c < cols; c++) {
       const px = c * gridStep;
       let v = noise3D(px * noiseScale, pyNoise, zOffset);
+
       if (useM) {
         const dx = px - mx;
         const dy = py - my;
         const dSq = dx * dx + dy * dy;
+
         if (dSq < mouseCfg.radiusSq) {
           const t = dSq / mouseCfg.radiusSq;
           v += (1 - t) * (1 - t) * ms * mouseCfg.strength;
         }
       }
+
       grid[rowOff + c] = v;
     }
   }
@@ -84,6 +97,7 @@ export function traceAndStrokeAurora(
   threshold: number,
 ) {
   ctx.beginPath();
+
   for (let r = 0; r < rows - 1; r++) {
     const y0 = r * gridStep;
     const y1 = y0 + gridStep;
@@ -96,13 +110,13 @@ export function traceAndStrokeAurora(
       const br = grid[r1 + c + 1];
       const bl = grid[r1 + c];
 
-      const cfg = (tl >= threshold ? 8 : 0)
-        | (tr >= threshold ? 4 : 0)
-        | (br >= threshold ? 2 : 0)
-        | (bl >= threshold ? 1 : 0);
+      const cfg =
+        (tl >= threshold ? 8 : 0) |
+        (tr >= threshold ? 4 : 0) |
+        (br >= threshold ? 2 : 0) |
+        (bl >= threshold ? 1 : 0);
 
-      if (cfg === 0 || cfg === 15)
-        continue;
+      if (cfg === 0 || cfg === 15) continue;
 
       const x0 = c * gridStep;
       const x1 = x0 + gridStep;
@@ -113,64 +127,74 @@ export function traceAndStrokeAurora(
       const leftY = y0 + ((threshold - tl) / (bl - tl || 1e-10)) * gridStep;
 
       switch (cfg) {
-        case 1: case 14:
+        case 1:
+        case 14:
           ctx.moveTo(bottomX, y1);
           ctx.lineTo(x0, leftY);
           break;
-        case 2: case 13:
+        case 2:
+        case 13:
           ctx.moveTo(x1, rightY);
           ctx.lineTo(bottomX, y1);
           break;
-        case 3: case 12:
+        case 3:
+        case 12:
           ctx.moveTo(x1, rightY);
           ctx.lineTo(x0, leftY);
           break;
-        case 4: case 11:
+        case 4:
+        case 11:
           ctx.moveTo(topX, y0);
           ctx.lineTo(x1, rightY);
           break;
         case 5: {
           const avg = (tl + tr + br + bl) * 0.25;
+
           if (avg >= threshold) {
             ctx.moveTo(topX, y0);
             ctx.lineTo(x0, leftY);
             ctx.moveTo(x1, rightY);
             ctx.lineTo(bottomX, y1);
-          }
-          else {
+          } else {
             ctx.moveTo(topX, y0);
             ctx.lineTo(x1, rightY);
             ctx.moveTo(bottomX, y1);
             ctx.lineTo(x0, leftY);
           }
+
           break;
         }
-        case 6: case 9:
+
+        case 6:
+        case 9:
           ctx.moveTo(topX, y0);
           ctx.lineTo(bottomX, y1);
           break;
-        case 7: case 8:
+        case 7:
+        case 8:
           ctx.moveTo(topX, y0);
           ctx.lineTo(x0, leftY);
           break;
         case 10: {
           const avg = (tl + tr + br + bl) * 0.25;
+
           if (avg >= threshold) {
             ctx.moveTo(topX, y0);
             ctx.lineTo(x1, rightY);
             ctx.moveTo(bottomX, y1);
             ctx.lineTo(x0, leftY);
-          }
-          else {
+          } else {
             ctx.moveTo(topX, y0);
             ctx.lineTo(x0, leftY);
             ctx.moveTo(x1, rightY);
             ctx.lineTo(bottomX, y1);
           }
+
           break;
         }
       }
     }
   }
+
   ctx.stroke();
 }

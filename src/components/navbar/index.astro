@@ -12,6 +12,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
 const homePath = getLocalePath(lang, "/");
+
 const defaultLinks = navLinks.map(({ key, path, icon }) => ({
   label: t(key),
   href: getLocalePath(lang, path),
@@ -21,8 +22,4 @@ const defaultLinks = navLinks.map(({ key, path, icon }) => ({
 const { links = defaultLinks } = Astro.props;
 ---
 
-<Navbar
-  homePath={homePath}
-  links={links}
-  client:load
-/>
+<Navbar homePath={homePath} links={links} client:load />

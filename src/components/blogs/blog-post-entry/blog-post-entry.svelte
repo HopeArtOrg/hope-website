@@ -43,10 +43,7 @@
     <div
       class=":uno: text-muted-foreground/40 transition-all duration-300 right-6 top-6 absolute group-hover:text-primary group-hover:translate-x-1 sm:right-10 sm:top-10 group-hover:-translate-y-1"
     >
-      <Icon
-        icon="lucide:arrow-up-right"
-        class="h-8 w-8"
-      />
+      <Icon icon="lucide:arrow-up-right" class="h-8 w-8" />
     </div>
 
     <div class=":uno: flex flex-col gap-4">
@@ -63,9 +60,7 @@
         </span>
       </div>
 
-      <h2
-        class="post-title text-3xl font-bold font-primary pr-12 transition-colors duration-300"
-      >
+      <h2 class="post-title text-3xl font-bold font-primary pr-12 transition-colors duration-300">
         {title}
       </h2>
 

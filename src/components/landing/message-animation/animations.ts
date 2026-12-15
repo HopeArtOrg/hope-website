@@ -8,19 +8,17 @@ gsap.registerPlugin(ScrollTrigger);
 const SCRUB_SMOOTHING = 1;
 const TRAVEL_DISTANCE = 300;
 
-export function animateMessageRows(
-  sectionEl: HTMLElement,
-  rows: HTMLElement[],
-): () => void {
+export function animateMessageRows(sectionEl: HTMLElement, rows: HTMLElement[]): () => void {
   if (prefersReducedMotion()) {
     return () => {};
   }
 
-  rows.forEach(row => row.style.willChange = "transform");
+  rows.forEach((row) => (row.style.willChange = "transform"));
 
   const centers = rows.map((row) => {
     const center = (row.scrollWidth - sectionEl.clientWidth) / 2;
     gsap.set(row, { x: -center });
+
     return center;
   });
 

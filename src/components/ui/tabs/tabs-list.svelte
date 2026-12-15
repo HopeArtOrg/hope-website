@@ -3,16 +3,15 @@
 
   import { cn } from "@/lib/utils";
 
-  let {
-    ref = $bindable(null),
-    class: className,
-    ...restProps
-  }: TabsPrimitive.ListProps = $props();
+  let { ref = $bindable(null), class: className, ...restProps }: TabsPrimitive.ListProps = $props();
 </script>
 
 <TabsPrimitive.List
   bind:ref
   data-slot="tabs-list"
-  class={cn(":uno: bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-sm p-[3px]", className)}
+  class={cn(
+    ":uno: bg-muted text-muted-foreground inline-flex h-9 w-fit items-center justify-center rounded-sm p-[3px]",
+    className,
+  )}
   {...restProps}
 />

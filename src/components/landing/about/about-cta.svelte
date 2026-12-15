@@ -24,7 +24,7 @@
     doodleArrow3Ref = $bindable(null),
   }: AboutCtaProps = $props();
 
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
   const ctaHref = $derived(getLocalePath(lang, "/blog"));
   const ctaLabel = $derived(t("about.cta"));
 
@@ -32,8 +32,8 @@
   let overlayRef = $state<HTMLElement | null>(null);
 
   $effect(() => {
-    if (!buttonRef || !overlayRef)
-      return;
+    if (!buttonRef || !overlayRef) return;
+
     return setupCtaAnimation(buttonRef, overlayRef);
   });
 </script>

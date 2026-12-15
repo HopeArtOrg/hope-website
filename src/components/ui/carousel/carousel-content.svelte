@@ -15,6 +15,7 @@
     children,
     ...restProps
   }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();
+
   const emblaCtx = getEmblaContext("<Carousel.Content/>");
 </script>
 
@@ -34,7 +35,11 @@
 >
   <div
     bind:this={ref}
-    class={cn(":uno: flex", emblaCtx.orientation === "horizontal" ? "-ms-4" : "-mt-4 flex-col", className)}
+    class={cn(
+      ":uno: flex",
+      emblaCtx.orientation === "horizontal" ? "-ms-4" : "-mt-4 flex-col",
+      className,
+    )}
     data-embla-container=""
     {...restProps}
   >

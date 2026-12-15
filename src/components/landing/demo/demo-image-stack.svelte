@@ -3,15 +3,12 @@
     imageEls: HTMLDivElement[];
     imageStackRef: HTMLDivElement | null;
     frameSvgRef: SVGSVGElement | null;
-    images: { src: string | { src: string }; alt: string }[];
+    images: { src: string; alt: string }[];
   };
 </script>
 
 <script lang="ts">
-  import {
-    DEMO_IMAGE_STACK_OFFSET_X,
-    DEMO_IMAGE_STACK_OFFSET_Y,
-  } from "@/lib/constants";
+  import { DEMO_IMAGE_STACK_OFFSET_X, DEMO_IMAGE_STACK_OFFSET_Y } from "@/lib/constants";
 
   let {
     imageEls = $bindable([]),
@@ -23,6 +20,7 @@
   const processedImages = $derived(
     images.map((image, i) => {
       const offset = images.length - 1 - i;
+
       return {
         ...image,
         index: i,
@@ -45,7 +43,7 @@
       style="z-index: {image.zIndex}; transform: {image.transform};"
     >
       <img
-        src={typeof image.src === "string" ? image.src : image.src.src}
+        src={image.src}
         alt=""
         loading="lazy"
         decoding="async"

@@ -14,22 +14,17 @@
   import { DEMO_IMAGES as DEFAULT_IMAGES, PROTECTION_METHODS } from "@/lib/constants";
   import { prefersReducedMotion } from "@/lib/utils";
 
-  import {
-    animateDottedFrame,
-    cycleImage,
-    explodeStars,
-    setupImageTilt,
-  } from "./animations";
+  import { animateDottedFrame, cycleImage, explodeStars, setupImageTilt } from "./animations";
   import DemoImageStack from "./demo-image-stack.svelte";
   import DemoTriggerButton from "./demo-trigger-button.svelte";
 
   const { lang = "vn" }: DemoAdversarialSlideProps = $props();
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
 
   const images = $derived(
-    DEFAULT_IMAGES.map(img => ({
-      src: typeof img.src === "string" ? img.src : img.src.src,
-      alt: t(img.alt as any),
+    DEFAULT_IMAGES.map((img) => ({
+      src: img.src.src,
+      alt: t(img.alt),
     })),
   );
 
@@ -50,8 +45,7 @@
   });
 
   function handleTrigger() {
-    if (isAnimating || !explosionContainer || !frameSvg || !imageStackEl)
-      return;
+    if (isAnimating || !explosionContainer || !frameSvg || !imageStackEl) return;
 
     isAnimating = true;
 
@@ -72,26 +66,35 @@
   }
 
   $effect(() => {
-    if (imageEls.length === 0)
-      return;
+    if (imageEls.length === 0) return;
 
     return setupImageTilt(imageEls);
   });
 </script>
 
 <div class=":uno: gap-8 grid w-full items-center lg:gap-16 sm:gap-12 lg:grid-cols-2">
-  <div class=":uno: text-center flex flex-col items-center order-2 lg:text-left lg:items-start lg:order-1">
-    <h2 class=":uno: text-2xl text-foreground tracking-tight font-bold font-mono lg:text-5xl md:text-4xl sm:text-3xl">
+  <div
+    class=":uno: text-center flex flex-col items-center order-2 lg:text-left lg:items-start lg:order-1"
+  >
+    <h2
+      class=":uno: text-2xl text-foreground tracking-tight font-bold font-mono lg:text-5xl md:text-4xl sm:text-3xl"
+    >
       {t("demo.heading")}
     </h2>
-    <p class=":uno: text-sm text-muted-foreground leading-relaxed mt-3 max-w-lg md:text-lg sm:text-base md:mt-6 sm:mt-4">
-      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    <p
+      class=":uno: text-sm text-muted-foreground leading-relaxed mt-3 max-w-lg md:text-lg sm:text-base md:mt-6 sm:mt-4"
+    >
       {@html t("demo.description")}
     </p>
     <div class=":uno: mt-4 flex flex-wrap gap-3 sm:mt-6">
       {#each PROTECTION_METHODS as method (method.name)}
-        <span class=":uno: text-xs text-muted-foreground font-medium px-3 py-1 border border-border/50 rounded-sm inline-flex gap-1.5 items-center sm:text-sm">
-          <span class=":uno: rounded-full size-2 inline-block" style="background-color: {method.color};"></span>
+        <span
+          class=":uno: text-xs text-muted-foreground font-medium px-3 py-1 border border-border/50 rounded-sm inline-flex gap-1.5 items-center sm:text-sm"
+        >
+          <span
+            class=":uno: rounded-full size-2 inline-block"
+            style="background-color: {method.color};"
+          ></span>
           {method.name}
         </span>
       {/each}

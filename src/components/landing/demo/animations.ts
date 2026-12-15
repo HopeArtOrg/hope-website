@@ -37,27 +37,21 @@ export function explodeStars(container: HTMLElement): gsap.core.Timeline {
   });
 }
 
-export function setupImageTilt(
-  images: HTMLElement[],
-): () => void {
-  if (prefersReducedMotion())
-    return () => {};
+export function setupImageTilt(images: HTMLElement[]): () => void {
+  if (prefersReducedMotion()) return () => {};
 
   const controller = new AbortController();
   const { signal } = controller;
 
   images.forEach((img) => {
-    img.addEventListener("mousemove", e => applyTilt(e, img), { signal });
+    img.addEventListener("mousemove", (e) => applyTilt(e, img), { signal });
     img.addEventListener("mouseleave", () => resetTilt(img), { signal });
   });
 
   return () => controller.abort();
 }
 
-export function cycleImage(
-  images: HTMLElement[],
-  currentIndex: number,
-): number {
+export function cycleImage(images: HTMLElement[], currentIndex: number): number {
   const nextIndex = (currentIndex + 1) % images.length;
   const currentTop = images[currentIndex];
   const nextTop = images[nextIndex];
@@ -74,15 +68,19 @@ export function cycleImage(
   });
 
   nextTop.style.zIndex = String(images.length + 1);
-  gsap.fromTo(nextTop, {
-    scale: 1.05,
-    opacity: 0.8,
-  }, {
-    scale: 1,
-    opacity: 1,
-    duration: DEMO_CYCLE_TRANSITION_DURATION,
-    ease: "power2.out",
-  });
+  gsap.fromTo(
+    nextTop,
+    {
+      scale: 1.05,
+      opacity: 0.8,
+    },
+    {
+      scale: 1,
+      opacity: 1,
+      duration: DEMO_CYCLE_TRANSITION_DURATION,
+      ease: "power2.out",
+    },
+  );
 
   images.forEach((img, i) => {
     if (i !== currentIndex && i !== nextIndex) {
@@ -101,8 +99,7 @@ export function animateDottedFrame(
   const tl = gsap.timeline();
   const method = PROTECTION_METHODS[methodIndex % PROTECTION_METHODS.length];
 
-  while (frameEl.firstChild)
-    frameEl.removeChild(frameEl.firstChild);
+  while (frameEl.firstChild) frameEl.removeChild(frameEl.firstChild);
 
   const containerRect = containerEl.getBoundingClientRect();
   const w = containerRect.width;
@@ -143,10 +140,12 @@ export function animateDottedFrame(
   const diagonal = Math.sqrt(w * w + h * h);
   const lineCount = Math.ceil(diagonal / spacing) * 2;
   const pathParts: string[] = [];
+
   for (let i = 0; i < lineCount; i++) {
     const offset = -diagonal + i * spacing;
     pathParts.push(`M${offset},0L${offset + h},${h}`);
   }
+
   const diagPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
   diagPath.setAttribute("d", pathParts.join(""));
   diagPath.setAttribute("stroke", method.color);
@@ -157,17 +156,21 @@ export function animateDottedFrame(
   diagGroup.appendChild(diagPath);
   frameEl.appendChild(diagGroup);
 
-  tl.fromTo(frameEl, {
-    y: -60,
-    opacity: 0,
-    scale: 1.05,
-  }, {
-    y: 0,
-    opacity: 1,
-    scale: 1,
-    duration: DEMO_FRAME_JUMP_DURATION,
-    ease: "back.out(2)",
-  });
+  tl.fromTo(
+    frameEl,
+    {
+      y: -60,
+      opacity: 0,
+      scale: 1.05,
+    },
+    {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      duration: DEMO_FRAME_JUMP_DURATION,
+      ease: "back.out(2)",
+    },
+  );
 
   tl.to(frameEl, {
     opacity: 0,

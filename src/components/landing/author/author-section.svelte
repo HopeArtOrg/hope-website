@@ -11,11 +11,7 @@
 
   import type { CarouselAPI } from "@/components/ui/carousel/context";
 
-  import {
-    Carousel,
-    CarouselContent,
-    CarouselItem,
-  } from "@/components/ui/carousel";
+  import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
   import { CornerBrackets } from "@/components/ui/corner-brackets";
   import { DefinitionPanel } from "@/components/ui/definition-panel";
   import { useTranslations } from "@/i18n/utils";
@@ -24,7 +20,7 @@
   import AuthorSlide from "./author-slide.svelte";
 
   const { lang = "vn" }: AuthorSectionProps = $props();
-  const t = (key: any) => useTranslations(lang)(key);
+  const t = useTranslations(lang);
 
   const haruyuName = $derived(t("author.haruyuName"));
   const noahName = $derived(t("author.noahName"));
@@ -39,8 +35,7 @@
   }
 
   $effect(() => {
-    if (!sectionEl || !carouselWrapper)
-      return;
+    if (!sectionEl || !carouselWrapper) return;
 
     return animateScrollReveal({
       trigger: sectionEl,
@@ -57,18 +52,10 @@
 >
   <CornerBrackets />
 
-  <DefinitionPanel
-    bind:ref={definitionRef}
-    position="left"
-    vertical
-    class="font-primary"
-  >
+  <DefinitionPanel bind:ref={definitionRef} position="left" vertical class="font-primary">
     <span class=":uno: text-sm text-right">
       Hi vọng
-      <Icon
-        icon="lucide:star"
-        class=":uno: size-3.5 inline"
-      />
+      <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
       <br />
       <span class=":uno: font-mono">/hi vɔŋ/</span>
       <br />
@@ -84,10 +71,7 @@
     </span>
   </DefinitionPanel>
 
-  <div
-    bind:this={carouselWrapper}
-    class=":uno: w-full invisible"
-  >
+  <div bind:this={carouselWrapper} class=":uno: w-full invisible">
     <Carousel
       opts={{ loop: true, align: "center" }}
       setApi={setCarouselApi}
@@ -96,10 +80,7 @@
     >
       <CarouselContent>
         <CarouselItem aria-label="Slide 1 of 2: {haruyuName}">
-          <AuthorSlide
-            {lang}
-            authorKey="haruyu"
-          >
+          <AuthorSlide {lang} authorKey="haruyu">
             {#snippet frontImage()}
               <enhanced:img
                 src="./assets/haru-1.jpg"
@@ -122,10 +103,7 @@
         </CarouselItem>
 
         <CarouselItem aria-label="Slide 2 of 2: {noahName}">
-          <AuthorSlide
-            {lang}
-            authorKey="noah"
-          >
+          <AuthorSlide {lang} authorKey="noah">
             {#snippet frontImage()}
               <enhanced:img
                 src="./assets/noah-1.jpg"

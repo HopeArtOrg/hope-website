@@ -13,12 +13,7 @@ import { remarkReadingTime } from "./plugins/remark-reading-time";
 export default defineConfig({
   site: "https://hope-art.app",
 
-  integrations: [
-    UnoCSS(),
-    svelte(),
-    mdx(),
-    icon(),
-  ],
+  integrations: [UnoCSS(), svelte(), mdx(), icon()],
 
   output: "static",
 
@@ -41,11 +36,7 @@ export default defineConfig({
       exclude: ["takumi-js", "takumi-js/response"],
     },
     ssr: {
-      external: [
-        "takumi-js",
-        "takumi-js/response",
-        "fsevents",
-      ],
+      external: ["takumi-js", "takumi-js/response", "fsevents"],
     },
     resolve: {
       noExternal: ["bits-ui"],

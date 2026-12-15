@@ -18,12 +18,7 @@
   {...restProps}
 >
   <clipPath id="star-clip">
-    <rect
-      x="525.739"
-      y="525.739"
-      width="1948.521"
-      height="1948.521"
-    />
+    <rect x="525.739" y="525.739" width="1948.521" height="1948.521" />
   </clipPath>
   <g clip-path="url(#star-clip)">
     <path

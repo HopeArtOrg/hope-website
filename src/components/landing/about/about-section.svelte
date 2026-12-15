@@ -25,14 +25,14 @@
   let definitionRef = $state<HTMLDivElement | null>(null);
 
   $effect(() => {
-    if (!sectionEl || !leftCol || !rightCol)
-      return;
+    if (!sectionEl || !leftCol || !rightCol) return;
 
     if (prefersReducedMotion()) {
       gsap.set(leftCol, { autoAlpha: 1 });
       gsap.set(rightCol, { autoAlpha: 1 });
-      if (definitionRef)
-        gsap.set(definitionRef, { autoAlpha: 1 });
+
+      if (definitionRef) gsap.set(definitionRef, { autoAlpha: 1 });
+
       return;
     }
 
@@ -49,19 +49,15 @@
 
   <AboutDefinition bind:ref={definitionRef} />
 
-  <div class=":uno: flex flex-col gap-10 w-full items-center lg:flex-row lg:gap-16 lg:justify-center">
+  <div
+    class=":uno: flex flex-col gap-10 w-full items-center lg:flex-row lg:gap-16 lg:justify-center"
+  >
     <div class=":uno: w-full lg:flex lg:flex-1 lg:max-w-md lg:w-auto lg:justify-end">
-      <AboutVisuals
-        {lang}
-        bind:leftCol
-      />
+      <AboutVisuals {lang} bind:leftCol />
     </div>
 
     <div class=":uno: w-full lg:flex-1 lg:max-w-xl lg:w-auto">
-      <AboutContent
-        {lang}
-        bind:rightCol
-      />
+      <AboutContent {lang} bind:rightCol />
     </div>
   </div>
 </section>
