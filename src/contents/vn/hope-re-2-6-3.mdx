@@ -1,0 +1,99 @@
+---
+title: "Lá Chắn Sắc Hơn, Bức Vẽ Nhanh Hơn: Hope:RE v2.6.3"
+description: "Hope:RE v2.6.3 đã ra mắt. Từ việc lưu đệm phiên ONNX và song song hóa xử lý dự phòng đến giới hạn an toàn chặt chẽ hơn, trình cập nhật chắc chắn hơn và hai ngôn ngữ mới, đây là những gì đã thay đổi kể từ v2.5.1 cùng cộng đồng đã làm nên bản phát hành này."
+publishDate: 2026-12-16
+---
+
+## Một bản phát hành êm hơn, nhanh hơn
+
+Hope:RE v2.6.3 đã sẵn sàng. Đây là bản phát hành xoay quanh những gì diễn ra giữa các lần nhấp chuột: tải mô hình một lần thay vì lặp lại nhiều lần, tái sử dụng bộ nhớ thay vì cấp phát mới, và xử lý lỗi mềm mại hơn khi có sự cố. Tác phẩm của bạn vẫn nằm trên máy, và công việc bảo vệ vẫn diễn ra cục bộ.
+
+Bản dựng mới nhất tiếp nối hành trình bắt đầu từ v2.5.1 qua v2.5.2, v2.5.3, v2.5.4, v2.5.5, v2.6.0, v2.6.1, v2.6.2 và v2.6.3. Bạn có thể tải bản dành cho Windows, macOS hoặc Linux từ [trang phát hành v2.6.3](https://github.com/HopeArtOrg/hope-re/releases/tag/v2.6.3). Bài viết này đi qua những thay đổi, những gì dự án đã đo được và những người đã góp sức đưa bản phát hành tiến lên.
+
+## Hành trình từ v2.5.1 đến v2.6.3
+
+- **v2.5.2** đặt nền móng hiệu năng: phiên ONNX được lưu đệm theo tên mô hình thay vì đọc và khởi tạo một mô hình khoảng 350 MB ở mỗi yêu cầu bảo vệ; vùng đệm hướng SPSA và các ô dương/âm được tái sử dụng thay vì cấp phát hai ô cho mỗi hướng ở từng vòng lặp; và Rayon song song hóa việc tạo nhiễu dự phòng, áp dụng điểm ảnh cùng pha trộn kết quả. Bản này cũng mang đến oxlint và oxfmt, bộ kiểm thử Vitest và Cargo, quy trình lint và kiểm thử tách biệt, môi trường Nix và direnv gọn nhẹ, Graphify và danh sách agent của Orca.
+- **v2.5.3 đến v2.5.5** chuyển bản địa hóa sang tài nguyên ngôn ngữ JSON của x18n cùng bước kiểm tra ngôn ngữ tự động, thêm tiếng Tây Ban Nha và tiếng Hàn để có tổng cộng sáu ngôn ngữ, đồng thời cập nhật phụ thuộc frontend và Rust. Bản dựng phát hành Windows được khôi phục với `ort = 2.0.0-rc.15` và gói runtime CPU đã phát hành.
+- **v2.6.0** gia cố xử lý hình ảnh, xác minh mô hình, hủy tác vụ, kiểm tra chữ kí ẩn và ranh giới Tauri. Đến thời điểm này, dự án đã chuyển sang `ort = 2.0.0-rc.15`, đi kèm ONNX Runtime 1.31.0.
+- **v2.6.1 và v2.6.2** tập trung vào trình cập nhật: hiển thị tiến độ và lỗi, nút sao chép liên kết, vòng đời handle cập nhật an toàn hơn, thông báo lỗi dễ hiểu hơn và kiểm thử hồi quy cho luồng cài đặt, khởi động lại và hộp thoại.
+- **v2.6.3** cập nhật `@tanstack/svelte-query-devtools` từ 6.1.48 lên 6.4.10, chỉ dành cho phát triển. Bản dựng cuối này không thay đổi hành vi runtime.
+
+## Hiệu năng: v2.5.1 so với dòng 2.6
+
+Cách rõ ràng nhất để hiểu công việc tối ưu tốc độ là tách các thay đổi kiến trúc khỏi các con số. Những thay đổi dưới đây đều xuất hiện sau v2.5.1 và định hình mọi lần chạy bảo vệ trong dòng 2.6.
+
+### Điều đã thay đổi kể từ v2.5.1
+
+| Hạng mục             | v2.5.1                                                         | v2.6.3                                                              |
+| -------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Phiên mô hình ONNX   | Đọc và khởi tạo một mô hình khoảng 350 MB ở mỗi yêu cầu bảo vệ | Phiên được lưu đệm theo tên mô hình và tái sử dụng giữa các yêu cầu |
+| Vùng làm việc SPSA   | Cấp phát hai ô cho mỗi hướng ở từng vòng lặp                   | Tái sử dụng vùng đệm hướng và các ô dương/âm                        |
+| Luồng xử lý dự phòng | Tạo nhiễu, áp dụng điểm ảnh và pha trộn kết quả chạy tuần tự   | Song song hóa bằng Rayon                                            |
+
+### Mức cải thiện đo được kể từ v2.5.1
+
+| Phép đo (CPU Linux cục bộ)                   |                      Trước |                        Sau | Kết quả                                               | Ghi chú                                         |
+| -------------------------------------------- | -------------------------: | -------------------------: | ----------------------------------------------------- | ----------------------------------------------- |
+| Xử lý dự phòng 375 vòng lặp (PR #143)        |                   1.470 ms |                     269 ms | Nhanh hơn khoảng 5,5 lần; giảm khoảng 81,7% thời gian | Đầu ra giống hệt                                |
+| Tra cứu thông tin hệ thống lặp lại (PR #143) |         Trung vị 283,46 ms |           Trung vị 2,90 ms | Nhanh hơn khoảng 97,7 lần; giảm khoảng 99% thời gian  | Chạy theo cặp                                   |
+| Ba đường suy luận ONNX (PR #143)             | Cùng hash loss và điểm ảnh | Cùng hash loss và điểm ảnh | Không có tăng tốc ổn định                             | Thời gian phụ thuộc máy và khối lượng công việc |
+
+Đây là các phép đo cục bộ trên CPU Linux được ghi lại trong các pull request của dự án trên dòng 2.6. Chúng không phải kết quả từ phòng thí nghiệm độc lập và cũng không phải phép so sánh trực tiếp với đúng tệp nhị phân v2.5.1. Cột trước là mốc so sánh trước thay đổi trong pull request tương ứng; v2.5.1 chưa có lưu đệm phiên, tái sử dụng vùng đệm SPSA hay xử lý dự phòng song song. Hãy xem các con số là bằng chứng mang tính định hướng trên máy và khối lượng công việc đã thử nghiệm, không phải bảo đảm chung cho mọi trường hợp. Dòng 2.6 cũng có thêm cải thiện khiến kết quả GPU hết hạn sau năm giây.
+
+## Bảo mật, giới hạn và những lỗi được xử lý êm hơn
+
+Dòng 2.6 còn mở rộng vành đai phòng thủ quanh chính ứng dụng:
+
+- **Giới hạn đầu vào hình ảnh:** Chấp nhận tệp PNG, JPEG và WebP tối đa 64 MiB và 16.384 điểm ảnh mỗi cạnh. Bảo vệ nhận tối đa 33.554.432 điểm ảnh tổng cộng, còn chữ kí ẩn nhận tối đa 16.777.216.
+- **Xác minh mô hình:** Kích thước và mã băm SHA-256 của mô hình được kiểm tra trước khi tải hoặc thay thế tệp. Tải xuống thất bại sẽ giữ nguyên mô hình hiện có, để bạn tiếp tục bảo vệ ngoại tuyến bằng các mô hình cục bộ đã xác minh.
+- **Kiểm tra nền:** Kiểm tra mô hình và tra cứu thông tin hệ thống chạy ở nền để giao diện luôn mượt.
+- **Hủy tác vụ sạch sẽ:** Kết quả đến muộn bị bỏ qua khi hủy bảo vệ, kể cả trong lúc mã hóa, và tác vụ mới sẽ chờ tác vụ đang chạy dừng hẳn. Kết quả chữ kí ẩn cũ được xóa khi thay ảnh, và chữ kí phải vừa với ảnh, có độ dài từ 1 đến 4.096 byte UTF-8.
+- **Ranh giới chặt hơn:** Bản phát hành áp dụng chính sách bảo mật nội dung, thu hẹp quyền Tauri, làm sạch ghi chú phát hành và xử lý chữ kí ẩn trong bộ nhớ.
+
+## Trình cập nhật, ngôn ngữ và trải nghiệm hằng ngày
+
+Một công cụ nên dễ cập nhật và dễ chịu khi dùng bằng chính ngôn ngữ của bạn. Trình cập nhật được chăm chút kỹ lưỡng trong v2.6.1 và v2.6.2:
+
+- Tiến độ và lỗi cập nhật luôn hiển thị trong hộp thoại, kèm giải thích bằng ngôn ngữ đơn giản và đường dẫn tải xuống thủ công.
+- Lỗi kiểm tra nền được hiển thị riêng với lỗi cài đặt, và cài đặt thành công không còn bị báo nhầm là thất bại khi khởi động lại tự động gặp trục trặc.
+- Nút sao chép liên kết giữ URL phát hành có thể chọn được, vì ứng dụng đóng gói chặn mở cửa sổ mới.
+- Handle cập nhật cũ được đóng đúng thời điểm, bản cập nhật mới được kiểm tra trước khi thử lại handle cũ, và thông báo lỗi nhận diện được các tình huống bị từ chối quyền, hết dung lượng đĩa, hệ thống tệp chỉ đọc và lỗi liên kết khác thiết bị.
+- Kiểm thử hồi quy bao quát luồng cài đặt, khởi động lại và bố cục hộp thoại giữ trạng thái cùng các nút thao tác luôn hiển thị.
+
+Bản địa hóa hiện hỗ trợ sáu ngôn ngữ: tiếng Anh, tiếng Việt, tiếng Nhật, tiếng Trung, tiếng Tây Ban Nha và tiếng Hàn. Tài nguyên JSON của x18n giữ mọi khóa từ điển đồng bộ với tiếng Anh, và bản dịch tiếng Hàn đã được cộng đồng rà soát trước khi phát hành.
+
+## Những người đã đưa bản phát hành này tiến lên
+
+Mã nguồn mở là một cuộc tiếp sức của những cử chỉ quan tâm nhỏ bé. Hai cộng tác viên xứng đáng được cảm ơn đặc biệt trong chặng phát hành này.
+
+### Pedro Flores: bản địa hóa tiếng Tây Ban Nha, PR #105
+
+[Pedro Flores (@PedroFlores199)](https://github.com/PedroFlores199) đóng góp bản địa hóa tiếng Tây Ban Nha trong [PR #105](https://github.com/HopeArtOrg/hope-re/pull/105). Thay đổi này dịch toàn bộ 211 chuỗi, dùng tiếng Tây Ban Nha chuẩn Tây Ban Nha với cách xưng hô thân mật "tú" và giữ giọng điệu tinh nghịch của studio trong giao diện tiếng Anh. Công việc sau đó được chuyển sang tài nguyên ngôn ngữ JSON và được hợp nhất bằng một commit hợp nhất giữ nguyên quyền tác giả. Cảm ơn Pedro vì đã giúp nghệ sĩ nói tiếng Tây Ban Nha cảm thấy Hope:RE thật gần gũi.
+
+### Jiyu Park: điều tra mức tăng bộ nhớ khi suy luận lặp lại, PR #104
+
+[Jiyu Park (@robin-maki)](https://github.com/robin-maki) đã điều tra mức tăng bộ nhớ khi suy luận lặp lại trong [PR #104](https://github.com/HopeArtOrg/hope-re/pull/104) và truy ra nguyên nhân là bộ đệm KleidiAI của ONNX Runtime. Pull request cũng chia sẻ dữ liệu đo từ một thí nghiệm CPU trước đó qua API trực tiếp FP32, so sánh ONNX Runtime 1.24.2 với `ort` rc.12 và ONNX Runtime 1.28.0 với `ort` rc.13:
+
+| Chỉ số từ thí nghiệm trước đó                          | ORT 1.24.2 / rc.12 | ORT 1.28.0 / rc.13 | Thay đổi |
+| ------------------------------------------------------ | -----------------: | -----------------: | -------: |
+| RSS đỉnh                                               |          12,09 GiB |           1,86 GiB |  -84,59% |
+| Mức tăng RSS đỉnh được báo cáo trong lúc chạy tính giờ |          10,38 GiB |          164,4 MiB |  -98,45% |
+| Thời gian chạy                                         |          204,447 s |          204,768 s |   +0,16% |
+
+Trong thí nghiệm đó, chênh lệch loss tuyệt đối lớn nhất là `3.43e-7` so với ngưỡng `1e-4`. Ảnh đầu ra không giống hệt từng bit, và hiệu quả bảo vệ chưa được đánh giá. Đây là một thí nghiệm trước đó, không phải phép đo trên commit desktop hay trên v2.6.3.
+
+PR #104 được đóng vì đã có thay thế, do nhánh `main` đã chuyển sang `ort` rc.15 đi kèm ONNX Runtime 1.31.0, mới hơn 1.28.0 trong pull request, và rc.15 mang đến thay đổi API. Hiện chưa có lần đo lại mức tăng bộ nhớ khi suy luận lặp lại trên rc.15. Chúng tôi biết ơn Jiyu vì chẩn đoán và dữ liệu đã chia sẻ: pull request không được hợp nhất, nhưng vẫn là bối cảnh hữu ích cho dự án và cho công việc tối ưu bộ nhớ trong tương lai.
+
+### Cộng đồng rà soát và dịch thuật
+
+Xin cảm ơn cả những thành viên cộng đồng đã rà soát bản dịch, đặc biệt là đợt rà soát bản địa hóa tiếng Hàn, thử nghiệm các bản dựng, báo cáo tình huống biên và giúp dự án luôn thân thiện. Mỗi lượt rà soát và mỗi bản dịch đều làm lá chắn vững chắc hơn.
+
+## Ghi chú nhà phát triển
+
+Phần lớn công việc từ v2.5.2 đến v2.6.3 diễn ra trước cả khi ứng dụng chạy. Dự án đã áp dụng oxlint và oxfmt cùng các quy tắc anti-slop và kiểm tra cấm emoji, thêm bộ kiểm thử Vitest và Cargo, đưa bước kiểm tra ngôn ngữ JSON của x18n vào CI, bổ sung Nix và direnv để phát triển có thể tái lập, giới thiệu Graphify cùng quy trình worktree và agent Orca, và tách quy trình lint với kiểm thử. Các đợt cập nhật phụ thuộc và kỹ thuật phát hành giữ bộ công cụ luôn mới trong khi mã ứng dụng được gia cố.
+
+Để xem đầy đủ ghi chú nhà phát triển, thảo luận trong pull request và chi tiết triển khai, hãy ghé [các pull request của Hope:RE](https://github.com/HopeArtOrg/hope-re/pulls). Mọi cải thiện đo được và mọi tình huống biên đã sửa đều nằm công khai ở đó.
+
+## Cập nhật và tiếp tục sáng tạo
+
+Hope:RE v2.6.3 đã sẵn sàng trên [trang phát hành](https://github.com/HopeArtOrg/hope-re/releases/tag/v2.6.3). Nếu bạn vẫn đang dùng v2.5.1, đây là bước nhảy đáng kể về hiệu năng, an toàn, độ tin cậy của trình cập nhật và hỗ trợ ngôn ngữ. Hãy cập nhật vào một lúc rảnh rỗi, rồi quay lại bức vẽ của bạn với ít thời gian chờ hơn và một lá chắn vững chắc hơn.
