@@ -121,7 +121,6 @@
     ".claude/**",
     ".codex/**",
     ".direnv/**",
-    ".gemini/**",
     ".opencode/**",
     ".pnpm-store/**",
     "dist/**",
