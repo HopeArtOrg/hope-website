@@ -1,7 +1,9 @@
 <script lang="ts" module>
+  import type { Locale } from "@/i18n/ui";
+
   export type LanguageSwitchProps = {
-    currentLocale: string;
-    locales: Array<{ code: string; href: string }>;
+    currentLocale: Locale;
+    locales: Array<{ code: Locale; href: string }>;
   };
 </script>
 

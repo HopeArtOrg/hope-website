@@ -69,14 +69,14 @@ Shared modes: `ponytail` for the smallest working solution and `caveman` for com
 
 ## Required Checks
 
-| Change area                    | Checks                                                                                                                          |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| Codebase question              | `graphify query "<question>"` before the first source read; `graphify update .` after edits                                     |
-| Documentation and agent config | `pnpm lint`; verify links and all four client role sets match; run `npx skills list` when skills change                         |
-| Frontend                       | `pnpm lint`; `pnpm build` only when a routing or structural change requires it, then delete `dist/`                             |
-| Release and build              | `pnpm lint`; run `nix flake check` when the flake or dev shell changes; verify GitHub Pages static output when workflows change |
-| Skills                         | `npx skills list`; confirm `.agents/skills/<name>/SKILL.md` and `skills-lock.json` entries exist                                |
-| Graphify integrations          | `sh scripts/check_graphify_integrations.sh`; refresh with `sh scripts/install_graphify_integrations.sh` when CLI updates land   |
+| Change area                    | Checks                                                                                                                                       |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Codebase question              | `graphify query "<question>"` before the first source read; `graphify update .` after edits                                                  |
+| Documentation and agent config | `pnpm lint`; `pnpm test`; verify links and all four client role sets match; run `npx skills list` when skills change                         |
+| Frontend                       | `pnpm lint`; `pnpm test`; `pnpm build` only when a routing or structural change requires it, then delete `dist/`                             |
+| Release and build              | `pnpm lint`; `pnpm test`; run `nix flake check` when the flake or dev shell changes; verify GitHub Pages static output when workflows change |
+| Skills                         | `npx skills list`; confirm `.agents/skills/<name>/SKILL.md` and `skills-lock.json` entries exist                                             |
+| Graphify integrations          | `sh scripts/check_graphify_integrations.sh`; refresh with `sh scripts/install_graphify_integrations.sh` when CLI updates land                |
 
 Report commands and their actual outcomes. Never claim an unrun check passed and never weaken a gate.
 

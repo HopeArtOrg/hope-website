@@ -60,7 +60,7 @@ Download site, development blog, and guides for the [Hope](https://github.com/Ho
 
 ## Test-First Gate
 
-No test framework is configured yet. When a behavioral layer has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
+Vitest is configured for pure Node.js tests through `pnpm test` (`vitest.config.ts`, `src/**/*.test.ts`, `plugins/**/*.test.ts`). When a behavioral layer still has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
 
 1. Write the failing test that describes the behavior.
 2. Run it and confirm it fails for the expected reason.
@@ -116,10 +116,11 @@ Every role follows the Graphify rule below. Vendored skill text under `.agents/s
 | `pnpm dev`     | Start the Astro dev server on port 3000                               |
 | `pnpm lint`    | Run the repository lint gate                                          |
 | `pnpm format`  | Auto-fix lint and formatting issues                                   |
+| `pnpm test`    | Run the Vitest test suite                                             |
 | `pnpm build`   | Production static build to `dist/`, delete `dist/` after verification |
 | `pnpm preview` | Preview the production build                                          |
 
-No test script is configured yet. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint` on pull requests to `main` with pnpm 11.11 and Node.js 24.
+Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint`, `pnpm format:check`, `pnpm check`, and `pnpm test` on pull requests to `main` with pnpm 11.11 and Node.js 24.
 
 OpenCode commands in `.opencode/commands/`:
 

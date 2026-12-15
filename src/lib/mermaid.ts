@@ -1,6 +1,105 @@
 import mermaid from "mermaid";
 
-export async function renderMermaid() {
+export function clampMermaidScale(value: number) {
+  return Math.min(Math.max(value, 0.5), 3);
+}
+
+function setupMermaidZoom(wrapper: HTMLElement) {
+  let isDown = false;
+  let startX: number;
+  let scrollLeft: number;
+  let scrollTop: number;
+  let startY: number;
+  let currentScale = 1.1;
+  let initialPinchDistance = 0;
+
+  wrapper.setAttribute("data-zoom-initialized", "true");
+
+  wrapper.addEventListener("mousedown", (e) => {
+    isDown = true;
+    wrapper.classList.add("active");
+    startX = e.pageX - wrapper.offsetLeft;
+    startY = e.pageY - wrapper.offsetTop;
+    scrollLeft = wrapper.scrollLeft;
+    scrollTop = wrapper.scrollTop;
+  });
+
+  wrapper.addEventListener("mouseleave", () => {
+    isDown = false;
+  });
+
+  wrapper.addEventListener("mouseup", () => {
+    isDown = false;
+  });
+
+  wrapper.addEventListener("mousemove", (e) => {
+    if (!isDown) {
+      return;
+    }
+
+    e.preventDefault();
+    const x = e.pageX - wrapper.offsetLeft;
+    const y = e.pageY - wrapper.offsetTop;
+    const walkX = (x - startX) * 2;
+    const walkY = (y - startY) * 2;
+    wrapper.scrollLeft = scrollLeft - walkX;
+    wrapper.scrollTop = scrollTop - walkY;
+  });
+
+  wrapper.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        const inner = wrapper.querySelector<HTMLElement>(".mermaid");
+
+        if (!inner) return;
+        const delta = e.deltaY > 0 ? 0.9 : 1.1;
+        currentScale = clampMermaidScale(currentScale * delta);
+        inner.style.transform = `scale(${currentScale})`;
+      }
+    },
+    { passive: false },
+  );
+
+  wrapper.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 2) {
+        initialPinchDistance = Math.hypot(
+          e.touches[0].pageX - e.touches[1].pageX,
+          e.touches[0].pageY - e.touches[1].pageY,
+        );
+      }
+    },
+    { passive: true },
+  );
+
+  wrapper.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length === 2 && initialPinchDistance > 0) {
+        e.preventDefault();
+
+        const currentDistance = Math.hypot(
+          e.touches[0].pageX - e.touches[1].pageX,
+          e.touches[0].pageY - e.touches[1].pageY,
+        );
+
+        const inner = wrapper.querySelector<HTMLElement>(".mermaid");
+
+        if (!inner) return;
+        const delta = currentDistance / initialPinchDistance;
+        currentScale = clampMermaidScale(currentScale * delta);
+        inner.style.transform = `scale(${currentScale})`;
+        initialPinchDistance = currentDistance;
+      }
+    },
+    { passive: false },
+  );
+}
+
+async function renderMermaid() {
   mermaid.initialize({
     startOnLoad: false,
     theme: document.documentElement.classList.contains("dark") ? "dark" : "neutral",
@@ -41,100 +140,7 @@ export async function renderMermaid() {
     ".mermaid-wrapper:not([data-zoom-initialized])",
   );
 
-  wrappers.forEach((wrapper) => {
-    let isDown = false;
-    let startX: number;
-    let scrollLeft: number;
-    let scrollTop: number;
-    let startY: number;
-    let currentScale = 1.1;
-    let initialPinchDistance = 0;
-
-    wrapper.setAttribute("data-zoom-initialized", "true");
-
-    wrapper.addEventListener("mousedown", (e) => {
-      isDown = true;
-      wrapper.classList.add("active");
-      startX = e.pageX - wrapper.offsetLeft;
-      startY = e.pageY - wrapper.offsetTop;
-      scrollLeft = wrapper.scrollLeft;
-      scrollTop = wrapper.scrollTop;
-    });
-
-    wrapper.addEventListener("mouseleave", () => {
-      isDown = false;
-    });
-
-    wrapper.addEventListener("mouseup", () => {
-      isDown = false;
-    });
-
-    wrapper.addEventListener("mousemove", (e) => {
-      if (!isDown) {
-        return;
-      }
-
-      e.preventDefault();
-      const x = e.pageX - wrapper.offsetLeft;
-      const y = e.pageY - wrapper.offsetTop;
-      const walkX = (x - startX) * 2;
-      const walkY = (y - startY) * 2;
-      wrapper.scrollLeft = scrollLeft - walkX;
-      wrapper.scrollTop = scrollTop - walkY;
-    });
-
-    wrapper.addEventListener(
-      "wheel",
-      (e) => {
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          const inner = wrapper.querySelector<HTMLElement>(".mermaid");
-
-          if (!inner) return;
-          const delta = e.deltaY > 0 ? 0.9 : 1.1;
-          currentScale = Math.min(Math.max(currentScale * delta, 0.5), 3);
-          inner.style.transform = `scale(${currentScale})`;
-        }
-      },
-      { passive: false },
-    );
-
-    wrapper.addEventListener(
-      "touchstart",
-      (e) => {
-        if (e.touches.length === 2) {
-          initialPinchDistance = Math.hypot(
-            e.touches[0].pageX - e.touches[1].pageX,
-            e.touches[0].pageY - e.touches[1].pageY,
-          );
-        }
-      },
-      { passive: true },
-    );
-
-    wrapper.addEventListener(
-      "touchmove",
-      (e) => {
-        if (e.touches.length === 2 && initialPinchDistance > 0) {
-          e.preventDefault();
-
-          const currentDistance = Math.hypot(
-            e.touches[0].pageX - e.touches[1].pageX,
-            e.touches[0].pageY - e.touches[1].pageY,
-          );
-
-          const inner = wrapper.querySelector<HTMLElement>(".mermaid");
-
-          if (!inner) return;
-          const delta = currentDistance / initialPinchDistance;
-          currentScale = Math.min(Math.max(currentScale * delta, 0.5), 3);
-          inner.style.transform = `scale(${currentScale})`;
-          initialPinchDistance = currentDistance;
-        }
-      },
-      { passive: false },
-    );
-  });
+  wrappers.forEach((wrapper) => setupMermaidZoom(wrapper));
 }
 
 export function setupMermaid() {

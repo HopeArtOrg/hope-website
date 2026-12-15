@@ -5,7 +5,7 @@ description: Write tests before implementing behavior and report real check resu
 
 ## Test-First Gate
 
-No test framework is configured yet. When a behavioral change has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
+Vitest is configured for pure Node.js tests through `pnpm test` (`vitest.config.ts`, `src/**/*.test.ts`, `plugins/**/*.test.ts`). When a behavioral layer still has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
 
 1. Write the failing test that describes the behavior.
 2. Run it and confirm it fails for the expected reason.
