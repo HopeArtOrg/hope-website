@@ -150,12 +150,9 @@ importers:
       eslint-plugin-svelte:
         specifier: ^3.24.1
         version: 3.24.1(eslint@10.8.0(jiti@2.7.0))(svelte@5.56.8(@typescript-eslint/types@8.65.0))
-      husky:
-        specifier: ^9.1.7
-        version: 9.1.7
-      lint-staged:
-        specifier: ^17.2.0
-        version: 17.2.0
+      lefthook:
+        specifier: ^2.3.3
+        version: 2.3.3
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0(@astrojs/compiler-rs@0.3.1(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3))(svelte@5.56.8(@typescript-eslint/types@8.65.0))
@@ -2715,11 +2712,6 @@ packages:
   http-cache-semantics@4.2.0:
     resolution: {integrity: sha512-dTxcvPXqPvXBQpq5dUr6mEMJX4oIEFv6bwom3FDwKRDsuIjjJGANqhBuoAn9c1RQJIdAKav33ED65E2ys+87QQ==}
 
-  husky@9.1.7:
-    resolution: {integrity: sha512-5gs5ytaNjBrh5Ow3zrvdUUY+0VxIuWVL4i9irt6friV+BqdCfmV11CQTWMiBYWHbXhco+J1kHfTOUkePhCDvMA==}
-    engines: {node: '>=18'}
-    hasBin: true
-
   iconv-lite@0.6.3:
     resolution: {integrity: sha512-4fCk79wshMdzMp2rH06qWrJE4iolqLhCUH+OiuIgU++RB0+94NlDL81atO7GX55uUKueo0txHNtvEyI6D7WdMw==}
     engines: {node: '>=0.10.0'}
@@ -2853,6 +2845,65 @@ packages:
   layout-base@2.0.1:
     resolution: {integrity: sha512-dp3s92+uNI1hWIpPGH3jK2kxE2lMjdXdr+DH8ynZHpd6PUlH6x6cbuXnoMmiNumznqaNO31xu9e79F0uuZ0JFg==}
 
+  lefthook-android-arm64@2.3.3:
+    resolution: {integrity: sha512-fISK31Qj9Tc1x4CeLMRkCqx3CThKE3VpNyPpv28FxOMl7atVmbJsrCNjAKBRt5TBrSVERzB7Vd3TC2iZcskT1A==}
+    cpu: [arm64]
+    os: [android]
+
+  lefthook-darwin-arm64@2.3.3:
+    resolution: {integrity: sha512-waCiJ/FXUcpdd/pME1NuvbYiCI1BgUXCzkZ1yaGLfCz3mLFFtyn5nAuvnLc+pxJhhzJyhKkoykicpMGEPY83Wg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  lefthook-darwin-x64@2.3.3:
+    resolution: {integrity: sha512-F+/Hgcq8jZsIf8JjUddDLcPxHkczunBozaJ/7mcIiworyCbeMA3mrL4s5lgzwTyHSsfcBG/WHOgqI/DdUcxMwg==}
+    cpu: [x64]
+    os: [darwin]
+
+  lefthook-freebsd-arm64@2.3.3:
+    resolution: {integrity: sha512-8X/h29iuyFupCcZJgXZqYoSEjxXqVgMhrYf9siopd9NcIxoUrzhq9ntP4zbDJ69N8uKu3lH2obCgxRpqCAIQmg==}
+    cpu: [arm64]
+    os: [freebsd]
+
+  lefthook-freebsd-x64@2.3.3:
+    resolution: {integrity: sha512-NkNFH3hAv4O+fCn8drJ8djIumuxrnJUYNWnawQ5Sf7WyuEjmC8AyBcGDglql4ZLWf1nwR5wV/9e9X+jRVi/xBQ==}
+    cpu: [x64]
+    os: [freebsd]
+
+  lefthook-linux-arm64@2.3.3:
+    resolution: {integrity: sha512-cbHMGFWjCw7zfP1nJVFqIgmZZC2CXY0CpCFV4yINWnZS72m3/TwwMhZm1ieQjNlFgVnyRx19GWd+Z9K9jJ1xdg==}
+    cpu: [arm64]
+    os: [linux]
+
+  lefthook-linux-x64@2.3.3:
+    resolution: {integrity: sha512-NsV/laJc5DnxMv3wLcwFn//tWv4kz419zsjQ3F4QGjbUszoORjJ/Z1gG4H1t3UJuj1Ya9ZmIyS7KzPr1t+f2+g==}
+    cpu: [x64]
+    os: [linux]
+
+  lefthook-openbsd-arm64@2.3.3:
+    resolution: {integrity: sha512-axtxHVgJG22DUpq/gZpJoUoyTstE/4LBorYgDWhP3Ze/Mm9G/k0zOD2ra1OxXWe3Y7v2Px9xATm/vHrT/ZZxpQ==}
+    cpu: [arm64]
+    os: [openbsd]
+
+  lefthook-openbsd-x64@2.3.3:
+    resolution: {integrity: sha512-59pYWkoYJySpfBr0wprL4sd8iJVNRtEyfHCgE90CUJuQvHO/m3C9YNCd0rymNt3n/bOh+dDhy9/0bZFjNeLggg==}
+    cpu: [x64]
+    os: [openbsd]
+
+  lefthook-windows-arm64@2.3.3:
+    resolution: {integrity: sha512-YDxejwcJkb4jZsE+mW5fYnASS2giGeFsfjlAtedgwofGjSK0ma6xDHf12JxREn2Bfq6+rzTWSxmFyR7BAoo3XQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  lefthook-windows-x64@2.3.3:
+    resolution: {integrity: sha512-liIiNioWnIBElfkr3joUBLBB44ctz3udXedGWmgKXeEYBC0MYKuF/Y9UREg7gQvHgZuT0KLk6Xbn/L1yk2uyNQ==}
+    cpu: [x64]
+    os: [win32]
+
+  lefthook@2.3.3:
+    resolution: {integrity: sha512-nUhgDucuyHyaPsDyVDnRsb5RUBIkP1MobSYUU1dDxwyPFj9vEMXOfX7tgja/1Tf7fk+S19HGQP7G8Qt/aQ0+IQ==}
+    hasBin: true
+
   levn@0.4.1:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
@@ -2934,11 +2985,6 @@ packages:
   lilconfig@2.1.0:
     resolution: {integrity: sha512-utWOt/GHzuUxnLKxB6dk81RoOeoNeHgbrXiuGk4yyF5qlRz+iIVWu56E2fqGHFrXz0QNUhLB/8nKqvRH66JKGQ==}
     engines: {node: '>=10'}
-
-  lint-staged@17.2.0:
-    resolution: {integrity: sha512-FchGnFe4i4B1C/a35SPU9bNGPEHSC1+1iV0plLjzBmKVe9klZrlRfSgK6Cw4VeHyqOXbJUXP0vON61uRftNQ0A==}
-    engines: {node: '>=22.22.1'}
-    hasBin: true
 
   local-pkg@1.2.1:
     resolution: {integrity: sha512-++gUqRDEvcnN6Zhqrr+y/CkVEHhlrR96vZn3nZZPYzMcBUyBtTKzB9NadClFIsIVSsu+3i9tfk/erqy9kAmt7Q==}
@@ -3628,10 +3674,6 @@ packages:
 
   space-separated-tokens@2.0.2:
     resolution: {integrity: sha512-PEGlAwrG8yXGXRjW32fGbg66JAlOAwbObuqVoJpv/mRgoWDQfgH1wDPvtzWyUSNAXBGSk8h755YDbbcEy3SH2Q==}
-
-  string-argv@0.3.2:
-    resolution: {integrity: sha512-aqD2Q0144Z+/RqG52NeHEkZauTAUWJO8c6yTftGJKO3Tja5tUgIfmIl6kExvhtxSDP7fXB6DvzkfMpCd/F3G+Q==}
-    engines: {node: '>=0.6.19'}
 
   string-width@7.2.0:
     resolution: {integrity: sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ==}
@@ -4468,7 +4510,7 @@ snapshots:
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
-      '@napi-rs/wasm-runtime': 1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
+      '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
     optional: true
 
   '@bruits/satteri-win32-arm64-msvc@0.9.5':
@@ -4924,17 +4966,17 @@ snapshots:
       '@tybys/wasm-util': 0.10.3
     optional: true
 
-  '@napi-rs/wasm-runtime@1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
-    dependencies:
-      '@emnapi/core': 1.11.1
-      '@emnapi/runtime': 1.11.1
-      '@tybys/wasm-util': 0.10.3
-    optional: true
-
   '@napi-rs/wasm-runtime@1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.3)':
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.3
+      '@tybys/wasm-util': 0.10.3
+    optional: true
+
+  '@napi-rs/wasm-runtime@1.2.7(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
+    dependencies:
+      '@emnapi/core': 1.11.1
+      '@emnapi/runtime': 1.11.1
       '@tybys/wasm-util': 0.10.3
     optional: true
 
@@ -5196,7 +5238,7 @@ snapshots:
     dependencies:
       '@emnapi/core': 1.11.1
       '@emnapi/runtime': 1.11.1
-      '@napi-rs/wasm-runtime': 1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
+      '@napi-rs/wasm-runtime': 1.2.7(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)
     optional: true
 
   '@rolldown/binding-win32-arm64-msvc@1.1.5':
@@ -6845,8 +6887,6 @@ snapshots:
 
   http-cache-semantics@4.2.0: {}
 
-  husky@9.1.7: {}
-
   iconv-lite@0.6.3:
     dependencies:
       safer-buffer: 2.1.2
@@ -6944,6 +6984,53 @@ snapshots:
 
   layout-base@2.0.1: {}
 
+  lefthook-android-arm64@2.3.3:
+    optional: true
+
+  lefthook-darwin-arm64@2.3.3:
+    optional: true
+
+  lefthook-darwin-x64@2.3.3:
+    optional: true
+
+  lefthook-freebsd-arm64@2.3.3:
+    optional: true
+
+  lefthook-freebsd-x64@2.3.3:
+    optional: true
+
+  lefthook-linux-arm64@2.3.3:
+    optional: true
+
+  lefthook-linux-x64@2.3.3:
+    optional: true
+
+  lefthook-openbsd-arm64@2.3.3:
+    optional: true
+
+  lefthook-openbsd-x64@2.3.3:
+    optional: true
+
+  lefthook-windows-arm64@2.3.3:
+    optional: true
+
+  lefthook-windows-x64@2.3.3:
+    optional: true
+
+  lefthook@2.3.3:
+    optionalDependencies:
+      lefthook-android-arm64: 2.3.3
+      lefthook-darwin-arm64: 2.3.3
+      lefthook-darwin-x64: 2.3.3
+      lefthook-freebsd-arm64: 2.3.3
+      lefthook-freebsd-x64: 2.3.3
+      lefthook-linux-arm64: 2.3.3
+      lefthook-linux-x64: 2.3.3
+      lefthook-openbsd-arm64: 2.3.3
+      lefthook-openbsd-x64: 2.3.3
+      lefthook-windows-arm64: 2.3.3
+      lefthook-windows-x64: 2.3.3
+
   levn@0.4.1:
     dependencies:
       prelude-ls: 1.2.1
@@ -6999,14 +7086,6 @@ snapshots:
       lightningcss-win32-x64-msvc: 1.33.0
 
   lilconfig@2.1.0: {}
-
-  lint-staged@17.2.0:
-    dependencies:
-      picomatch: 4.0.5
-      string-argv: 0.3.2
-      tinyexec: 1.2.4
-    optionalDependencies:
-      yaml: 2.9.0
 
   local-pkg@1.2.1:
     dependencies:
@@ -8156,8 +8235,6 @@ snapshots:
   source-map@0.7.6: {}
 
   space-separated-tokens@2.0.2: {}
-
-  string-argv@0.3.2: {}
 
   string-width@7.2.0:
     dependencies:

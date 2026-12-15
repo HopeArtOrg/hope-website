@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "prepare": "husky"
+    "prepare": "lefthook install --reset-hooks-path"
   },
   "dependencies": {
     "@astrojs/compiler-rs": "^0.3.1",
@@ -63,8 +63,7 @@
     "clsx": "^2.1.1",
     "embla-carousel-svelte": "^8.6.0",
     "eslint-plugin-svelte": "^3.24.1",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.2.0",
+    "lefthook": "^2.3.3",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
@@ -72,8 +71,5 @@
     "tailwind-merge": "^3.6.0",
     "tailwind-variants": "^3.3.0",
     "typescript": "^6.0.3"
-  },
-  "lint-staged": {
-    "*": "pnpm lint"
   }
 }
