@@ -12,13 +12,13 @@ We believe that protection should not be a burden. It should be as natural as th
 
 ## The Shield for the Artist
 
-Hope:RE is not just an update; it is a total reimagining. At its core, the application utilizes "adversarial perturbations"—mathematically precise adjustments to an image that are nearly invisible to the human eye but fundamentally disruptive to AI models.
+Hope:RE is not just an update; it is a total reimagining. At its core, the application utilizes "adversarial perturbations"—mathematically precise adjustments to an image that are designed to be nearly invisible to the human eye while aiming to disrupt AI models.
 
 We have anchored this version on three essential pillars:
 
-1.  **Noise**: A general layer of disruption that prevents AI from extracting features accurately.
-2.  **Glaze**: A sophisticated cloak that masks your unique artistic style, preventing models from learning how you create.
-3.  **Nightshade**: A proactive "poison" that misleads AI concept identification, turning the harvested data into a source of confusion for the model.
+1.  **Noise**: A general layer of disruption intended to make it harder for AI models to extract features accurately.
+2.  **Glaze**: A sophisticated cloak designed to mask your unique artistic style and make it harder for models to learn how you create.
+3.  **Nightshade**: A proactive "poison" intended to mislead AI concept identification and make harvested data less useful for the model.
 
 For the artist, the experience is silent and seamless. There are no complex command lines or heavy dependencies. With native builds for Windows, macOS, and Linux, and a streamlined interface featuring intuitive intensity sliders, Hope:RE stays out of your way. It is a quiet guardian that allows you to focus on the work that matters.
 
@@ -26,11 +26,11 @@ For the artist, the experience is silent and seamless. There are no complex comm
 
 For those who build and those who care about the "how," Hope:RE represents a radical shift in software architecture. The original Python-based prototype served its purpose, but to reach the performance required for high-resolution protection, we had to go deeper.
 
-We chose **Rust and Tauri v2** as the foundation. Python's runtime weight and dependency hell were replaced with memory safety and zero-cost abstractions. The result is a binary that has shrunk from hundreds of megabytes to a mere 5MB, while processing speeds have increased exponentially.
+We chose **Rust and Tauri v2** as the foundation. Python's runtime weight and dependency hell were replaced with memory safety and zero-cost abstractions. The result is a substantially smaller binary than the original Python prototype, with noticeably faster processing in typical use.
 
-The frontend is powered by **Svelte 5** and its new **Runes** system. This allows for fine-grained reactivity—ensuring the UI remains buttery smooth even while the backend is performing thousands of heavy ONNX inference calls. We paired this with **Tailwind 4 (Oxide)**, utilizing its Rust-based compiler to maintain a development cycle as fast as the app itself.
+The frontend is powered by **Svelte 5** and its new **Runes** system. Fine-grained reactivity helps keep the interface responsive while the backend handles ONNX inference work. We paired this with **Tailwind 4 (Oxide)**, utilizing its Rust-based compiler to maintain a development cycle as fast as the app itself.
 
-By using **ONNX Runtime**, we’ve ensured that hardware acceleration—whether it’s CUDA on Windows or CoreML on macOS—is accessible to everyone. We utilize a specialized tiling mechanism that processes images in 224x224 patches, allowing high-resolution masterpieces to be protected without exhausting VRAM.
+By using **ONNX Runtime**, we aim to make hardware acceleration—whether it’s CUDA on Windows or CoreML on macOS—available where supported. A tiling mechanism processes images in 224x224 patches to help handle high-resolution images while reducing VRAM pressure.
 
 ## The Philosophy of Silence
 

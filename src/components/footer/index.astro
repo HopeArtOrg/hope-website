@@ -42,9 +42,11 @@ const externalLinkClass =
         target="_blank"
         rel="noopener noreferrer"
         class={externalLinkClass}
-        aria-label={t("footer.githubLabel")}
       >
         <Icon name="lucide:github" class=":uno: size-5" aria-hidden="true" />
+        <span class=":uno: sr-only">
+          {t("footer.githubLabel")} ({t("a11y.opensInNewTab")})
+        </span>
       </a>
       <p class=":uno: text-sm text-muted-foreground">
         {t("footer.license")}{" "}

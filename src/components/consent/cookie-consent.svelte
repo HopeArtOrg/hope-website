@@ -32,6 +32,7 @@
   let consent = $state<ConsentValue | null>(null);
   let panelOpen = $state(false);
   let panelRef = $state<HTMLElement | null>(null);
+  let returnFocusEl: HTMLElement | null = null;
 
   const panelButtonClass =
     ":uno: inline-flex min-h-11 items-center justify-center rounded-sm border border-muted-foreground/80 bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
@@ -46,10 +47,34 @@
 
   $effect(() => {
     return on(window, CONSENT_OPEN_EVENT, () => {
+      if (!panelOpen) {
+        const active = document.activeElement;
+
+        returnFocusEl = active instanceof HTMLElement ? active : null;
+      }
+
       panelOpen = true;
       void tick().then(() => panelRef?.focus());
     });
   });
+
+  function closePanel() {
+    const target = returnFocusEl;
+
+    returnFocusEl = null;
+    panelOpen = false;
+
+    if (target?.isConnected) {
+      void tick().then(() => target.focus());
+    }
+  }
+
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.key === "Escape" && consent !== null) {
+      event.preventDefault();
+      closePanel();
+    }
+  }
 
   function choose(value: ConsentValue) {
     saveConsent(value);
@@ -61,7 +86,7 @@
       disableGoatCounter();
     }
 
-    panelOpen = false;
+    closePanel();
   }
 </script>
 
@@ -72,6 +97,7 @@
     role="region"
     aria-labelledby="cookie-consent-heading"
     tabindex="-1"
+    onkeydown={handleKeydown}
     class=":uno: border border-border rounded-xl bg-background/95 p-5 shadow-2xl backdrop-blur fixed inset-x-4 bottom-4 z-[90] mx-auto max-w-xl max-h-[80vh] overflow-y-auto focus:outline-none sm:p-6"
   >
     <h2 id="cookie-consent-heading" class=":uno: text-base text-foreground font-bold font-mono">
@@ -102,7 +128,7 @@
         <button
           type="button"
           class=":uno: text-sm text-muted-foreground underline underline-offset-4 inline-flex min-h-11 items-center px-2 rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          onclick={() => (panelOpen = false)}
+          onclick={closePanel}
         >
           {t("consent.close")}
         </button>

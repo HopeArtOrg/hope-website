@@ -6,8 +6,10 @@ import {
   CONSENT_GRANTED,
   CONSENT_STORAGE_KEY,
   createGoatCounterConfig,
+  getStoredConsent,
   parseConsent,
   readConsent,
+  saveConsent,
   shouldLoadGoatCounter,
   writeConsent,
 } from "./consent";
@@ -69,6 +71,28 @@ describe("consent storage", () => {
 
     expect(readConsent(failingStorage)).toBeNull();
     expect(() => writeConsent(CONSENT_DENIED, failingStorage)).not.toThrow();
+  });
+
+  it("handles a throwing localStorage property accessor without throwing", () => {
+    const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+
+    Object.defineProperty(globalThis, "localStorage", {
+      configurable: true,
+      get() {
+        throw new Error("storage blocked");
+      },
+    });
+
+    try {
+      expect(getStoredConsent()).toBeNull();
+      expect(() => saveConsent(CONSENT_GRANTED)).not.toThrow();
+    } finally {
+      if (descriptor) {
+        Object.defineProperty(globalThis, "localStorage", descriptor);
+      } else {
+        Reflect.deleteProperty(globalThis, "localStorage");
+      }
+    }
   });
 });
 

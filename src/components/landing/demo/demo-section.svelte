@@ -54,7 +54,7 @@
     if (!sectionEl || !carouselWrapper) return;
 
     if (prefersReducedMotion()) {
-      gsap.set(carouselWrapper, { opacity: 1 });
+      gsap.set(carouselWrapper, { autoAlpha: 1 });
 
       if (definitionRef) gsap.set(definitionRef, { autoAlpha: 1 });
 

@@ -14,7 +14,7 @@ This Cookie Policy explains the cookies and browser storage used by the static w
 - The website does **not** set first-party cookies.
 - We do **not** use advertising cookies, marketing pixels, cross-site trackers, session recording, or social media cookies.
 - The only optional analytics service is **GoatCounter**, and it loads **only after you click "Accept analytics"**.
-- The site stores two functional preferences in `localStorage`: `hope-theme` and `hope-analytics-consent`. Neither is a tracking identifier.
+- The site stores two first-party functional preferences in `localStorage`: `hope-theme` and `hope-analytics-consent`. GoatCounter's script may additionally set an optional `skipgc` key only if you use its `#toggle-goatcounter` hash opt-out after accepting analytics. None of these keys is a tracking identifier.
 
 ## 2. Browser Storage We Use
 
@@ -32,8 +32,8 @@ GoatCounter is a privacy-focused, cookie-free analytics service. When you accept
 
 - your browser loads the script from `https://gc.zgo.at/count.js`;
 - the script sends a single page-view request to `https://noahtran.goatcounter.com/count` containing the page path, page title, referrer, screen width, query string, a bot signal, and standard request metadata (IP address and user agent) that GoatCounter processes into aggregate browser, operating system, language, and approximate country statistics;
-- we configure it with no automatic page load, no event binding, and no session tracking (`no_session`), and we do not enable individual page-view collection;
-- according to GoatCounter's public privacy policy, GoatCounter sets no cookies, stores nothing in your browser, and does not store IP addresses, full user-agent headers, or tracker IDs. Its script includes an optional `#toggle-goatcounter` opt-out that can set the `skipgc` key described above;
+- we configure it with no automatic page load, no event binding, and no session tracking (`no_session`). TODO(PRIVACY): Verify in the GoatCounter account that individual page-view collection remains disabled; this account-side setting cannot be confirmed from this repository;
+- according to GoatCounter's public privacy policy, GoatCounter sets no cookies and stores no analytics identifiers in your browser (its script can set the optional `skipgc` opt-out key described above), and it does not store IP addresses, full user-agent headers, or tracker IDs;
 - aggregate data is stored by GoatCounter.com (operated by Martin Tournoij, Ireland) on Hetzner Online GmbH servers in Finland and Germany, with backups potentially retained for up to 30 days as described in [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy).
 
 If you reject analytics, the GoatCounter script is not loaded. If you withdraw consent later, the script is removed and future page-view requests are disabled on the current page; future page loads will not load analytics unless you opt in again. GoatCounter has no access to your device beyond this request and does not receive any information from the Hope:RE desktop app.
@@ -65,4 +65,4 @@ This policy reflects the current implementation and is not legal advice. The fol
 
 - TODO(BUSINESS): Add verified legal business name, registered address, and tax or registration details if required.
 - TODO(LEGAL): Confirm governing law, jurisdiction, age threshold, data retention, and any required disclosures for the target jurisdictions.
-- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, and any international transfer safeguards required for the target jurisdictions.
+- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, any international transfer safeguards for the target jurisdictions, and verify in the GoatCounter account that individual page-view collection remains disabled.

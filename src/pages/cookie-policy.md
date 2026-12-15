@@ -14,7 +14,7 @@ Chính sách Cookie này giải thích các cookie và bộ nhớ trình duyệt
 - Trang web **không** đặt cookie của bên thứ nhất.
 - Chúng tôi **không** sử dụng cookie quảng cáo, mã theo dõi tiếp thị, theo dõi xuyên trang, ghi lại phiên hoặc cookie mạng xã hội.
 - Dịch vụ phân tích tùy chọn duy nhất là **GoatCounter**, và chỉ được tải **sau khi bạn nhấn "Chấp nhận phân tích"**.
-- Trang web lưu hai tùy chọn chức năng trong `localStorage`: `hope-theme` và `hope-analytics-consent`. Cả hai đều không phải mã nhận dạng theo dõi.
+- Trang web lưu hai tùy chọn chức năng của bên thứ nhất trong `localStorage`: `hope-theme` và `hope-analytics-consent`. Script GoatCounter có thể đặt thêm khóa `skipgc` tùy chọn chỉ khi bạn dùng tùy chọn từ chối qua hash `#toggle-goatcounter` sau khi đã chấp nhận phân tích. Các khóa này đều không phải mã nhận dạng theo dõi.
 
 ## 2. Bộ nhớ Trình duyệt Chúng tôi Sử dụng
 
@@ -32,8 +32,8 @@ GoatCounter là dịch vụ phân tích tập trung vào quyền riêng tư và 
 
 - trình duyệt tải script từ `https://gc.zgo.at/count.js`;
 - script gửi một yêu cầu ghi nhận lượt xem trang đến `https://noahtran.goatcounter.com/count` gồm đường dẫn trang, tiêu đề trang, trang giới thiệu, chiều rộng màn hình, chuỗi truy vấn, tín hiệu bot và siêu dữ liệu yêu cầu tiêu chuẩn (địa chỉ IP và user agent) được GoatCounter xử lý thành thống kê tổng hợp về trình duyệt, hệ điều hành, ngôn ngữ và quốc gia gần đúng;
-- chúng tôi cấu hình không tự động ghi nhận khi tải trang, không gắn sự kiện và không theo dõi phiên (`no_session`), đồng thời không bật thu thập từng lượt xem riêng lẻ;
-- theo chính sách quyền riêng tư công khai của GoatCounter, GoatCounter không đặt cookie, không lưu gì trong trình duyệt và không lưu địa chỉ IP, toàn bộ header user-agent hay mã theo dõi. Script có tùy chọn từ chối `#toggle-goatcounter` có thể đặt khóa `skipgc` nêu trên;
+- chúng tôi cấu hình không tự động ghi nhận khi tải trang, không gắn sự kiện và không theo dõi phiên (`no_session`). TODO(PRIVACY): Xác minh trong tài khoản GoatCounter rằng tính năng thu thập từng lượt xem riêng lẻ vẫn bị tắt; thiết lập phía tài khoản này không thể xác nhận từ kho mã này;
+- theo chính sách quyền riêng tư công khai của GoatCounter, GoatCounter không đặt cookie và không lưu mã nhận dạng phân tích trong trình duyệt (script có thể đặt khóa từ chối tùy chọn `skipgc` nêu trên), đồng thời không lưu địa chỉ IP, toàn bộ header user-agent hay mã theo dõi;
 - dữ liệu tổng hợp được GoatCounter.com (do Martin Tournoij, Ireland vận hành) lưu trên máy chủ Hetzner Online GmbH tại Phần Lan và Đức, bản sao lưu có thể được lưu tối đa 30 ngày theo [chính sách quyền riêng tư của GoatCounter](https://www.goatcounter.com/help/privacy).
 
 Nếu bạn từ chối phân tích, script GoatCounter không được tải. Nếu sau đó rút lại đồng ý, script bị gỡ và các yêu cầu ghi nhận lượt xem trong tương lai trên trang hiện tại bị vô hiệu hóa; các lần tải trang tiếp theo sẽ không tải phân tích trừ khi bạn đồng ý lại. GoatCounter không có quyền truy cập thiết bị của bạn ngoài yêu cầu này và không nhận bất kỳ thông tin nào từ ứng dụng Hope:RE.
@@ -65,4 +65,4 @@ Chính sách này phản ánh cách triển khai hiện tại và không phải 
 
 - TODO(BUSINESS): Add verified legal business name, registered address, and tax or registration details if required.
 - TODO(LEGAL): Confirm governing law, jurisdiction, age threshold, data retention, and any required disclosures for the target jurisdictions.
-- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, and any international transfer safeguards required for the target jurisdictions.
+- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, any international transfer safeguards for the target jurisdictions, and verify in the GoatCounter account that individual page-view collection remains disabled.

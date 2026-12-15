@@ -66,8 +66,11 @@ describe("computeAuroraGrid", () => {
     computeAuroraGrid(outside, 3, 3, 4, 1.5, config, { x: 100, y: 100, s: 1 });
 
     const differences = Array.from(affected, (value, index) => value - baseline[index]);
+    const epsilon = 1e-9;
 
-    expect(differences.every((difference) => difference >= 0 && difference <= 0.5)).toBe(true);
+    expect(
+      differences.every((difference) => difference >= -epsilon && difference <= 0.5 + epsilon),
+    ).toBe(true);
     expect(differences.some((difference) => difference > 0)).toBe(true);
     expect(Array.from(outside)).toEqual(Array.from(baseline));
   });

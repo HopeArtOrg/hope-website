@@ -23,6 +23,7 @@ type Props = {
   title?: string;
   description?: string;
   pubDate?: string | Date;
+  pubDateIso?: string;
   readingTime?: string;
   ogImage?: string;
   frontmatter?: Frontmatter;
@@ -76,7 +77,7 @@ function formatIsoDate(value: string | Date | undefined): string | undefined {
 }
 
 const pubDate = formatDisplayDate(dateValue);
-const pubDateIso = formatIsoDate(dateValue);
+const pubDateIso = Astro.props.pubDateIso ?? formatIsoDate(dateValue);
 ---
 
 <BlogLayout {title} {description} {ogImage} bodyClass="bg-transparent">

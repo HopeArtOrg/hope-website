@@ -64,7 +64,7 @@ Chúng tôi có thể sửa đổi, tạm ngừng hoặc dừng một phần tra
 
 ## 10. Luật Áp dụng và Thẩm quyền Xét xử
 
-Các Điều khoản này được điều chỉnh và giải thích theo luật pháp của **Việt Nam**. Tùy theo các biện pháp bảo vệ người tiêu dùng bắt buộc có thể áp dụng tại quốc gia bạn cư trú, tranh chấp liên quan đến các Điều khoản này thuộc thẩm quyền của các tòa án có thẩm quyền tại **Thành phố Hồ Chí Minh**, Việt Nam.
+Các Điều khoản này dự kiến được điều chỉnh và giải thích theo luật pháp của **Việt Nam**, và tranh chấp dự kiến thuộc thẩm quyền của các tòa án có thẩm quyền tại **Thành phố Hồ Chí Minh**, Việt Nam, tùy theo các biện pháp bảo vệ người tiêu dùng bắt buộc có thể áp dụng tại quốc gia bạn cư trú. Đây chỉ là lựa chọn mặc định hiện tại của dự án: TODO(LEGAL): Cần xác nhận luật áp dụng, thẩm quyền xét xử và các công bố tiêu dùng cần thiết với cố vấn pháp lý trước khi dựa vào điều khoản này.
 
 ## 11. Liên hệ
 

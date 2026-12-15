@@ -69,16 +69,22 @@ export function writeConsent(
   }
 }
 
-export function getStoredConsent(): ConsentValue | null {
-  if (typeof localStorage === "undefined") return null;
+function getBrowserStorage(): ConsentStorage | null {
+  try {
+    if (typeof localStorage === "undefined") return null;
 
-  return readConsent(localStorage);
+    return localStorage;
+  } catch {
+    return null;
+  }
+}
+
+export function getStoredConsent(): ConsentValue | null {
+  return readConsent(getBrowserStorage());
 }
 
 export function saveConsent(value: ConsentValue): void {
-  if (typeof localStorage === "undefined") return;
-
-  writeConsent(value, localStorage);
+  writeConsent(value, getBrowserStorage());
 }
 
 export function shouldLoadGoatCounter(consent: ConsentValue | null): boolean {

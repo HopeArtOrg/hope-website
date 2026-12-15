@@ -13,7 +13,7 @@ This Privacy Policy explains how the **Hope Art** project ("we", "us") handles i
 
 - **Hope:RE desktop app:** runs locally on your device. It does not include telemetry, analytics, accounts, or usage reporting, and it does not send your artwork or usage data to us.
 - **Website:** is a static site hosted on GitHub Pages. It has no accounts, login, contact forms, newsletter, comments, checkout, or payment processing.
-- **Optional analytics:** GoatCounter loads only after you click "Accept analytics". It uses no cookies or browser storage, and we load it with session tracking and automatic event binding disabled.
+- **Optional analytics:** GoatCounter loads only after you click "Accept analytics". It sets no cookies, and its script only stores an optional `skipgc` preference in `localStorage` if you use its `#toggle-goatcounter` hash opt-out. We load it with session tracking and automatic event binding disabled.
 - **Local preferences:** your theme and analytics choice are stored only in your browser's `localStorage`.
 - **No sale of data:** we do not sell, rent, or share personal information for advertising or marketing.
 
@@ -29,14 +29,14 @@ If you accept analytics in the consent banner or from "Cookie preferences" in th
 
 - **Provider:** GoatCounter.com, operated by Martin Tournoij (Ireland), with data stored on servers at Hetzner Online GmbH in Finland and Germany.
 - **Data sent by the browser script:** page path, page title, referrer, screen width, query string, a bot-detection signal, and standard HTTP request metadata (IP address and user agent) that GoatCounter processes to derive aggregate browser, operating system, language, and approximate country.
-- **Privacy settings:** we load the script only after consent and configure GoatCounter with no automatic page load, no event binding, and no session tracking (`no_session`). We do not enable individual page-view collection.
-- **Cookies and storage:** GoatCounter's public privacy policy states that GoatCounter sets no cookies and stores no data in the browser. Its script can set a local `skipgc` flag only if you manually visit a URL with the `#toggle-goatcounter` fragment after accepting analytics.
+- **Privacy settings:** we load the script only after consent and configure GoatCounter with no automatic page load, no event binding, and no session tracking (`no_session`). TODO(PRIVACY): Verify in the GoatCounter account that individual page-view collection remains disabled; this account-side setting cannot be confirmed from this repository.
+- **Cookies and storage:** GoatCounter's public privacy policy states that GoatCounter sets no cookies and stores no analytics identifiers in your browser. Its script can set an optional local `skipgc` flag only if you manually visit a URL with the `#toggle-goatcounter` fragment after accepting analytics.
 - **What is retained:** according to GoatCounter's public privacy documentation, GoatCounter stores aggregate counts and does not store IP addresses, full user-agent headers, or tracker IDs. Some data may remain in backups for up to 30 days. See [GoatCounter's privacy policy](https://www.goatcounter.com/help/privacy) for details.
 - **Withdrawal:** rejecting or withdrawing consent stops future page-view requests and removes the script element on the current page. You can withdraw at any time using "Cookie preferences" in the footer.
 
 ### Browser local storage
 
-The website stores two preference keys in `localStorage`: `hope-theme` (selected color theme) and `hope-analytics-consent` (your analytics choice). These are functional preferences, not tracking identifiers. See the [Cookie Policy](/en/cookie-policy) for details and how to clear them.
+The website stores two first-party preference keys in `localStorage`: `hope-theme` (selected color theme) and `hope-analytics-consent` (your analytics choice). GoatCounter may additionally set the optional `skipgc` key described in the Cookie Policy. These are functional preferences, not tracking identifiers. See the [Cookie Policy](/en/cookie-policy) for details and how to clear them.
 
 ### Hosting and third-party requests
 
@@ -98,5 +98,5 @@ This policy reflects the current implementation and is not legal advice. The fol
 
 - TODO(BUSINESS): Add verified legal business name, registered address, and tax or registration details if required.
 - TODO(LEGAL): Confirm governing law, jurisdiction, age threshold, data retention, and any required disclosures for the target jurisdictions.
-- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, and any international transfer safeguards required for the target jurisdictions.
+- TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, any international transfer safeguards for the target jurisdictions, and verify in the GoatCounter account that individual page-view collection remains disabled.
 - TODO(COPYRIGHT): Verify provenance and licenses for demo samples, author photos, app screenshots, landing SVGs, and public logo and favicon assets.

@@ -64,7 +64,7 @@ We may modify, suspend, or discontinue parts of the website or software, and we 
 
 ## 10. Governing Law and Jurisdiction
 
-These Terms are governed by and construed in accordance with the laws of **Vietnam**. Subject to any mandatory consumer protections that may apply in your country of residence, disputes relating to these Terms are subject to the competent courts in **Ho Chi Minh City**, Vietnam.
+These Terms are intended to be governed by and construed in accordance with the laws of **Vietnam**, and disputes are intended to be subject to the competent courts in **Ho Chi Minh City**, Vietnam, subject to any mandatory consumer protections that may apply in your country of residence. This is the project's current default position only: TODO(LEGAL): Confirm governing law, jurisdiction, and any required consumer disclosures with legal counsel before relying on this clause.
 
 ## 11. Contact
 

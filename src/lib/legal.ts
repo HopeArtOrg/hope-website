@@ -27,7 +27,7 @@ export const LEGAL_TODOS = [
   {
     id: "privacy",
     marker:
-      "TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, and any international transfer safeguards required for the target jurisdictions.",
+      "TODO(PRIVACY): Confirm the analytics legal basis, GoatCounter data processing terms, any international transfer safeguards for the target jurisdictions, and verify in the GoatCounter account that individual page-view collection remains disabled.",
   },
   {
     id: "copyright",
