@@ -76,7 +76,6 @@
     variant="outline"
     size="lg"
     href={ctaHref}
-    aria-label={ctaLabel}
     bind:ref={buttonRef}
     class="relative overflow-hidden"
   >
@@ -85,6 +84,7 @@
       <Icon
         icon="lucide:arrow-right"
         class=":uno: cta-arrow size-3.5 transition-transform duration-300 sm:size-4"
+        aria-hidden="true"
       />
     </span>
     <span
@@ -96,6 +96,7 @@
       <Icon
         icon="lucide:arrow-right"
         class=":uno: cta-arrow size-3.5 transition-transform duration-300 sm:size-4"
+        aria-hidden="true"
       />
     </span>
   </Button>

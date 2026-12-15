@@ -78,13 +78,14 @@ type NavLink = {
 type TechItem = {
   name: string;
   color: string;
+  lightColor: string;
 };
 
 export const MESSAGE_LIST: TechItem[] = [
-  { name: "Art", color: "#f96743" },
-  { name: "Creativity", color: "#ffc131" },
-  { name: "Hope", color: "#38bdf8" },
-  { name: "Humanity", color: "#a78bfa" },
+  { name: "Art", color: "#f96743", lightColor: "#a94125" },
+  { name: "Creativity", color: "#ffc131", lightColor: "#836400" },
+  { name: "Hope", color: "#38bdf8", lightColor: "#146b8e" },
+  { name: "Humanity", color: "#a78bfa", lightColor: "#6948be" },
 ];
 
 export const navLinks: NavLink[] = [

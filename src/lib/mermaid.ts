@@ -8,14 +8,33 @@ export function shouldLoadMermaid(codeBlockCount: number, diagramCount: number):
   return codeBlockCount > 0 || diagramCount > 0;
 }
 
-let mermaidLoader: Promise<Mermaid> | null = null;
-let renderQueue: Promise<void> = Promise.resolve();
+export function createCachedLoader<T>(load: () => Promise<T>): () => Promise<T> {
+  let cached: Promise<T> | null = null;
 
-function loadMermaid() {
-  mermaidLoader ??= import("mermaid").then((module) => module.default);
+  return () => {
+    if (!cached) {
+      cached = load().catch(() => {
+        cached = null;
+        throw new Error("mermaid-load-failed");
+      });
+    }
 
-  return mermaidLoader;
+    return cached;
+  };
 }
+
+type MermaidFallbackLabels = {
+  error: string;
+  retry: string;
+};
+
+const FALLBACK_SELECTOR = "[data-mermaid-fallback]";
+
+const loadMermaid = createCachedLoader<Mermaid>(() =>
+  import("mermaid").then((module) => module.default),
+);
+
+let renderQueue: Promise<void> = Promise.resolve();
 
 function setupMermaidZoom(wrapper: HTMLElement) {
   let isDown = false;
@@ -112,53 +131,114 @@ function setupMermaidZoom(wrapper: HTMLElement) {
   );
 }
 
+function getFallbackLabels(): MermaidFallbackLabels | null {
+  const container = document.querySelector<HTMLElement>("[data-mermaid-error][data-mermaid-retry]");
+
+  if (!container) return null;
+
+  const error = container.dataset.mermaidError;
+  const retry = container.dataset.mermaidRetry;
+
+  if (!error || !retry) return null;
+
+  return { error, retry };
+}
+
+function clearMermaidFallback() {
+  document.querySelectorAll(FALLBACK_SELECTOR).forEach((element) => element.remove());
+}
+
+function showMermaidFallback() {
+  if (document.querySelector(FALLBACK_SELECTOR)) return;
+
+  const container = document.querySelector<HTMLElement>("[data-mermaid-error]");
+  const labels = getFallbackLabels();
+
+  if (!container || !labels) return;
+
+  const fallback = document.createElement("div");
+  fallback.className = "mermaid-fallback";
+  fallback.setAttribute("data-mermaid-fallback", "true");
+
+  const message = document.createElement("p");
+  message.className = "mermaid-fallback-message";
+  message.setAttribute("role", "status");
+  message.setAttribute("aria-live", "polite");
+  message.textContent = labels.error;
+
+  const retryButton = document.createElement("button");
+  retryButton.type = "button";
+  retryButton.className = "mermaid-retry";
+  retryButton.textContent = labels.retry;
+  retryButton.addEventListener("click", () => {
+    clearMermaidFallback();
+    scheduleRenderMermaid();
+  });
+
+  fallback.append(message, retryButton);
+
+  const codeBlock = container.querySelector("pre > code.language-mermaid");
+  const anchor = container.querySelector(".mermaid-wrapper") ?? codeBlock?.parentElement;
+
+  if (anchor?.parentElement) {
+    anchor.parentElement.insertBefore(fallback, anchor);
+  } else {
+    container.prepend(fallback);
+  }
+}
+
 async function renderMermaid() {
   const codeBlocks = document.querySelectorAll("pre > code.language-mermaid");
   const diagrams = document.querySelectorAll(".mermaid");
 
   if (!shouldLoadMermaid(codeBlocks.length, diagrams.length)) return;
 
-  const mermaid = await loadMermaid();
+  try {
+    const mermaid = await loadMermaid();
 
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: document.documentElement.classList.contains("dark") ? "dark" : "neutral",
-    fontFamily: "JetBrains Mono, monospace",
-    securityLevel: "loose",
-    flowchart: { useMaxWidth: false, htmlLabels: true },
-    er: { useMaxWidth: false },
-    sequence: { useMaxWidth: false },
-  });
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: document.documentElement.classList.contains("dark") ? "dark" : "neutral",
+      fontFamily: "JetBrains Mono, monospace",
+      securityLevel: "loose",
+      flowchart: { useMaxWidth: false, htmlLabels: true },
+      er: { useMaxWidth: false },
+      sequence: { useMaxWidth: false },
+    });
 
-  for (const code of codeBlocks) {
-    const pre = code.parentElement;
+    for (const code of codeBlocks) {
+      const pre = code.parentElement;
 
-    if (!pre || pre.getAttribute("data-mermaid-processed")) {
-      continue;
+      if (!pre || pre.getAttribute("data-mermaid-processed")) {
+        continue;
+      }
+
+      const content = code.textContent;
+      const div = document.createElement("div");
+      div.className =
+        "mermaid-wrapper :uno: cursor-grab active:cursor-grabbing overflow-auto my-12 border border-border/20 rounded-xl bg-white/5 backdrop-blur-sm p-4";
+
+      const inner = document.createElement("div");
+      inner.className = "mermaid flex justify-center min-w-max origin-center py-8";
+      inner.style.transform = "scale(1.1)";
+      inner.textContent = content ?? "";
+
+      div.appendChild(inner);
+      pre.parentElement?.replaceChild(div, pre);
+      pre.setAttribute("data-mermaid-processed", "true");
     }
 
-    const content = code.textContent;
-    const div = document.createElement("div");
-    div.className =
-      "mermaid-wrapper :uno: cursor-grab active:cursor-grabbing overflow-auto my-12 border border-border/20 rounded-xl bg-white/5 backdrop-blur-sm p-4";
+    await mermaid.run();
 
-    const inner = document.createElement("div");
-    inner.className = "mermaid flex justify-center min-w-max origin-center py-8";
-    inner.style.transform = "scale(1.1)";
-    inner.textContent = content ?? "";
+    const wrappers = document.querySelectorAll<HTMLElement>(
+      ".mermaid-wrapper:not([data-zoom-initialized])",
+    );
 
-    div.appendChild(inner);
-    pre.parentElement?.replaceChild(div, pre);
-    pre.setAttribute("data-mermaid-processed", "true");
+    wrappers.forEach((wrapper) => setupMermaidZoom(wrapper));
+    clearMermaidFallback();
+  } catch {
+    showMermaidFallback();
   }
-
-  await mermaid.run();
-
-  const wrappers = document.querySelectorAll<HTMLElement>(
-    ".mermaid-wrapper:not([data-zoom-initialized])",
-  );
-
-  wrappers.forEach((wrapper) => setupMermaidZoom(wrapper));
 }
 
 function scheduleRenderMermaid() {

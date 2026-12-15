@@ -163,7 +163,9 @@
     "description": "Nơi chia sẻ những câu chuyện về nghệ thuật, công nghệ và hành trình của Hope Art.",
     "readMore": "Đọc tiếp",
     "back": "Quay lại",
-    "minRead": "phút đọc"
+    "minRead": "phút đọc",
+    "mermaidError": "Không thể tải sơ đồ. Bạn vẫn có thể đọc trang và thử lại.",
+    "mermaidRetry": "Tải lại sơ đồ"
   },
   "404": {
     "title": "404 - Không tìm thấy",

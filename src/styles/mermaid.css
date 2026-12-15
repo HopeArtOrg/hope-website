@@ -24,3 +24,15 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.mermaid-fallback {
+  @apply my-8 p-4 flex flex-wrap gap-3 border border-border/50 rounded-xl bg-muted/40 items-center justify-between;
+}
+
+.mermaid-fallback-message {
+  @apply text-sm text-foreground m-0;
+}
+
+.mermaid-retry {
+  @apply px-3 py-1.5 border border-muted-foreground/80 rounded-sm bg-background text-sm text-foreground font-medium cursor-pointer transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+}
