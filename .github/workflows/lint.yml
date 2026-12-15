@@ -11,7 +11,7 @@ jobs:
     environment: Build
     steps:
       - name: Checkout repository using git
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Install pnpm
         uses: pnpm/action-setup@v6
