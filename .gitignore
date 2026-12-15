@@ -32,3 +32,4 @@ pnpm-debug.log*
 
 # local tooling cache
 graphify-out/
+.lefthook-local.yml

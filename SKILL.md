@@ -67,7 +67,7 @@ pnpm build         # production static build to dist/, delete dist/ after verifi
 pnpm preview       # preview the production build
 ```
 
-No test script is configured yet. Husky runs `lint-staged` on pre-commit and CI runs `pnpm lint` on pull requests to `main`.
+No test script is configured yet. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint` on pull requests to `main`.
 
 ## Conventions
 

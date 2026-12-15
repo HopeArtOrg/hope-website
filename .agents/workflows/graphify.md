@@ -5,7 +5,7 @@ description: Turn the repository into a navigable knowledge graph and query it f
 
 # Workflow: graphify
 
-Follow the Graphify rule in `AGENTS.md`.
+Follow the graphify rule in `AGENTS.md` and the graphify skill for the full pipeline.
 
 If no path argument is given, use `.` (current directory).
 
