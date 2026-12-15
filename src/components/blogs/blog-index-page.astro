@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 
-import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
+import { getHtmlLang, getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 import BlogLayout from "@/layouts/blog-layout.astro";
 import { groupPostsByYear } from "@/lib/blog";
 
@@ -48,7 +48,7 @@ const yearGroups = groupPostsByYear(allPosts);
         {yearGroups.map(({ year, posts }, index) => (
           <section class="relative">
             {index !== 0 && (
-              <div class="mb-24 opacity-50 flex items-center">
+              <div class="mb-24 opacity-50 flex items-center" aria-hidden="true">
                 <div class="bg-border flex-1 h-px" />
               </div>
             )}
@@ -63,7 +63,7 @@ const yearGroups = groupPostsByYear(allPosts);
                   publishDate={post.data.publishDate}
                   readingTime={post.readingTime}
                   href={getLocalePath(lang, `/blog/${post.id}`)}
-                  lang={lang}
+                  lang={getHtmlLang(lang)}
                   readMoreLabel={t("blog.readMore")}
                   minReadLabel={t("blog.minRead")}
                 />
@@ -83,12 +83,14 @@ const yearGroups = groupPostsByYear(allPosts);
   gsap.registerPlugin(ScrollTrigger);
 
   function initAnimations() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const posts = document.querySelectorAll(".post-entry");
 
     posts.forEach((post) => {
-      gsap.to(post, {
-        opacity: 1,
-        y: 0,
+      gsap.from(post, {
+        opacity: 0,
+        y: 32,
         duration: 1,
         ease: "power3.out",
         scrollTrigger: {

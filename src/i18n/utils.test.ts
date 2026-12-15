@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import { ui } from "./ui";
-import { getLangFromUrl, getLocalePath, isLocale, useTranslations } from "./utils";
+import {
+  formatMessage,
+  getHtmlLang,
+  getLangFromUrl,
+  getLocalePath,
+  getOgLocale,
+  isLocale,
+  useTranslations,
+} from "./utils";
 
 describe("isLocale", () => {
   it("accepts supported locales", () => {
@@ -47,6 +55,36 @@ describe("getLocalePath", () => {
   it("prefixes non-default locale paths", () => {
     expect(getLocalePath("en", "/blog")).toBe("/en/blog");
     expect(getLocalePath("en", "blog")).toBe("/en/blog");
+  });
+});
+
+describe("getHtmlLang", () => {
+  it("maps locales to valid BCP 47 language tags", () => {
+    expect(getHtmlLang("vn")).toBe("vi");
+    expect(getHtmlLang("en")).toBe("en");
+  });
+});
+
+describe("getOgLocale", () => {
+  it("maps locales to Open Graph locale values", () => {
+    expect(getOgLocale("vn")).toBe("vi_VN");
+    expect(getOgLocale("en")).toBe("en_US");
+  });
+});
+
+describe("formatMessage", () => {
+  it("replaces named placeholders", () => {
+    expect(
+      formatMessage("Slide {current} of {total}: {title}", {
+        current: "1",
+        total: "2",
+        title: "Demo",
+      }),
+    ).toBe("Slide 1 of 2: Demo");
+  });
+
+  it("keeps unknown placeholders intact", () => {
+    expect(formatMessage("Hello {name}", {})).toBe("Hello {name}");
   });
 });
 

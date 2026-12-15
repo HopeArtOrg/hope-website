@@ -44,7 +44,9 @@
     >
       <img
         src={image.src}
-        alt=""
+        alt={image.alt}
+        width="400"
+        height="300"
         loading="lazy"
         decoding="async"
         class=":uno: h-full w-full object-cover"

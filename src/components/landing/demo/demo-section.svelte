@@ -15,7 +15,7 @@
   import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
   import { CornerBrackets } from "@/components/ui/corner-brackets";
   import { DefinitionPanel } from "@/components/ui/definition-panel";
-  import { useTranslations } from "@/i18n/utils";
+  import { formatMessage, useTranslations } from "@/i18n/utils";
   import { animateScrollReveal } from "@/lib/animation-utils";
   import { prefersReducedMotion } from "@/lib/utils";
 
@@ -24,6 +24,22 @@
 
   const { lang = "vn" }: DemoSectionProps = $props();
   const t = useTranslations(lang);
+
+  const slideOneLabel = $derived(
+    formatMessage(t("demo.slideLabel"), {
+      current: "1",
+      total: "2",
+      title: t("demo.slideAdversarial"),
+    }),
+  );
+
+  const slideTwoLabel = $derived(
+    formatMessage(t("demo.slideLabel"), {
+      current: "2",
+      total: "2",
+      title: t("demo.slideWatermark"),
+    }),
+  );
 
   let sectionEl = $state<HTMLElement | null>(null);
   let definitionRef = $state<HTMLDivElement | null>(null);
@@ -38,7 +54,7 @@
     if (!sectionEl || !carouselWrapper) return;
 
     if (prefersReducedMotion()) {
-      gsap.set(carouselWrapper, { opacity: 1 });
+      gsap.set(carouselWrapper, { autoAlpha: 1 });
 
       if (definitionRef) gsap.set(definitionRef, { autoAlpha: 1 });
 
@@ -63,7 +79,7 @@
   <DefinitionPanel bind:ref={definitionRef} position="right" class=":uno: font-primary text-right">
     <span class=":uno: text-sm">
       <span class=":uno: text-base font-semibold">l'espoir</span>
-      <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
+      <Icon icon="lucide:star" class=":uno: size-3.5 inline" aria-hidden="true" />
       <br />
       <span class=":uno: text-xs font-mono">/l.ɛs.pwaʁ/</span>
       <br />
@@ -86,14 +102,15 @@
       opts={{ loop: true, align: "center" }}
       setApi={setCarouselApi}
       class="w-full"
-      aria-label="Demo Showcase"
+      aria-label={t("demo.carouselLabel")}
+      aria-roledescription={t("a11y.carouselRole")}
     >
       <CarouselContent>
-        <CarouselItem aria-label="Slide 1 of 2: Adversarial Protection">
+        <CarouselItem aria-label={slideOneLabel} aria-roledescription={t("a11y.slideRole")}>
           <DemoAdversarialSlide {lang} />
         </CarouselItem>
 
-        <CarouselItem aria-label="Slide 2 of 2: Frequency Watermarking">
+        <CarouselItem aria-label={slideTwoLabel} aria-roledescription={t("a11y.slideRole")}>
           <DemoWatermarkSlide {lang} />
         </CarouselItem>
       </CarouselContent>
@@ -101,21 +118,21 @@
       <div class=":uno: mt-8 flex gap-4 items-center justify-center sm:mt-12">
         <button
           type="button"
-          class=":uno: text-muted-foreground border border-border/50 rounded-full inline-flex size-12 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-border disabled:opacity-50 sm:size-10 disabled:pointer-events-none"
+          class=":uno: text-muted-foreground border border-muted-foreground/80 rounded-full inline-flex size-11 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-foreground disabled:opacity-60 disabled:cursor-not-allowed sm:size-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onclick={() => carouselApi?.scrollPrev()}
           disabled={!carouselApi?.canScrollPrev()}
           aria-label={t("demo.prevSlide")}
         >
-          <Icon icon="lucide:arrow-left" class=":uno: size-5 sm:size-4" />
+          <Icon icon="lucide:arrow-left" class=":uno: size-5" aria-hidden="true" />
         </button>
         <button
           type="button"
-          class=":uno: text-muted-foreground border border-border/50 rounded-full inline-flex size-12 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-border disabled:opacity-50 sm:size-10 disabled:pointer-events-none"
+          class=":uno: text-muted-foreground border border-muted-foreground/80 rounded-full inline-flex size-11 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-foreground disabled:opacity-60 disabled:cursor-not-allowed sm:size-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onclick={() => carouselApi?.scrollNext()}
           disabled={!carouselApi?.canScrollNext()}
           aria-label={t("demo.nextSlide")}
         >
-          <Icon icon="lucide:arrow-right" class=":uno: size-5 sm:size-4" />
+          <Icon icon="lucide:arrow-right" class=":uno: size-5" aria-hidden="true" />
         </button>
       </div>
     </Carousel>

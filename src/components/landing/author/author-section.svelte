@@ -14,7 +14,7 @@
   import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
   import { CornerBrackets } from "@/components/ui/corner-brackets";
   import { DefinitionPanel } from "@/components/ui/definition-panel";
-  import { useTranslations } from "@/i18n/utils";
+  import { formatMessage, useTranslations } from "@/i18n/utils";
   import { animateScrollReveal } from "@/lib/animation-utils";
 
   import AuthorSlide from "./author-slide.svelte";
@@ -24,6 +24,14 @@
 
   const haruyuName = $derived(t("author.haruyuName"));
   const noahName = $derived(t("author.noahName"));
+
+  const haruyuSlideLabel = $derived(
+    formatMessage(t("author.slideLabel"), { current: "1", total: "2", name: haruyuName }),
+  );
+
+  const noahSlideLabel = $derived(
+    formatMessage(t("author.slideLabel"), { current: "2", total: "2", name: noahName }),
+  );
 
   let sectionEl = $state<HTMLElement | null>(null);
   let definitionRef = $state<HTMLDivElement | null>(null);
@@ -52,10 +60,10 @@
 >
   <CornerBrackets />
 
-  <DefinitionPanel bind:ref={definitionRef} position="left" vertical class="font-primary">
+  <DefinitionPanel bind:ref={definitionRef} position="left" vertical class=":uno: font-primary">
     <span class=":uno: text-sm text-right">
       Hi vọng
-      <Icon icon="lucide:star" class=":uno: size-3.5 inline" />
+      <Icon icon="lucide:star" class=":uno: size-3.5 inline" aria-hidden="true" />
       <br />
       <span class=":uno: font-mono">/hi vɔŋ/</span>
       <br />
@@ -76,15 +84,16 @@
       opts={{ loop: true, align: "center" }}
       setApi={setCarouselApi}
       class="w-full"
-      aria-label="Authors Showcase"
+      aria-label={t("author.carouselLabel")}
+      aria-roledescription={t("a11y.carouselRole")}
     >
       <CarouselContent>
-        <CarouselItem aria-label="Slide 1 of 2: {haruyuName}">
+        <CarouselItem aria-label={haruyuSlideLabel} aria-roledescription={t("a11y.slideRole")}>
           <AuthorSlide {lang} authorKey="haruyu">
             {#snippet frontImage()}
               <enhanced:img
                 src="./assets/haru-1.jpg"
-                alt={haruyuName}
+                alt={formatMessage(t("author.photoAlt"), { name: haruyuName })}
                 loading="lazy"
                 decoding="async"
                 class=":uno: h-full w-full object-cover"
@@ -93,7 +102,7 @@
             {#snippet backImage()}
               <enhanced:img
                 src="./assets/haru-2.jpg"
-                alt={haruyuName}
+                alt={formatMessage(t("author.photoAltBack"), { name: haruyuName })}
                 loading="lazy"
                 decoding="async"
                 class=":uno: h-full w-full object-cover"
@@ -102,12 +111,12 @@
           </AuthorSlide>
         </CarouselItem>
 
-        <CarouselItem aria-label="Slide 2 of 2: {noahName}">
+        <CarouselItem aria-label={noahSlideLabel} aria-roledescription={t("a11y.slideRole")}>
           <AuthorSlide {lang} authorKey="noah">
             {#snippet frontImage()}
               <enhanced:img
                 src="./assets/noah-1.jpg"
-                alt={noahName}
+                alt={formatMessage(t("author.photoAlt"), { name: noahName })}
                 loading="lazy"
                 decoding="async"
                 class=":uno: h-full w-full object-cover"
@@ -116,7 +125,7 @@
             {#snippet backImage()}
               <enhanced:img
                 src="./assets/noah-2.jpg"
-                alt={noahName}
+                alt={formatMessage(t("author.photoAltBack"), { name: noahName })}
                 loading="lazy"
                 decoding="async"
                 class=":uno: h-full w-full object-cover"
@@ -129,21 +138,21 @@
       <div class=":uno: mt-8 flex gap-4 items-center justify-center sm:mt-12">
         <button
           type="button"
-          class=":uno: text-muted-foreground border border-border/50 rounded-full inline-flex size-12 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-border disabled:opacity-50 sm:size-10 disabled:pointer-events-none"
+          class=":uno: text-muted-foreground border border-muted-foreground/80 rounded-full inline-flex size-11 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-foreground disabled:opacity-60 disabled:cursor-not-allowed sm:size-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onclick={() => carouselApi?.scrollPrev()}
           disabled={!carouselApi?.canScrollPrev()}
           aria-label={t("author.prevSlide")}
         >
-          <Icon icon="lucide:arrow-left" class=":uno: size-5 sm:size-4" />
+          <Icon icon="lucide:arrow-left" class=":uno: size-5" aria-hidden="true" />
         </button>
         <button
           type="button"
-          class=":uno: text-muted-foreground border border-border/50 rounded-full inline-flex size-12 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-border disabled:opacity-50 sm:size-10 disabled:pointer-events-none"
+          class=":uno: text-muted-foreground border border-muted-foreground/80 rounded-full inline-flex size-11 cursor-pointer transition-colors duration-200 items-center justify-center hover:text-foreground hover:border-foreground disabled:opacity-60 disabled:cursor-not-allowed sm:size-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           onclick={() => carouselApi?.scrollNext()}
           disabled={!carouselApi?.canScrollNext()}
           aria-label={t("author.nextSlide")}
         >
-          <Icon icon="lucide:arrow-right" class=":uno: size-5 sm:size-4" />
+          <Icon icon="lucide:arrow-right" class=":uno: size-5" aria-hidden="true" />
         </button>
       </div>
     </Carousel>

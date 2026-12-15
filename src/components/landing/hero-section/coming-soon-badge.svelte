@@ -17,9 +17,9 @@
 
 <div class=":uno: text-sm text-muted-foreground mt-8 flex gap-2 items-center sm:text-base sm:mt-12">
   <span>{t("hero.comingSoon")}</span>
-  <Icon icon="cib:apple" class=":uno: size-4 sm:size-5" />
+  <Icon icon="cib:apple" class=":uno: size-4 sm:size-5" aria-hidden="true" />
   <span>iOS</span>
-  <span class=":uno: text-border">/</span>
-  <Icon icon="cib:android" class=":uno: size-4 sm:size-5" />
+  <span class=":uno: text-border" aria-hidden="true">/</span>
+  <Icon icon="cib:android" class=":uno: size-4 sm:size-5" aria-hidden="true" />
   <span>Android</span>
 </div>

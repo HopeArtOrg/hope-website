@@ -94,21 +94,22 @@
           <span
             class=":uno: rounded-full size-2 inline-block"
             style="background-color: {method.color};"
+            aria-hidden="true"
           ></span>
           {method.name}
         </span>
       {/each}
     </div>
-    <p class=":uno: text-xs text-muted-foreground/50 mt-3 sm:text-sm sm:mt-4">
+    <p class=":uno: text-xs text-muted-foreground mt-3 sm:text-sm sm:mt-4">
       {t("demo.courtesy")}
       <a
         href="https://vgen.co/iceyDh"
         target="_blank"
         rel="noopener noreferrer"
-        class=":uno: underline decoration-muted-foreground/30 underline-offset-2 transition-colors duration-200 hover:text-muted-foreground hover:decoration-muted-foreground/60"
+        class=":uno: underline decoration-muted-foreground underline-offset-2 rounded-sm transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         Haruyu Sato
-        <span class=":uno: sr-only">(opens in a new tab)</span>
+        <span class=":uno: sr-only">({t("a11y.opensInNewTab")})</span>
       </a>
     </p>
   </div>
@@ -122,6 +123,7 @@
     />
 
     <DemoTriggerButton
+      label={t("demo.cycleImages")}
       onclick={handleTrigger}
       bind:explosionContainerRef={explosionContainer}
       bind:triggerBtnRef={triggerBtnEl}

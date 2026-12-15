@@ -35,25 +35,26 @@
   );
 </script>
 
-<article class="post-entry opacity-0 translate-y-8 relative group">
+<article class="post-entry relative group">
   <a
     {href}
-    class="post-link p-4 rounded-xl block transition-all duration-300 relative -mx-4 sm:p-8 hover:bg-primary/5 sm:-mx-8"
+    class="post-link p-4 rounded-xl block transition-all duration-300 relative -mx-4 sm:p-8 hover:bg-primary/5 sm:-mx-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
   >
     <div
-      class=":uno: text-muted-foreground/40 transition-all duration-300 right-6 top-6 absolute group-hover:text-primary group-hover:translate-x-1 sm:right-10 sm:top-10 group-hover:-translate-y-1"
+      class=":uno: text-muted-foreground transition-all duration-300 right-6 top-6 absolute group-hover:text-primary group-hover:translate-x-1 sm:right-10 sm:top-10 group-hover:-translate-y-1"
+      aria-hidden="true"
     >
-      <Icon icon="lucide:arrow-up-right" class="h-8 w-8" />
+      <Icon icon="lucide:arrow-up-right" class=":uno: h-8 w-8" />
     </div>
 
     <div class=":uno: flex flex-col gap-4">
       <div
-        class=":uno: text-xs text-muted-foreground/60 tracking-widest font-medium flex gap-4 uppercase items-center"
+        class=":uno: text-xs text-muted-foreground tracking-widest font-medium flex gap-4 uppercase items-center"
       >
         <time datetime={publishDate.toISOString()}>
           {formattedDate}
         </time>
-        <span class=":uno: rounded-full bg-border h-1 w-1"></span>
+        <span class=":uno: rounded-full bg-border h-1 w-1" aria-hidden="true"></span>
         <span>
           {readingTime}
           {minReadLabel}
@@ -64,7 +65,7 @@
         {title}
       </h2>
 
-      <p class=":uno: text-lg text-muted-foreground/80 leading-relaxed max-w-2xl">
+      <p class=":uno: text-lg text-muted-foreground leading-relaxed max-w-2xl">
         {description}
       </p>
 

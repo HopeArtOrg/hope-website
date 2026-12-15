@@ -4,13 +4,11 @@ description: "A rigorous exploration of DWT, DCT, and SVD blind watermarking alg
 publishDate: 2026-07-11
 ---
 
-# Invisible Signatures: Blind Watermarking
-
 While adversarial cloaking tools like Glaze and Nightshade defend against style hijacking by shifting features in the latent space, creators also require a mechanism to prove ownership of their work after it has been distributed. Conventional watermarks—such as visible stamps or simple metadata headers—are easily removed via cropping, compression, or screenshotting.
 
-To solve this, **Hope** implements a robust, invisible frequency-domain watermarking pipeline. This approach embeds ownership signatures directly into the mathematical structure of the image, making the watermark indestructible under normal modifications.
+To solve this, **Hope** implements a robust, invisible frequency-domain watermarking pipeline. This approach embeds ownership signatures directly into the mathematical structure of the image, making the watermark more resistant to many normal modifications.
 
-### The Mathematics of Blind Watermarking
+## The Mathematics of Blind Watermarking
 
 The watermarking algorithm utilizes three fundamental mathematical transformations in sequence: the **Discrete Wavelet Transform (DWT)**, the **Discrete Cosine Transform (DCT)**, and **Singular Value Decomposition (SVD)**.
 
@@ -31,7 +29,7 @@ graph TD
     end
 ```
 
-#### 1. Discrete Wavelet Transform (DWT)
+### 1. Discrete Wavelet Transform (DWT)
 
 DWT decomposes the 2D image into four frequency sub-bands, splitting high-frequency details from low-frequency approximations:
 
@@ -45,7 +43,7 @@ $$
 
 Hope embeds watermarks within the mid-frequency sub-bands ($LH$ or $HL$). This ensures the watermark is invisible (avoiding the highly visible $LL$ band) yet remains resilient to attacks (avoiding the high-frequency $HH$ band, which is easily destroyed by compression).
 
-#### 2. Discrete Cosine Transform (DCT)
+### 2. Discrete Cosine Transform (DCT)
 
 The selected sub-band is divided into blocks (e.g., $4 \times 4$ or $8 \times 8$), and DCT is applied to each block:
 
@@ -55,7 +53,7 @@ $$
 
 DCT concentrates the signal energy into the low-frequency coefficients of the block, matching the compression profiles used by standards like JPEG.
 
-#### 3. Singular Value Decomposition (SVD)
+### 3. Singular Value Decomposition (SVD)
 
 SVD is applied to the DCT coefficients of each block. SVD decomposes a matrix into rotation and scaling components:
 
@@ -71,7 +69,7 @@ $$
 
 The singular values $\sigma_i$ represent the core structural energy of the block. Because singular values are highly stable under geometric perturbations, modifying them provides maximum robustness against scaling, cropping, and rotation.
 
-#### 4. Embedding and Reconstruction
+### 4. Embedding and Reconstruction
 
 The watermark bits $W$ are embedded by modifying the singular values with strength factor $\alpha$:
 
@@ -99,7 +97,7 @@ graph TD
 
 ---
 
-### Rust Implementation and Client Integration
+## Rust Implementation and Client Integration
 
 To enable fast, client-side watermarking on creators' machines without relying on Python runtimes, the Hope application optimizes matrix transformations by replacing slow interpreters with compiled native code.
 
@@ -111,7 +109,7 @@ Key architectural optimizations in our Rust implementation include:
 
 ---
 
-### Credits and Open Source Contributions
+## Credits and Open Source Contributions
 
 This feature is made possible thanks to the following open-source projects and their developers:
 

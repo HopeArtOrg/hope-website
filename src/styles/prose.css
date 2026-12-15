@@ -14,7 +14,10 @@
 }
 
 .prose-zen a {
-  @apply text-primary hover:text-primary/80 underline underline-offset-4 decoration-primary/30 transition-all duration-200;
+  @apply text-primary hover:text-foreground underline underline-offset-4 decoration-primary/80 hover:decoration-foreground transition-all duration-200;
+}
+.prose-zen a:focus-visible {
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background rounded-sm;
 }
 
 .prose-zen code {
@@ -30,7 +33,7 @@
 }
 
 .prose-zen blockquote {
-  @apply border-l-4 border-primary/40 pl-8 italic text-muted-foreground/80 my-10 text-xl font-light;
+  @apply border-l-4 border-primary/40 pl-8 italic text-muted-foreground my-10 text-xl font-light;
 }
 
 .prose-zen ul,
@@ -51,7 +54,7 @@
 }
 
 .prose-zen td {
-  @apply p-4 border-b border-border/30 text-muted-foreground/90 leading-relaxed;
+  @apply p-4 border-b border-border/30 text-muted-foreground leading-relaxed;
 }
 
 .prose-zen tr:last-child td {

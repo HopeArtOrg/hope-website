@@ -7,43 +7,64 @@
     "about": "Về chúng tôi",
     "demo": "Demo",
     "skipToContent": "Chuyển đến nội dung chính",
-    "author": "Tác giả"
+    "author": "Tác giả",
+    "menuOpen": "Mở menu",
+    "menuClose": "Đóng",
+    "navigationLabel": "Điều hướng",
+    "primaryLabel": "Điều hướng chính"
   },
   "site": {
     "title": "Hope Art",
-    "description": "Hope:Re - Công cụ phòng chống đánh cắp chất xám nghệ thuật hiệu quả, gọn nhẹ"
+    "description": "Hope:Re - Công cụ mã nguồn mở miễn phí, gọn nhẹ để thêm chữ ký ẩn và nhiễu đối kháng vào tác phẩm nghệ thuật"
   },
   "hero": {
     "description": "Người bạn nhỏ của những tâm hồn nghệ thuật",
     "download": "Tải xuống",
     "downloadFor": "Tải xuống cho",
     "github": "Xem trên GitHub",
-    "comingSoon": "Sắp ra mắt trên"
+    "comingSoon": "Sắp ra mắt trên",
+    "moreDownloads": "Tùy chọn tải xuống khác",
+    "scrollDown": "Cuộn xuống phần tiếp theo"
   },
   "theme": {
     "light": "Sáng",
     "dark": "Tối",
-    "system": "Hệ thống"
+    "system": "Hệ thống",
+    "toggle": "Chuyển đổi giao diện sáng tối",
+    "label": "Giao diện"
+  },
+  "language": {
+    "label": "Ngôn ngữ"
+  },
+  "a11y": {
+    "opensInNewTab": "mở trong thẻ mới",
+    "carouselRole": "băng chuyền",
+    "slideRole": "trang"
   },
   "about": {
     "heading": "Hope:Re là gì?",
-    "description1": "Hope:Re là một <strong>công cụ mã nguồn mở miễn phí</strong> giúp bảo vệ tranh vẽ của bạn khỏi bị quét dữ liệu, huấn luyện AI hoặc sao chép phong cách trái phép.",
-    "description2": "Nói một cách đơn giản, ứng dụng sẽ thêm <strong>những thay đổi vô hình</strong> (nhiễu đối kháng) và một <strong>chữ ký ẩn</strong> chống cắt xén/nén ảnh (qua <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-foreground transition-colors\">blind_watermark</a>) vào tranh vẽ. Điều này giúp giữ an toàn cho phong cách vẽ của bạn và bảo vệ quyền sở hữu của bạn một cách dễ dàng nhất.",
+    "description1": "Hope:Re là một <strong>công cụ mã nguồn mở miễn phí</strong> giúp bảo vệ tranh vẽ của bạn khỏi bị thu thập dữ liệu, huấn luyện AI hoặc sao chép trái phép.",
+    "description2": "Nói một cách đơn giản, ứng dụng sẽ thêm <strong>những thay đổi vô hình</strong> (nhiễu đối kháng) và một <strong>chữ ký ẩn</strong> (qua <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm\">blind_watermark<span class=\"sr-only\"> (mở trong thẻ mới)</span></a>) vào tranh vẽ. Các kỹ thuật này giúp tăng khó khăn cho việc sao chép phong cách và thu thập dữ liệu trái phép, đồng thời hỗ trợ việc chứng minh quyền sở hữu sau một số chỉnh sửa, dù không có phương pháp bảo vệ nào đảm bảo tuyệt đối.",
     "cta": "Tìm hiểu thêm",
-    "screenshot": "Ảnh chụp màn hình ứng dụng Hope:Re"
+    "screenshot": "Ảnh chụp màn hình ứng dụng Hope:Re",
+    "cycleScreenshots": "Xoay vòng ảnh chụp màn hình ứng dụng",
+    "screenshotAlt1": "Giao diện ứng dụng Hope:Re với các điều khiển bảo vệ ảnh",
+    "screenshotAlt2": "Giao diện ứng dụng Hope:Re với phần cài đặt bảo vệ",
+    "screenshotAlt3": "Giao diện ứng dụng Hope:Re với bản xem trước ảnh",
+    "starButton": "Tạo hiệu ứng ngôi sao"
   },
   "messageAnimation": {
     "label": "Thông điệp từ Hope Art"
   },
   "demo": {
     "heading": "Hoạt động ra sao?",
-    "description": "Hope:Re tích hợp các thuật toán từ <strong>The Glaze Project</strong> (Glaze, Nightshade và Noise) để phủ một lớp bảo vệ vô hình lên tranh.<br /><br />Lớp nhiễu này vô hiệu hóa tính năng img2img, ngăn các mô hình AI sao chép hoặc học phong cách nghệ thuật của bạn.",
+    "description": "Hope:Re tích hợp các thuật toán từ <strong>The Glaze Project</strong> (Glaze, Nightshade và Noise) để phủ một lớp nhiễu vô hình lên tranh.<br /><br />Lớp nhiễu này nhằm gây khó khăn cho tính năng img2img và khiến các mô hình AI khó sao chép hoặc học phong cách nghệ thuật của bạn hơn. Không có công cụ nào đảm bảo bảo vệ tuyệt đối.",
     "courtesy": "Tài sản của",
     "watermarkHeading": "Hoạt động ra sao?",
-    "watermarkDescription": "Hope:Re nhúng một <strong>chữ kí ẩn</strong> vào sâu trong phổ tần số của ảnh (hỗ trợ bởi <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline\">blind_watermark</a>).<br /><br />Khác với dấu mờ thông thường, chữ kí này <strong>không thể bị phá hủy</strong>—vẫn trích xuất được ngay cả khi ảnh bị cắt xén, nén mạnh hoặc chụp màn hình.",
+    "watermarkDescription": "Hope:Re nhúng một <strong>chữ ký ẩn</strong> vào phổ tần số của ảnh (hỗ trợ bởi <a href=\"https://github.com/guofei9987/blind_watermark\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm\">blind_watermark<span class=\"sr-only\"> (mở trong thẻ mới)</span></a>).<br /><br />Khác với dấu mờ hiển thị, chữ ký ẩn này nhằm hỗ trợ khôi phục thông tin sở hữu sau một số chỉnh sửa như cắt xén hoặc nén ảnh. Khả năng khôi phục phụ thuộc vào từng ảnh và thao tác chỉnh sửa.",
     "watermarkLabel": "Đã bảo vệ",
     "originalLabel": "Ảnh gốc",
-    "triggerEmbed": "Nhúng chữ kí ẩn",
+    "triggerEmbed": "Nhúng chữ ký ẩn",
     "triggerExtract": "Trích xuất chữ ký",
     "triggerDistort": "Thử phá hủy ảnh",
     "triggerReset": "Thử lại từ đầu",
@@ -53,7 +74,39 @@
     "watermarkMethodDct": "DCT (Cosin)",
     "watermarkMethodSvd": "SVD (Phân tích giá trị)",
     "prevSlide": "Slide trước",
-    "nextSlide": "Slide sau"
+    "nextSlide": "Slide sau",
+    "carouselLabel": "Demo bảo vệ tương tác",
+    "slideLabel": "Trang {current}/{total}: {title}",
+    "slideAdversarial": "Bảo vệ đối kháng",
+    "slideWatermark": "Chữ ký ẩn miền tần số",
+    "imageAlt1": "Tác phẩm mẫu 1 trong phần demo bảo vệ đối kháng",
+    "imageAlt2": "Tác phẩm mẫu 2 trong phần demo bảo vệ đối kháng",
+    "imageAlt3": "Tác phẩm mẫu 3 trong phần demo bảo vệ đối kháng",
+    "imageAlt4": "Tác phẩm mẫu 4 trong phần demo bảo vệ đối kháng",
+    "imageAlt5": "Tác phẩm mẫu 5 trong phần demo bảo vệ đối kháng",
+    "imageAlt6": "Tác phẩm mẫu 6 trong phần demo bảo vệ đối kháng",
+    "watermarkImageAlt": "Tác phẩm mẫu dùng trong phần demo chữ ký ẩn miền tần số",
+    "cycleImages": "Chuyển ảnh demo",
+    "attackedLabel": "Ảnh đã chỉnh sửa",
+    "spectrumTitle": "Đang biến đổi phổ tần số",
+    "spectrumSubtitle": "Đang nhúng chữ ký ẩn vào tần số",
+    "embeddedLabel": "Đã nhúng chữ ký ẩn (khó thấy bằng mắt)",
+    "croppedLabel": "Đã cắt và nén (mô phỏng)",
+    "bandLl": "LL (Tần số thấp)",
+    "bandLh": "LH (Ngang)",
+    "bandHl": "HL (Dọc)",
+    "bandHh": "HH (Nhiễu chéo)",
+    "scanLine1": "[HỆ THỐNG] Đang quét phổ tần số...",
+    "scanLine2": "[DWT/DCT] Đang trích xuất hệ số...",
+    "scanFound": "Đã tìm thấy chữ ký: \"© Haruyu Sato - Đã xác thực\"",
+    "scanDemoNote": "[Kết quả mô phỏng]",
+    "statusRegionLabel": "Trạng thái demo chữ ký ẩn",
+    "statusIdle": "Trạng thái demo: ảnh gốc",
+    "statusEmbedding": "Trạng thái demo: đang nhúng chữ ký ẩn",
+    "statusWatermarked": "Trạng thái demo: đã nhúng chữ ký ẩn",
+    "statusDistorted": "Trạng thái demo: ảnh đã cắt và nén",
+    "statusExtracting": "Trạng thái demo: đang trích xuất chữ ký ẩn",
+    "statusExtracted": "Trạng thái demo: đã tìm thấy chữ ký trong phần mô phỏng này"
   },
   "author": {
     "heading": "Tác giả",
@@ -66,21 +119,43 @@
     "facebook": "Facebook",
     "portfolio": "Trang cá nhân",
     "prevSlide": "Tác giả trước",
-    "nextSlide": "Tác giả sau"
+    "nextSlide": "Tác giả sau",
+    "carouselLabel": "Hồ sơ tác giả",
+    "slideLabel": "Trang {current}/{total}: {name}",
+    "photoAlt": "Chân dung {name}",
+    "photoAltBack": "Ảnh khác của {name}",
+    "shufflePhotos": "Đổi ảnh của {name}",
+    "revealEffects": "Hiệu ứng cho {name}"
   },
   "footer": {
     "license": "Phát hành theo",
     "email": "Email",
     "terms": "Điều khoản Dịch vụ",
     "privacy": "Chính sách Bảo mật",
+    "cookiePolicy": "Chính sách Cookie",
+    "refundPolicy": "Chính sách Hoàn tiền",
+    "cookiePreferences": "Tùy chọn cookie",
     "miscellaneous": "Tổng hợp",
     "blog": "Bài viết",
     "sitemap": "Sơ đồ trang",
     "rss": "Nguồn RSS",
     "feedback": "Góp ý",
+    "githubLabel": "Trang web Hope trên GitHub",
     "bannerText": "Được viết với tình yêu dành cho nhân loại.",
     "bannerCta": "Ủng hộ",
     "bannerCtaLink": "https://cnct-collective.carrd.co/"
+  },
+  "consent": {
+    "bannerHeading": "Phân tích và quyền riêng tư",
+    "bannerText": "Chúng tôi chỉ dùng GoatCounter (tùy chọn) khi bạn đồng ý. Công cụ này không đặt cookie và chỉ ghi nhận lượt xem trang dạng tổng hợp. Bạn có thể thay đổi lựa chọn bất cứ lúc nào tại Tùy chọn cookie ở chân trang.",
+    "accept": "Chấp nhận phân tích",
+    "reject": "Từ chối không thiết yếu",
+    "preferencesHeading": "Tùy chọn cookie",
+    "preferencesText": "GoatCounter chỉ được tải sau khi bạn đồng ý. Bạn có thể rút lại sự đồng ý bất cứ lúc nào.",
+    "currentAccepted": "Phân tích hiện đang được chấp nhận trên trình duyệt này.",
+    "currentRejected": "Phân tích hiện đang bị từ chối trên trình duyệt này.",
+    "close": "Đóng",
+    "cookiePolicyLink": "Đọc Chính sách Cookie"
   },
   "blog": {
     "heading": "Bài viết",

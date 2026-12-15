@@ -11,24 +11,80 @@ import { getLangFromUrl, getLocalePath, useTranslations } from "@/i18n/utils";
 
 import BlogLayout from "./blog-layout.astro";
 
-type Props = {
-  title: string;
-  description: string;
-  pubDate: string;
-  readingTime?: string;
+type Frontmatter = {
+  title?: string;
+  description?: string;
+  publishDate?: string | Date;
+  pubDate?: string | Date;
   ogImage?: string;
 };
 
-const { title, description, pubDate, readingTime, ogImage } = Astro.props;
+type Props = {
+  title?: string;
+  description?: string;
+  pubDate?: string | Date;
+  pubDateIso?: string;
+  readingTime?: string;
+  ogImage?: string;
+  frontmatter?: Frontmatter;
+};
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const frontmatter = Astro.props.frontmatter;
+
+const title = Astro.props.title ?? frontmatter?.title ?? t("site.title");
+const description = Astro.props.description ?? frontmatter?.description ?? t("site.description");
+const dateValue = Astro.props.pubDate ?? frontmatter?.publishDate ?? frontmatter?.pubDate;
+const readingTime = Astro.props.readingTime;
+const ogImage = Astro.props.ogImage ?? frontmatter?.ogImage;
+
+function formatDisplayDate(value: string | Date | undefined): string {
+  if (!value) return "";
+
+  if (value instanceof Date) {
+    return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "vi-VN", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(value);
+  }
+
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+    const date = new Date(value);
+
+    if (!Number.isNaN(date.getTime())) return formatDisplayDate(date);
+  }
+
+  return value;
+}
+
+function formatIsoDate(value: string | Date | undefined): string | undefined {
+  if (!value) return undefined;
+
+  if (value instanceof Date) {
+    return value.toISOString().slice(0, 10);
+  }
+
+  if (/^\d{4}-\d{2}-\d{2}/.test(value)) {
+    const date = new Date(value);
+
+    if (!Number.isNaN(date.getTime())) return date.toISOString().slice(0, 10);
+  }
+
+  return undefined;
+}
+
+const pubDate = formatDisplayDate(dateValue);
+const pubDateIso = Astro.props.pubDateIso ?? formatIsoDate(dateValue);
 ---
 
 <BlogLayout {title} {description} {ogImage} bodyClass="bg-transparent">
   <div class=":uno: flex flex-col min-h-screen relative">
     <canvas
       id="aurora-canvas"
+      aria-hidden="true"
       class=":uno: hidden pointer-events-none inset-0 fixed z-[-1] overflow-hidden md:block"
       style="opacity: 0"
     ></canvas>
@@ -45,6 +101,7 @@ const t = useTranslations(lang);
         <Icon
           name="lucide:undo-2"
           class=":uno: size-4 transition-transform duration-300 group-hover:-translate-x-1"
+          aria-hidden="true"
         />
         {t("blog.back")}
       </Button>
@@ -60,10 +117,12 @@ const t = useTranslations(lang);
             {title}
           </h1>
           <div class=":uno: text-xs text-muted-foreground tracking-widest font-mono flex flex-wrap gap-3 uppercase items-center justify-center md:text-sm md:gap-4">
-            <time datetime={pubDate}>{pubDate}</time>
+            <time datetime={pubDateIso}>{pubDate}</time>
             {readingTime && (
               <>
-                <span class=":uno: opacity-30">•</span>
+                <span class=":uno: opacity-30" aria-hidden="true">
+                  •
+                </span>
                 <span>{readingTime}</span>
               </>
             )}

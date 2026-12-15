@@ -26,6 +26,7 @@ const formattedDate = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "vi-VN",
   title={entry.data.title}
   description={entry.data.description}
   pubDate={formattedDate}
+  pubDateIso={entry.data.publishDate.toISOString().slice(0, 10)}
   readingTime={`${remarkPluginFrontmatter.readingTimeInMin} ${t("blog.minRead")}`}
   ogImage={getLocalePath(lang, `/blog/${entry.id}/og.png`)}
 >

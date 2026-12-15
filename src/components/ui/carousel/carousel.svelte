@@ -92,6 +92,7 @@
   class={cn(":uno: relative", className)}
   role="region"
   aria-roledescription="carousel"
+  onkeydown={handleKeyDown}
   {...restProps}
 >
   {@render children?.()}
