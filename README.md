@@ -13,7 +13,7 @@ This repository contains the source code for the official landing and download s
 
 The site is built with a focus on performance, minimalism, and a Zen-inspired design aesthetic.
 
-- **Framework:** Astro 6 (Static Site Generation)
+- **Framework:** Astro 7 (Static Site Generation)
 - **UI Components:** Svelte 5 (Runes)
 - **Styling:** UnoCSS with Wind4 preset and custom Zen theme
 - **Animations:** GSAP with ScrollTrigger
