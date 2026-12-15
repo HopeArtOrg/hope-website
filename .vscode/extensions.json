@@ -1,9 +1,0 @@
-{
-  "recommendations": [
-    "astro-build.astro-vscode",
-    "svelte.svelte-vscode",
-    "antfu.unocss",
-    "oxc.oxc-vscode"
-  ],
-  "unwantedRecommendations": ["dbaeumer.vscode-eslint"]
-}
