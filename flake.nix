@@ -60,6 +60,32 @@
               cp -r bin include lib share "$out/"
             '';
           };
+          pnpm = p.stdenvNoCC.mkDerivation rec {
+            pname = "pnpm";
+            version = "12.29.0";
+            src = p.fetchurl {
+              url = "https://registry.npmjs.org/@pnpm/exe.${archivePlatform}/-/exe.${archivePlatform}-${version}.tgz";
+              hash =
+                {
+                  darwin-arm64 = "sha512-TORKHG9GItCv7/14kQ6zZXSn/bygexOmhQGQnGHNVMjOZnIGO//3tgyXFJGYUhsVCst9F3JllzvWfFikxpE9HA==";
+                  darwin-x64 = "sha512-/zm+wzVr5L3KUXobSRf7o2XKKxwF4wuD+b0XiuvvU2vRvRi8QsBgDr1YBkZekaHzl879Rnmqa1KJOxcriby0eA==";
+                  linux-arm64 = "sha512-tejnXtwjwGTI/vmQU5oX5ixkL0EWtLh0Hdi2o+ULaMNxMHMX4nYmV6WXOI4btYxHpC1bz3vx9XhVl4urDg5I3g==";
+                  linux-arm64-musl = "sha512-QLxTQdIv48YhEDVpqjjWPO1DHOalo0mHKf64yxwFpItf0M1oJS9+DdGj2OKB6g65ZIB9RAsImV4rOl66Zm/VqQ==";
+                  linux-x64 = "sha512-mDruKCmsGUqjfdPn8UuE8f/AyzOnM4jOOcV+biMlUwTZ2JnmZJ2z0Jn0aszNxaMiBR7np8qKvUq+hp+zHYbTQQ==";
+                  linux-x64-musl = "sha512-zUBAx9QItglXuR1ds6BYCNi/K+jYzIshfOUZca8wrbarVv9l6dsck7YDTV5Lu/I5slG5+N83wo7txij9azzdnQ==";
+                }.${
+                  archivePlatform
+                };
+            };
+            nativeBuildInputs = [p.makeWrapper] ++ patchHooks;
+            buildInputs = runtimeLibraries;
+            installPhase = ''
+              install -Dm755 pnpm "$out/bin/pnpm"
+              ln -s pnpm "$out/bin/pn"
+              makeWrapper "$out/bin/pnpm" "$out/bin/pnpx" --add-flag dlx
+              ln -s pnpx "$out/bin/pnx"
+            '';
+          };
         in
           with p; [
             nodejs
