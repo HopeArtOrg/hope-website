@@ -1,222 +1,159 @@
-# AGENTS.md
+# Hope Website Agent Guide
 
-Guidelines for AI coding agents operating in this repository.
+Download site, development blog, and guides for the [Hope](https://github.com/HopeArtOrg/hope-re) application.
 
-## Project Overview
+| Layer     | Stack                                                                                                    |
+| --------- | -------------------------------------------------------------------------------------------------------- |
+| Framework | Astro ^7.1.3, `@astrojs/svelte`, `@astrojs/mdx`, `@astrojs/rss`, `astro-icon`                            |
+| UI        | Svelte 5 runes, `bits-ui`, `tailwind-variants`, `@iconify/svelte`, `astro-icon`                          |
+| Styling   | UnoCSS ^66.7.5 with `presetWind4`, `presetShadcn` zen theme, `presetWebFonts`, `transformerCompileClass` |
+| Animation | GSAP ^3.15.0 with ScrollTrigger                                                                          |
+| Media     | `takumi-js` ^2.5.0 OG image responses, Shiki code highlighting, KaTeX math, Mermaid                      |
+| Hosting   | Static output for GitHub Pages only, no SSR                                                              |
+| i18n      | Astro built-in routing, default locale `vn`, locales `en` and `vn`                                       |
+| Design    | Minimalistic artistic Japanese Zen-like system design                                                    |
 
-Download page, development blog, and guide website for the [Hope](https://github.com/HopeArtOrg/hope-re) application. Built with Astro 5 + Svelte 5 + UnoCSS (shadcn-svelte presets) + GSAP (animations) + Threlte (3D homepage visuals) + `@takumi-rs/image-response` (OG images). Hosted on GitHub Pages (static output only, no SSR). Design aesthetic: minimalistic artistic Japanese Zen-like system design.
+## Read Order
 
-## Build & Dev Commands
+1. This file.
+2. [AGENT_DIRECTORY.md](AGENT_DIRECTORY.md) for roles, ownership, handoffs, and required checks.
+3. The document from the map below that covers the area you will change.
+4. The skills named for your role and task in `.agents/skills/`.
 
-| Command        | Description                                    |
-| -------------- | ---------------------------------------------- |
-| `pnpm install` | Install dependencies (use pnpm, not npm/yarn)  |
-| `pnpm dev`     | Start dev server on port 3000                  |
-| `pnpm build`   | Production build (outputs to `dist/`)          |
-| `pnpm preview` | Preview production build                       |
-| `pnpm lint`    | Lint the entire project (ESLint)               |
-| `pnpm format`  | Auto-fix lint/format issues (`eslint . --fix`) |
+## Documentation Map
 
-Lint a single file: `pnpm eslint src/path/to/file.ts`
-Fix a single file: `pnpm eslint src/path/to/file.ts --fix`
-When you get lint errors, run `pnpm format` first, then re-run `pnpm lint`.
+| Document                                                       | Read it for                                                                                       |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [AGENT_DIRECTORY.md](AGENT_DIRECTORY.md)                       | Agent roster, ownership boundaries, handoff contract, skill coverage, required checks, escalation |
+| [SKILL.md](SKILL.md)                                           | Project overview, design language, commands, and installed skill catalog                          |
+| [README.md](README.md)                                         | Public project overview and local development background                                          |
+| [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)             | Contribution workflow, commit format, and coding expectations                                     |
+| [.github/COMMIT_CONVENTION.md](.github/COMMIT_CONVENTION.md)   | Angular commit message format and examples                                                        |
+| [.codex/TEAM_WORKFLOW.md](.codex/TEAM_WORKFLOW.md)             | Codex phase procedure, handoff contract, graph rule, and required checks                          |
+| [.claude/CLAUDE.md](.claude/CLAUDE.md)                         | Claude Code project pointer and Graphify hook summary                                             |
+| [.agents/rules/project.md](.agents/rules/project.md)           | Always-on project rule for shared and Antigravity consumers                                       |
+| [.agents/rules/testing.md](.agents/rules/testing.md)           | Always-on test-first gate                                                                         |
+| [.agents/rules/graphify.md](.agents/rules/graphify.md)         | Always-on graph-first context rule                                                                |
+| [.agents/rules/orca.md](.agents/rules/orca.md)                 | Always-on Orca orchestration rule                                                                 |
+| [.agents/workflows/graphify.md](.agents/workflows/graphify.md) | Graphify workflow entry point                                                                     |
+| `skills-lock.json`                                             | Pinned skill sources and versions for skills under `.agents/skills/`                              |
 
-No test framework configured yet. Husky runs `lint-staged` on pre-commit. CI runs `pnpm lint` on PRs to `main` (pnpm 10, Node.js 24).
+## Non-Negotiable Rules
 
-**Important**: Do not abuse `pnpm build`. Only run it when strictly necessary (e.g. verifying a structural or routing change). Always delete the `dist/` folder immediately after testing.
+- No comments in code, including inline, block, and JSDoc. No emojis in first-party files: code, markdown, commits, toasts, and logs. Vendored skill text under `.agents/skills/` may keep upstream glyphs and examples.
+- Prefer functional and procedural patterns over OOP. Keep components small and focused.
+- kebab-case filenames for `.ts`, `.svelte`, `.js`, `.mjs`, and `.css`, except `.md`, `.yml`, and `.json`.
+- TypeScript strict mode extends `astro/tsconfigs/strict` with `verbatimModuleSyntax`. Use `type`, never `interface`. Use `import type` for type-only imports and separate it from value imports with a blank line. Sort imports with type imports first.
+- Use path aliases `@/lib/*`, `@/components/*`, `@/layouts/*`, `@/stores/*`, `@/styles/*`, `@/i18n/*`, `@/contents/*`, `@/assets/*`.
+- Remove all `console` calls before finishing. Use `import.meta.env` instead of `process.env`.
+- Svelte 5 runes only: `$props()`, `$state()`, `$derived()`, `$bindable()`, `$effect()`. Render children with `{@render children?.()}`. Use `<script lang="ts" module>` for exports. Keep at most two attributes per line when single-line and one per line when multiline.
+- Icons use `@iconify/svelte` with `<Icon icon="lucide:icon-name" />`. Never import `@lucide/svelte`.
+- All user-facing text must be added to both `src/i18n/en.json` and `src/i18n/vn.json`. Vietnamese `vn.json` must use direct UTF-8 characters, never `\uXXXX` escapes. Never hardcode visible copy in components.
+- Use UnoCSS atomic classes inline with the required `:uno: ` class prefix in `.astro` and `.svelte` class attributes so `transformerCompileClass` can process them. Do not add raw CSS utility files. Do not set `font-family` in raw CSS or `<style>` blocks. Use `cn()` from `@/lib/utils` for dynamic class merging.
+- Fonts are configured by `presetWebFonts` in `uno.config.ts`. `font-primary` is Be Vietnam Pro and must be applied on `<body>` in layouts so all text inherits it. `font-mono` is JetBrains Mono and applies to code, pre, and code blocks. Do not import fonts manually with link tags.
+- Use shadcn-svelte patterns: `bits-ui` primitives, `tailwind-variants` (`tv()`), `cn()` class merging, and the zen tokens from `uno.config.ts`. When installing components into `src/components/ui/`, run the `fix-shadcn` skill.
+- Output is static for GitHub Pages only. No SSR, no server endpoints, no adapter features that require a runtime. RSS, sitemap, and OG routes stay static.
+- Build hygiene: do not abuse `pnpm build`. Run it only when strictly necessary, such as verifying a structural or routing change, and delete `dist/` immediately after verification.
+- Run `pnpm lint` and `pnpm format` for lint and formatting. The tooling is migrating separately to oxlint and oxfmt, so refer to these commands generically and do not depend on engine-specific rule names.
+- Report every command actually run and its actual outcome. Never claim an unrun check passed and never weaken a gate.
+- Do not commit, push, tag, or open a pull request unless the user asked for it.
 
-## Reference Documentation
+## Test-First Gate
 
-When you need framework/library docs, use `context7` MCP or refer to these:
+No test framework is configured yet. When a behavioral layer has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
 
-- Astro: https://docs.astro.build/llms.txt
-- Svelte: https://svelte.dev/llms.txt
-- UnoCSS: https://unocss.dev/llms.txt
-- GSAP: https://gsap.com/llms.txt
-- Takumi (OG images): https://takumi.kane.tw/llms.txt
+1. Write the failing test that describes the behavior.
+2. Run it and confirm it fails for the expected reason.
+3. Write the smallest implementation that passes.
+4. Run the focused test, then the full suite.
+5. Refactor only with the suite green.
 
-## Agent Skills & Productivity Modes
+For documentation and static configuration changes, define the concrete verification command or inspection before editing, run it after, and report the exact result. A bug fix starts with a test that reproduces the bug. A behavior-preserving refactor keeps existing tests green and adds characterization coverage when behavior is not already covered.
 
-### Productivity Trigger
+Never claim a test or check passed unless the command was run. Report the command and its result. A failing check is acceptable only when the missing harness is part of scheduled work and the gap is reported.
 
-Whenever the user asks for "best productivity", "maximum efficiency", "fastest iteration", "lazy mode", or similar productivity-oriented prompts, agents must combine and activate the following modes:
+## Workflow
 
-- **caveman** (`.agents/skills/caveman/SKILL.md`): Commits to extremely short, concise, and direct communication (caveman style) to reduce token count and quicken responses.
-- **ponytail** (`.agents/skills/ponytail/SKILL.md`): Prioritizes the absolute simplest, most minimal implementation that satisfies requirements (YAGNI). Reaches for the standard library and native platform features first.
+Multi-part work follows the roster sequence: architect, developer, reviewer, integrator. Each role has one owner per file and one writer at a time. Cross-scope work is handed to the owning specialist instead of edited in the same pass. The full contract is in [AGENT_DIRECTORY.md](AGENT_DIRECTORY.md).
 
-### General Productivity & Expert Skills (`.agents/skills/`)
+A change is done only when the owning role reports:
 
-Agents must reference and use the appropriate skill path under `.agents/skills/` for specialized tasks:
+- The files changed and the ownership boundary they belong to.
+- The behavior covered and the test or check that proves it.
+- Every command run with its actual result.
+- Unresolved risks, skipped checks, or follow-up work.
 
-| Domain / Task                  | Recommended Skill    | Description & Instructions                                                            |
-| ------------------------------ | -------------------- | ------------------------------------------------------------------------------------- |
-| Astro, Svelte, UnoCSS Docs     | `context7`           | Retrieve up-to-date documentation and code patterns for libraries and frameworks.     |
-| UI, Styling, CSS, Web Layouts  | `frontend-design`    | Build distinctive, production-grade frontend interfaces with Zen-like design quality. |
-| TypeScript, Type Utilities     | `typescript-expert`  | Handle complex TypeScript logic, type-level programming, and ESLint configurations.   |
-| Browser Debugging & Network    | `chrome-devtools`    | Automate and troubleshoot browser sessions or inspect network traffic.                |
-| Writing, Guides, Documentation | `essay`              | Run structured pipelines for drafting and polishing text content or guides.           |
-| Windows Shell & CLI            | `powershell-windows` | Guide commands on Windows environments, avoiding script syntax/path pitfalls.         |
+## Client Entry Points
 
-### Project-Specific Custom Skills (`.gemini/skills/`)
+| Client             | Agent definitions   | Project instructions                                                      |
+| ------------------ | ------------------- | ------------------------------------------------------------------------- |
+| OpenCode           | `.opencode/agents/` | `AGENTS.md`, `AGENT_DIRECTORY.md`, `opencode.json`, `.opencode/commands/` |
+| Codex              | `.codex/agents/`    | `AGENTS.md`, `.codex/config.toml`, `.codex/TEAM_WORKFLOW.md`              |
+| Claude Code        | `.claude/agents/`   | `AGENTS.md`, `.claude/CLAUDE.md`, `.claude/settings.json`                 |
+| Google Antigravity | `.agents/agents/`   | `AGENTS.md`, `.agents/rules/`, `.agents/workflows/`                       |
 
-For project-specific tasks, agents must reference and follow the guidelines in the appropriate custom skill:
+The same role names and ownership exist in every client. A roster change lands in all four locations in one commit. OpenCode agents pin `opencode-go/deepseek-v4.1-flash#max` (DeepSeek V4.1 Flash), and `opencode.json` sets it as the project default. Claude Code and Antigravity use `model: inherit`; Codex uses its configured default.
 
-| Domain / Task            | Recommended Skill | Description & Instructions                                                                                                          |
-| ------------------------ | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| UnoCSS Styling           | `unocss-styling`  | Applying atomic CSS classes using `presetWind4`, Zen theme tokens, typography rules, and compiler class prefixing (`:uno:` prefix). |
-| GSAP Animations          | `gsap-animations` | Creating minimalist reveal animations, tilt effects, explosion effects, and handling mobile/desktop responsiveness.                 |
-| shadcn-svelte Setup      | `fix-shadcn`      | Post-installation fixes for shadcn-svelte components (Lucide to Iconify, import paths, class compilation).                          |
-| git/GitHub Commit & Push | `github-workflow` | Standards for formatting commits (Angular convention), staging, and pushing changes safely.                                         |
+## Orca
 
-Before proceeding with any task matching these domains, agents must read the relevant `SKILL.md` instructions using `view_file` to ensure correct and standardized implementation.
+Multi-agent work runs through Orca worktrees, agent launches, and `orca orchestration`. Load `orca-cli` and `orchestration` before dispatching, accepting, or handing off work. Every OpenCode dispatch passes `--model opencode-go/deepseek-v4.1-flash#max`. Report the worktree, agent handle, prompt outcome, and verification evidence. Use Orca mail instead of typing into another agent's terminal. Never poll; end the turn and let Orca wake you. Codex child agents inherit the parent turn sandbox and approval state, so spawn read-only work from a read-only session.
 
-## Code Rules (All Agents)
+## Skills
 
-- No comments in code
-- No emojis in code or markdown files
-- Functional programming over OOP
-- All formatting handled by ESLint via `@antfu/eslint-config` (no Prettier)
-- Indent: 2 spaces; semicolons: always; quotes: double; trailing commas: ES5
-- Files end with newline; trailing whitespace trimmed; LF line endings
-- `no-console` is warn (remove before committing); `process.env` is an error
+All shared and project skills live in `.agents/skills/`. Load the skill named by the roster before starting work that it covers. [SKILL.md](SKILL.md) is the human-readable catalog and `skills-lock.json` pins the installed sources.
 
-## TypeScript
+Project-specific skills are `fix-shadcn`, `unocss-styling`, `gsap-animations`, and `github-workflow`. Use the `context7` skill or the context7 MCP server configured in `opencode.json` for current Astro, Svelte, UnoCSS, GSAP, and Takumi documentation. Use `typescript-expert` and `typescript-best-practices` for TypeScript work.
 
-- Strict mode (extends `astro/tsconfigs/strict`), `verbatimModuleSyntax: true`
-- Use `type` over `interface` (enforced: `ts/consistent-type-definitions`)
-- Type imports must be separate: `import type { Foo } from "bar"`
-- Path aliases: `@/lib/*`, `@/components/*`, `@/layouts/*`
+Shared modes: `ponytail` for the smallest working solution and `caveman` for compressed output. Load them when the user asks or the task calls for them. Use `find-skills` when a task needs a capability that no installed skill covers. When a skill is unavailable, follow the repository documents and say so in the report instead of inventing its guidance.
 
-## Imports
+Every role follows the Graphify rule below. Vendored skill text under `.agents/skills/` is upstream content and may keep its original glyphs and examples; the no-emoji rule applies to first-party files, commits, toasts, and logs.
 
-Type imports first (external then internal), blank line, value imports. Enforced by `perfectionist/sort-imports`.
+## Commands
 
-```typescript
-import type { ClassValue } from "clsx";
+| Command        | Purpose                                                               |
+| -------------- | --------------------------------------------------------------------- |
+| `pnpm install` | Install dependencies with pnpm, never npm or yarn                     |
+| `pnpm dev`     | Start the Astro dev server on port 3000                               |
+| `pnpm lint`    | Run the repository lint gate                                          |
+| `pnpm format`  | Auto-fix lint and formatting issues                                   |
+| `pnpm build`   | Production static build to `dist/`, delete `dist/` after verification |
+| `pnpm preview` | Preview the production build                                          |
 
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-```
+No test script is configured yet. Husky runs `lint-staged` on pre-commit and CI runs `pnpm lint` on pull requests to `main` with pnpm 11.11 and Node.js 24.
 
-## Naming
+OpenCode commands in `.opencode/commands/`:
 
-- Files: kebab-case (enforced, except .md/.yml/.json)
-- Types: PascalCase (`ButtonProps`, `WithElementRef`)
-- Functions/variables/constants: camelCase
-- Component folders: kebab-case (`src/components/ui/button/`)
+| Command       | Purpose                                                                         |
+| ------------- | ------------------------------------------------------------------------------- |
+| `lint-fix`    | Run `pnpm lint`, then `pnpm format`, then verify `pnpm lint`                    |
+| `build-check` | Run the production build, fix errors, confirm, and clean `dist/`                |
+| `fix-shadcn`  | Fix newly installed shadcn-svelte components for UnoCSS and project conventions |
 
-## Svelte Components
+Do not abuse production builds. Remove `dist/` after validation if it was created only for a check.
 
-- Svelte 5 runes only: `$props()`, `$state()`, `$derived()`, `$bindable()`, `$effect()`
-- Children: `{@render children?.()}`
-- Max 2 attributes single-line, 1 per line multiline
-- `<script lang="ts" module>` for exports (types, variants); `<script lang="ts">` for instance logic
-- Icons: `@iconify/svelte` with `<Icon icon="lucide:icon-name" />` (never `@lucide/svelte`)
+## Repository Invariants
 
-## Astro Pages
+- The site is a static export for GitHub Pages at `https://hope-art.app`. Never introduce SSR-only features.
+- The default locale is `vn` with prefix disabled for the default locale; supported locales are `en` and `vn`. Both `src/i18n/en.json` and `src/i18n/vn.json` change together.
+- Fonts load through `presetWebFonts` in `uno.config.ts`; `font-primary` on `body` and `font-mono` on code are part of the visual contract.
+- The visual language is minimalistic artistic Japanese Zen-like system design using the `zen` theme tokens in `uno.config.ts`. Keep pages responsive on mobile and desktop.
+- Icons come from `@iconify/svelte` with `lucide:*` names. shadcn-svelte components in `src/components/ui/` must follow the `fix-shadcn` procedure.
+- `graphify-out/` is a local cache and is never committed. `dist/` is generated output and is deleted after build verification.
+- Keep one owner per pull request scope. A pull request is ready only when it is assigned and labeled.
 
-- Frontmatter in `---` fence; use path aliases for imports
-- Static output only (GitHub Pages) -- no SSR features
-- i18n via Astro built-in i18n routing (English + Vietnamese)
-- Blog/content: markdown rendering with shiki syntax highlighting (`astro:components` Code), MathJax, tables
-- RSS/feed.xml and sitemap.xml required
+## Graphify
 
-### i18n JSON Files
+Graphify is the first context source for every agent.
 
-- Translation files live in `src/i18n/` (`en.json`, `vn.json`)
-- Vietnamese (`vn.json`) must use **UTF-8 characters directly** -- never use `\uXXXX` escape sequences
-- All user-facing text must be added to both `en.json` and `vn.json`
+Before any task that reads, plans, reviews, or changes code:
 
-## Component Architecture (shadcn-svelte)
+1. Check whether `graphify-out/graph.json` exists.
+2. If it exists, run `graphify query "<question>"` before the first grep, search, or source-file read.
+3. If it is missing, build it with `graphify . --code-only` or, when API-backed extraction is configured, `graphify .` before starting.
+4. Put this rule in every subagent and Orca worker prompt that explores code.
 
-```
-src/components/ui/button/
-  button.svelte     # Component implementation
-  index.ts          # Barrel export
-```
+Use `graphify path "<A>" "<B>"` for relationships, `graphify explain "<concept>"` for a node neighborhood, and `graphify section "<heading>"` when the answer is under a Markdown heading. Results carry file:line citations and EXTRACTED, INFERRED, or AMBIGUOUS edge tags. Read raw files only for lines the graph or an earlier read already located.
 
-- Variants via `tailwind-variants` (`tv()`) in `<script module>` block
-- Class merging: always use `cn()` from `@/lib/utils`
-- When building layout components (Navbar, Header, Footer, etc.), list required shadcn-svelte core components for the user to install manually before proceeding
+Dirty graph files are expected after hooks or incremental updates. Only skip Graphify when the task is about stale or incorrect graph output, or the user explicitly says not to use it. If `graphify-out/wiki/index.md` exists, use it for broad navigation. Read `graphify-out/GRAPH_REPORT.md` only for broad architecture review.
 
-## After Installing shadcn-svelte Components
-
-When the user installs components into `src/components/ui/`, fix:
-
-1. Tailwind CSS classes for UnoCSS compatibility
-2. Import paths to use `@/components/*`, `@/lib/*` aliases
-3. Icon imports from `@lucide/svelte` to `@iconify/svelte` (`<Icon icon="lucide:name" />`)
-4. Ensure `import type` separation for `verbatimModuleSyntax`
-5. Remove all comments from generated code
-6. Run `pnpm format` then `pnpm lint`
-
-## Styling
-
-- UnoCSS with `presetWind4` (Tailwind v4 compatible) + shadcn preset (neutral theme, 0.25rem radius)
-- shadcn tokens: `bg-primary`, `text-primary-foreground`, `border-ring`, etc.
-- No raw CSS utility files -- use UnoCSS classes inline
-- GSAP for animations; Threlte for 3D visuals on homepage
-- Responsive design required for mobile and desktop
-
-### Fonts
-
-Fonts are configured via `presetWebFonts` in `uno.config.ts` (Google Fonts provider):
-
-| UnoCSS class   | Font family    | Usage                                                                      |
-| -------------- | -------------- | -------------------------------------------------------------------------- |
-| `font-primary` | Be Vietnam Pro | Primary/body font. Applied to `<body>` in layouts so all text inherits it. |
-| `font-mono`    | JetBrains Mono | Monospace font for `<code>`, `<pre>`, and code blocks.                     |
-
-- Always apply `font-primary` on the `<body>` or root layout element so all text defaults to "Be Vietnam Pro"
-- Use `font-mono` on code-related elements (`<code>`, `<pre>`, inline code, code blocks)
-- Never set `font-family` in raw CSS -- use the UnoCSS utility classes instead
-- Do not import fonts manually (e.g. via `<link>` tags) -- `presetWebFonts` handles loading
-
-## Commit Messages
-
-Angular-style conventional commits: `<type>(<scope>): <subject>`
-
-- Types: `feat`, `fix`, `perf`, `build`, `ci`, `docs`, `style`, `refactor`, `test`
-- Subject: imperative present tense, no capital, no period
-- Body: mandatory for non-docs (min 20 chars), explain motivation
-- Footer: `Closes #N`, `BREAKING CHANGE:` when applicable
-
-## Key Dependencies
-
-| Package                     | Purpose                                       |
-| --------------------------- | --------------------------------------------- |
-| `astro`                     | Static site framework (GitHub Pages)          |
-| `svelte` (v5)               | Interactive components (runes mode)           |
-| `unocss`                    | Atomic CSS (Wind4/Tailwind-compatible)        |
-| `bits-ui`                   | Headless Svelte UI primitives                 |
-| `tailwind-variants` (`tv`)  | Variant-based component styling               |
-| `clsx` + `tailwind-merge`   | Class merging (via `cn()`)                    |
-| `@iconify/svelte`           | Icons (Lucide set)                            |
-| `astro-icon`                | Astro-native icon integration                 |
-| `gsap`                      | Scroll/transition animations                  |
-| `@threlte/*`                | Three.js integration for Svelte (3D homepage) |
-| `@takumi-rs/image-response` | OG image generation                           |
-| `shiki`                     | Syntax highlighting for blog code blocks      |
-
-## Project Structure
-
-```
-src/
-  components/
-    ui/              # shadcn-style UI components (button/, etc.)
-  lib/
-    utils.ts         # cn() utility and shared type helpers
-  layouts/           # Astro layouts
-  pages/
-    index.astro      # Routes (file-based routing)
-  content/           # Blog/guide markdown content
-public/              # Static assets (favicons, images)
-.agents/
-  skills/            # Localized agent productivity skills (caveman, ponytail, etc.)
-.gemini/
-  skills/            # Project-specific custom agent skills (fix-shadcn, unocss-styling, etc.)
-.opencode/
-  agents/            # OpenCode subagent definitions
-  commands/          # Custom /commands (lint-fix, build-check, fix-shadcn)
-  skills/            # Reusable agent skills
-```
+After modifying code, run `graphify update .` to keep the graph current. `graphify-out/` is a local cache and is not committed.
