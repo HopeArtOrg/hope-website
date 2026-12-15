@@ -21,7 +21,7 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24
-          package-manager: pnpm@latest
+          package-manager: pnpm@12.29.0
 
   deploy:
     needs: build
