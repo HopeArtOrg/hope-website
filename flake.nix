@@ -21,9 +21,40 @@
           if system == "x86_64-darwin"
           then inputs.nixpkgs-intel-mac.legacyPackages.${system}
           else inputs.nixpkgs.legacyPackages.${system};
-        tools = p:
+        tools = p: let
+          platform = p.stdenv.hostPlatform;
+          binaryPlatform = "${platform.parsed.kernel.name}-${
+            if platform.isAarch64
+            then "arm64"
+            else "x64"
+          }";
+          patchHooks = p.lib.optional platform.isLinux p.autoPatchelfHook;
+          runtimeLibraries = p.lib.optional platform.isLinux p.stdenv.cc.cc.lib;
+          nodejs = p.stdenvNoCC.mkDerivation rec {
+            pname = "nodejs";
+            version = "24.24.0";
+            src = p.fetchurl {
+              url = "https://nodejs.org/dist/v${version}/node-v${version}-${binaryPlatform}.tar.xz";
+              hash =
+                {
+                  darwin-arm64 = "sha256-tE3afqi0g/Y0/GiQV1fOP3XyClJGfXSKEt/DZOtgWWA=";
+                  darwin-x64 = "sha256-n3SdiNxuiXQIBSr6vkdjT5VDs/eaHgGTJMvIrbpMSGI=";
+                  linux-arm64 = "sha256-HXK2wPlL7TAPRVr3pXw3OxuJnPZ2jFEXazNqIA213jE=";
+                  linux-x64 = "sha256-4Y9iXFkJZ3OgjqvIieQam0SiZUeMo602RBtm+CFt3hc=";
+                }.${
+                  binaryPlatform
+                };
+            };
+            nativeBuildInputs = patchHooks;
+            buildInputs = runtimeLibraries;
+            installPhase = ''
+              mkdir -p "$out"
+              cp -r bin include lib share "$out/"
+            '';
+          };
+        in
           with p; [
-            nodejs_24
+            nodejs
             pnpm
             git
             lefthook
