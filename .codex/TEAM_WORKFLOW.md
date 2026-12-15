@@ -5,7 +5,7 @@ Codex custom agents in `.codex/agents/` mirror the roles in `.opencode/agents/`,
 ## Procedure
 
 1. `architect` reads the request, the relevant documents, and the ownership boundaries. It returns assumptions, a scoped plan, dependencies, acceptance criteria, and the failing test or smallest verification check each slice needs. It does not edit files.
-2. `developer` implements the assigned slice with a failing test or smallest verification check first and stays inside the owner boundary. When a slice belongs to a specialist, that specialist owns the edit and follows the same report. Independent slices may run in parallel only when they do not edit the same files.
+2. `developer` implements the assigned slice only after writing the failing test first and confirming it fails for the expected reason; for documentation or static configuration changes where no test harness applies, define the smallest verification check before editing. The developer stays inside the owner boundary. When a slice belongs to a specialist, that specialist owns the edit and follows the same report. Independent slices may run in parallel only when they do not edit the same files.
 3. `reviewer` receives the final diff and verification evidence. It is read-only and reports severity-ranked findings with file and line references. Findings return to the developer or owning specialist; changed work gets another review.
 4. `integrator` combines the plan, the developer report, and the review findings. It checks ownership, scope, required commands, and the final diff, then prepares the delivery summary. Every opened or updated pull request is assigned to its owner and carries at least one repository label.
 

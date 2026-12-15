@@ -54,13 +54,14 @@ Download site, development blog, and guides for the [Hope](https://github.com/Ho
 - Use shadcn-svelte patterns: `bits-ui` primitives, `tailwind-variants` (`tv()`), `cn()` class merging, and the zen tokens from `uno.config.ts`. When installing components into `src/components/ui/`, run the `fix-shadcn` skill.
 - Output is static for GitHub Pages only. No SSR, no server endpoints, no adapter features that require a runtime. RSS, sitemap, and OG routes stay static.
 - Build hygiene: do not abuse `pnpm build`. Run it only when strictly necessary, such as verifying a structural or routing change, and delete `dist/` immediately after verification.
-- Run `pnpm lint` and `pnpm format` for lint and formatting. The tooling is migrating separately to oxlint and oxfmt, so refer to these commands generically and do not depend on engine-specific rule names.
+- Run `pnpm lint`, `pnpm format`, and `pnpm format:check` for lint and formatting. Lint uses Oxlint and formatting uses Oxfmt through the repository configs, so use these commands rather than invoking the engines directly.
+- Before implementing any feature or behavior change, write the failing test first and confirm it fails for the expected reason.
 - Report every command actually run and its actual outcome. Never claim an unrun check passed and never weaken a gate.
 - Do not commit, push, tag, or open a pull request unless the user asked for it.
 
 ## Test-First Gate
 
-Vitest is configured for pure Node.js tests through `pnpm test` (`vitest.config.ts`, `src/**/*.test.ts`, `plugins/**/*.test.ts`). When a behavioral layer still has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
+Before implementing any feature or behavior change, write the failing test first and confirm it fails for the expected reason. Vitest is configured for pure Node.js tests through `pnpm test` (`vitest.config.ts`, `src/**/*.test.ts`, `plugins/**/*.test.ts`). When a behavioral layer still has no test harness, add the minimal harness as part of the first change, then follow the red-green-refactor loop:
 
 1. Write the failing test that describes the behavior.
 2. Run it and confirm it fails for the expected reason.
@@ -116,11 +117,12 @@ Every role follows the Graphify rule below. Vendored skill text under `.agents/s
 | `pnpm dev`     | Start the Astro dev server on port 3000                               |
 | `pnpm lint`    | Run the repository lint gate                                          |
 | `pnpm format`  | Auto-fix lint and formatting issues                                   |
+| `pnpm format:check` | Check lint and formatting without writing changes                |
 | `pnpm test`    | Run the Vitest test suite                                             |
 | `pnpm build`   | Production static build to `dist/`, delete `dist/` after verification |
 | `pnpm preview` | Preview the production build                                          |
 
-Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint`, `pnpm format:check`, `pnpm check`, and `pnpm test` on pull requests to `main` with pnpm 11.11 and Node.js 24.
+Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit. On pull requests to `main` with pnpm 11.11 and Node.js 24, `.github/workflows/lint.yml` runs `pnpm lint`, `pnpm format:check`, and `pnpm check`, while `.github/workflows/test.yml` runs `pnpm test`.
 
 OpenCode commands in `.opencode/commands/`:
 

@@ -68,11 +68,12 @@ pnpm build         # production static build to dist/, delete dist/ after verifi
 pnpm preview       # preview the production build
 ```
 
-Vitest runs pure Node.js tests through `pnpm test`. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit and CI runs `pnpm lint`, `pnpm format:check`, `pnpm check`, and `pnpm test` on pull requests to `main`.
+Before implementing any feature or behavior change, write the failing test first and confirm it fails for the expected reason. Vitest runs pure Node.js tests through `pnpm test` in `.github/workflows/test.yml`. Lefthook runs `pnpm lint` and `pnpm format:check` on pre-commit, and `.github/workflows/lint.yml` runs `pnpm lint`, `pnpm format:check`, and `pnpm check` on pull requests to `main`.
 
 ## Conventions
 
 - No comments in code and no emojis in first-party files.
+- Write the failing test first before implementing any feature or behavior change.
 - Prefer functional and procedural patterns over OOP.
 - Use `type`, never `interface`; use `import type` for type-only imports.
 - Svelte 5 runes only; render children with `{@render children?.()}`.
