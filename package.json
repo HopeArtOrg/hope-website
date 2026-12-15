@@ -68,7 +68,7 @@
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "react": "^19.2.8",
-    "tailwind-variants": "^3.3.0",
+    "tailwind-variants": "^4.1.0",
     "typescript": "^6.0.3"
   }
 }
